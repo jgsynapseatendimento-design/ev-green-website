@@ -1,0 +1,94 @@
+# CLAUDE.md — Site EV GREEN
+
+Documento de contexto para desenvolvimento. Leia antes de qualquer alteração e atualize ao fechar decisões ou pendências.
+
+## 1. Identificação
+
+- **Projeto:** site institucional da EV GREEN.
+- **Cliente:** Ismael.
+- **Empresa:** EV GREEN — soluções de recarga para veículos elétricos.
+- **Local:** Boa Vista, Roraima, Brasil.
+- **Desenvolvedor:** J Finon (não confundir com JG Synapse / Synapse OS, projetos independentes).
+- **Repositório:** `jgsynapseatendimento-design/ev-green-website`.
+
+## 2. Contexto e objetivo
+
+Site institucional profissional para apresentar a empresa, os serviços de recarga, as unidades, a tecnologia, o aplicativo e os canais de contato.
+
+**Estado atual do código (dez/2026):** o repositório contém apenas `README.md` e este arquivo. **Não há código, stack, dependências nem assets.** A stack ainda não foi definida.
+
+- A prévia anterior (https://ev-green-chargeway.lovable.app) foi feita no Lovable e **seu código não está neste repositório**. Use-a só como referência de conteúdo/estrutura; não assuma que algo dela está aprovado pelo cliente.
+- Ao definir a stack, prefira algo simples e leve (site estático, sem backend). Registre aqui a decisão e os comandos de build/dev/teste.
+
+## 3. Informações comerciais
+
+- Projeto **contratado** (não é proposta). Cliente autorizou o início.
+- Valor total: R$ 1.200 — entrada de R$ 600 recebida; saldo de R$ 600 na conclusão.
+- O escopo é o de um site institucional. Funcionalidades além disso (sistema, painel, backend, integração com o app) estão fora do acordado: sinalize antes de implementar.
+
+## 4. Identidade visual e referências
+
+- Direção: tecnologia, modernidade, confiança; premium, limpo e profissional.
+- **Tema escuro.** Paleta de referência:
+  - `#07111C` fundo principal (azul-marinho profundo)
+  - `#101F32` superfícies/cards
+  - `#00E5D0` destaque ciano
+  - `#00AFA5` destaque verde-água / estados secundários
+- Imagens: veículos elétricos e estações de recarga (de preferência fotos reais da empresa).
+- Mobile first, com atenção especial à experiência mobile.
+- Evitar: cara de template genérico, excesso de efeitos e animações, decoração sem função, informação inventada.
+- **Referência de qualidade:** https://whitebubbles.com.br/ (outro site do mesmo cliente). Use como padrão de organização e acabamento; **não copie o conteúdo nem a identidade visual**.
+- Instagram oficial (fonte de fotos e informações): https://www.instagram.com/evgreenrr/
+
+## 5. Estrutura e funcionalidades previstas
+
+Orientação inicial (ajustável):
+
+1. Hero / apresentação principal
+2. Sobre a empresa
+3. Estações e unidades de recarga
+4. Como funciona a recarga
+5. Aplicativo EV GREEN (links Android e iOS)
+6. Benefícios e diferenciais
+7. Galeria de imagens
+8. Perguntas frequentes
+9. Contato + formulário que abre o WhatsApp com a mensagem preenchida (`https://wa.me/5595991386959?text=...`)
+
+Nada disso está implementado ainda.
+
+## 6. Dados conhecidos
+
+| Dado | Valor | Situação |
+|---|---|---|
+| WhatsApp | (95) 99138-6959 → `5595991386959` | Informado; testar o funcionamento |
+| E-mail | evgreen100925@gmail.com | Informado |
+| Instagram | @evgreenrr | Confirmado |
+| Unidade 1 (matriz) | Cidade Satélite — Center Satellite, local 65 | Endereço completo a validar |
+| Unidade 2 | São Francisco / Centro | Registro impreciso; validar bairro e endereço |
+| Domínio | evgreen.com.br **está ocupado** | Alternativa não definida |
+
+## 7. Pendências e informações a validar
+
+Até a confirmação pelo cliente, **não publique estes dados como fatos**. Use placeholders claramente marcados (ex.: `<!-- TODO: validar com cliente -->`) ou omita a informação.
+
+- [ ] Stack e estrutura do projeto (nada definido ainda).
+- [ ] Endereços completos e confirmação das unidades (quantas existem e onde, se a 2ª é em São Francisco ou no Centro).
+- [ ] Potência dos carregadores e tipos de conectores.
+- [ ] Horários de funcionamento e preços (e se devem ser divulgados).
+- [ ] Links oficiais do app na Play Store e na App Store (nome exato do app).
+- [ ] Imagens reais da empresa, das estações e do app; logotipo em boa resolução (de preferência SVG).
+- [ ] Textos institucionais (história, missão, diferenciais) validados pelo cliente.
+- [ ] Conteúdo do FAQ.
+- [ ] Teste do link do WhatsApp e do formulário.
+- [ ] Mapas e localização (embed do Google Maps / link de rota para cada unidade).
+- [ ] Domínio (evgreen.com.br ocupado; verificar a disponibilidade real de alternativas antes de sugerir) e hospedagem/publicação.
+
+## 8. Regras para trabalhar no código
+
+- Entenda o que existe antes de mudar; não recrie do zero sem necessidade; preserve o que funciona.
+- Evite dependências desnecessárias. Mantenha a arquitetura consistente depois de definida.
+- Prioridades: responsividade (mobile), desempenho (imagens otimizadas, lazy loading), acessibilidade (contraste no tema escuro, `alt`, HTML semântico, foco visível) e SEO básico (title, meta description, Open Graph, dados locais).
+- **Nunca invente** endereços, links de app, horários, preços, potência, conectores, disponibilidade, depoimentos ou números.
+- Não exponha credenciais, tokens, chaves ou dados privados no código nem na documentação.
+- Teste as alterações (build + verificação visual em mobile e desktop) antes de dar por concluído.
+- Ao resolver uma pendência ou tomar uma decisão técnica, atualize este arquivo.
