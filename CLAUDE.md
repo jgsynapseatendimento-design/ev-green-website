@@ -63,7 +63,7 @@ Nada disso está implementado ainda.
 | WhatsApp | (95) 99138-6959 → `5595991386959` | Informado; testar o funcionamento |
 | E-mail | evgreen100925@gmail.com | Informado |
 | Instagram | @evgreenrr | Confirmado |
-| Unidades | Informação **preliminar**: menções a Cidade Satélite (Center Satellite, local 65) e a São Francisco / Centro | **Não confirmado.** Não presuma que existem duas unidades físicas. Confirme direto com o Ismael a quantidade de unidades, os bairros e os endereços |
+| Unidades | Informação **preliminar**: menção a Cidade Satélite (Center Satellite, local 65; citada como matriz) e menção imprecisa a São Francisco ou Centro (não está claro qual) | **Não confirmado.** Não presuma que existem duas unidades físicas. Confirme direto com o Ismael a quantidade de unidades, os bairros e os endereços |
 | Domínio | evgreen.com.br **está ocupado** | Alternativa não definida |
 
 ## 7. Pendências e informações a validar
@@ -71,7 +71,7 @@ Nada disso está implementado ainda.
 Até a confirmação pelo cliente, **não publique estes dados como fatos**. Use placeholders claramente marcados (ex.: `<!-- TODO: validar com cliente -->`) ou omita a informação.
 
 - [ ] Stack e estrutura do projeto (nada definido ainda).
-- [ ] Unidades: confirmar direto com o Ismael quantas existem, os bairros e os endereços completos (as menções a Cidade Satélite/Center Satellite e São Francisco/Centro são preliminares).
+- [ ] Unidades: confirmar direto com o Ismael quantas existem, os bairros e os endereços completos (as menções a Cidade Satélite/Center Satellite e São Francisco ou Centro são preliminares).
 - [ ] Paleta de cores: validar a proposta com o cliente ou receber as cores oficiais.
 - [ ] Potência dos carregadores e tipos de conectores.
 - [ ] Horários de funcionamento e preços (e se devem ser divulgados).
