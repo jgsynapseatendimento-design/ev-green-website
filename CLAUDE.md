@@ -29,16 +29,16 @@ Site institucional profissional para apresentar a empresa, os serviços de recar
 ## 4. Identidade visual e referências
 
 - Direção: tecnologia, modernidade, confiança; premium, limpo e profissional.
-- **Tema escuro.** Paleta de referência:
+- **Tema escuro.** Paleta **proposta** como direção visual do site (ainda sujeita à validação do cliente; **não é a identidade visual oficial da empresa**). Se o cliente fornecer logotipo ou cores oficiais, eles prevalecem:
   - `#07111C` fundo principal (azul-marinho profundo)
   - `#101F32` superfícies/cards
   - `#00E5D0` destaque ciano
   - `#00AFA5` destaque verde-água / estados secundários
-- Imagens: veículos elétricos e estações de recarga (de preferência fotos reais da empresa).
+- Imagens: veículos elétricos e estações de recarga. Priorize materiais **fornecidos ou autorizados pelo cliente**. Não reutilize imagens de terceiros (inclusive do Instagram) sem autorização confirmada.
 - Mobile first, com atenção especial à experiência mobile.
 - Evitar: cara de template genérico, excesso de efeitos e animações, decoração sem função, informação inventada.
 - **Referência de qualidade:** https://whitebubbles.com.br/ (outro site do mesmo cliente). Use como padrão de organização e acabamento; **não copie o conteúdo nem a identidade visual**.
-- Instagram oficial (fonte de fotos e informações): https://www.instagram.com/evgreenrr/
+- Instagram oficial: https://www.instagram.com/evgreenrr/. Serve de referência para pesquisar conteúdo e identidade. **Isso não autoriza automaticamente reutilizar as imagens dele.** Antes de usar qualquer imagem no site, confirme com o cliente.
 
 ## 5. Estrutura e funcionalidades previstas
 
@@ -63,8 +63,7 @@ Nada disso está implementado ainda.
 | WhatsApp | (95) 99138-6959 → `5595991386959` | Informado; testar o funcionamento |
 | E-mail | evgreen100925@gmail.com | Informado |
 | Instagram | @evgreenrr | Confirmado |
-| Unidade 1 (matriz) | Cidade Satélite — Center Satellite, local 65 | Endereço completo a validar |
-| Unidade 2 | São Francisco / Centro | Registro impreciso; validar bairro e endereço |
+| Unidades | Informação **preliminar**: menções a Cidade Satélite (Center Satellite, local 65) e a São Francisco / Centro | **Não confirmado.** Não presuma que existem duas unidades físicas. Confirme direto com o Ismael a quantidade de unidades, os bairros e os endereços |
 | Domínio | evgreen.com.br **está ocupado** | Alternativa não definida |
 
 ## 7. Pendências e informações a validar
@@ -72,11 +71,12 @@ Nada disso está implementado ainda.
 Até a confirmação pelo cliente, **não publique estes dados como fatos**. Use placeholders claramente marcados (ex.: `<!-- TODO: validar com cliente -->`) ou omita a informação.
 
 - [ ] Stack e estrutura do projeto (nada definido ainda).
-- [ ] Endereços completos e confirmação das unidades (quantas existem e onde, se a 2ª é em São Francisco ou no Centro).
+- [ ] Unidades: confirmar direto com o Ismael quantas existem, os bairros e os endereços completos (as menções a Cidade Satélite/Center Satellite e São Francisco/Centro são preliminares).
+- [ ] Paleta de cores: validar a proposta com o cliente ou receber as cores oficiais.
 - [ ] Potência dos carregadores e tipos de conectores.
 - [ ] Horários de funcionamento e preços (e se devem ser divulgados).
 - [ ] Links oficiais do app na Play Store e na App Store (nome exato do app).
-- [ ] Imagens reais da empresa, das estações e do app; logotipo em boa resolução (de preferência SVG).
+- [ ] Imagens reais da empresa, das estações e do app, fornecidas ou autorizadas pelo cliente; logotipo em boa resolução (de preferência SVG).
 - [ ] Textos institucionais (história, missão, diferenciais) validados pelo cliente.
 - [ ] Conteúdo do FAQ.
 - [ ] Teste do link do WhatsApp e do formulário.
