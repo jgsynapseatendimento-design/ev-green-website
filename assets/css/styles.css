@@ -895,3 +895,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
 }
 .gallery__item--tagged { position: relative; }
+
+/* ritmo mais compacto, como no mockup aprovado */
+:root { --section: clamp(3.5rem, 2.25rem + 4vw, 5.5rem); }
+.about > * { min-width: 0; }
+@media (min-width: 861px) { .about__media { min-height: 400px; } }
+.about .section-title, .stations .section-title, .app .section-title {
+  font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem); text-wrap: pretty;
+}
+.about .section-title { max-width: 15em; }
+.stations .section-title { max-width: 13em; }
+.app .section-title { max-width: 16em; }
+.benefits { padding-block: clamp(2.75rem, 2rem + 3vw, 4.25rem); }
