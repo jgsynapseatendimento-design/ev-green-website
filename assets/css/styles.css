@@ -913,3 +913,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .steps::after { bottom: -1px; transform: scaleY(-1); }
 .steps > .container { position: relative; z-index: 1; }
 @media (max-width: 700px) { .steps::before, .steps::after { width: 78%; } }
+
+/* menu do topo centralizado (desktop) */
+@media (min-width: 1081px) {
+  .site-header__inner { position: relative; }
+  .nav { flex: 1; }
+  .nav__list { margin-inline: auto; }
+}
+@media (min-width: 1280px) {
+  /* com espaço sobrando, centraliza na página (não só entre a logo e o botão) */
+  .nav__list { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+  .nav__cta { margin-left: auto; }
+}
