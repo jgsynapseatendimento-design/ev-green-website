@@ -206,14 +206,10 @@
     <!-- ========== APLICATIVO ========== -->
     <section class="app section" id="aplicativo" aria-labelledby="app-title">
       <div class="container app__grid">
-        <div class="app__device reveal" aria-hidden="true">
-          <div class="phone">
-            <span class="phone__btn phone__btn--a"></span><span class="phone__btn phone__btn--b"></span><span class="phone__btn phone__btn--c"></span>
-            <div class="phone__screen">
-              <!-- TODO: captura real do aplicativo EV GREEN (≈1170×2532). Ex.: <img src="assets/img/app-tela.webp" alt="Tela do aplicativo EV GREEN" loading="lazy"> -->
-              <span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Captura real do app</span>
-            </div>
-          </div>
+        <div class="app__device reveal">
+          <!-- Imagem ilustrativa gerada por IA: não é a tela real do app. TODO: trocar por captura real do aplicativo EV GREEN. -->
+          <img class="app__img" src="assets/img/app-ilustracao-1200.webp" srcset="assets/img/app-ilustracao-800.webp 800w, assets/img/app-ilustracao-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <span class="img-tag">Imagem ilustrativa</span>
         </div>
         <div class="app__body">
           <h2 class="section-title reveal" id="app-title">Tudo o que você precisa para acompanhar sua recarga.</h2>
@@ -262,7 +258,7 @@
         <ul class="gallery__grid" role="list" data-gallery>
           <li class="gallery__item reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-fachada.webp"><img src="assets/img/galeria-fachada-thumb.webp" alt="Fachada do eletroposto EV GREEN" width="800" height="452" loading="lazy" decoding="async"></button></li>
           <li class="gallery__item gallery__item--wide reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-letreiro.webp"><img src="assets/img/galeria-letreiro-thumb.webp" alt="Letreiro EV GREEN Eletroposto" width="800" height="478" loading="lazy" decoding="async"></button></li>
-          <li class="gallery__item reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto do carregador"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Carregador em uso</span></div></li>
+          <li class="gallery__item gallery__item--tagged reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-carregador.webp"><img src="assets/img/galeria-carregador-thumb.webp" alt="Carregador de parede para veículo elétrico (imagem ilustrativa)" width="800" height="600" loading="lazy" decoding="async"></button><span class="img-tag">Imagem ilustrativa</span></li>
         </ul>
       </div>
     </section>

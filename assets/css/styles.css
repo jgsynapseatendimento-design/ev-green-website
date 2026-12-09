@@ -886,3 +886,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 0.7rem; letter-spacing: 0.02em; color: rgba(244, 247, 248, 0.85);
   background: rgba(7, 17, 28, 0.7); border: 1px solid rgba(244, 247, 248, 0.15);
 }
+
+/* app: ilustração gerada substitui o celular em CSS */
+.app__device::before, .app__device::after { content: none; }
+.app__img {
+  width: 100%; height: auto; border-radius: var(--r-md);
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+.gallery__item--tagged { position: relative; }
