@@ -15,7 +15,16 @@ Documento de contexto para desenvolvimento. Leia antes de qualquer alteração e
 
 Site institucional profissional para apresentar a empresa, os serviços de recarga, as unidades, a tecnologia, o aplicativo e os canais de contato.
 
-**Estado atual do código (dez/2026):** o repositório contém apenas `README.md` e este arquivo. **Não há código, stack, dependências nem assets.** A stack ainda não foi definida.
+**Estado atual do código (dez/2026):** site estático implementado (v1), sem build e sem dependências.
+
+- **Stack:** HTML + CSS + JavaScript puro. Arquivos: `index.html`, `assets/css/styles.css`, `assets/js/main.js`.
+- **Fonte:** Archivo (variável, eixos peso e largura), self-host em `assets/fonts/` (sem Google Fonts em runtime).
+- **Rodar local:** `python3 -m http.server 8000` na raiz e abrir http://localhost:8000.
+- **Imagens:** nenhuma foto real no repo ainda. Espaços reservados marcados com `TODO` no HTML; lista de arquivos esperados em `assets/img/README.md`.
+- **Logo:** arquivo enviado pelo desenvolvedor (dez/2026) guardado sem alteração em `assets/brand/logo-evgreen-original.webp` (é o avatar circular, fundo azul). Para o site, o fundo azul foi removido por chave de cor, sem mexer no desenho: `assets/img/logo-evgreen.png` (mestre) e `logo-evgreen-{320,480,640}.webp`. Favicons (`favicon-64.png`, `apple-touch-icon.png`, `icon-512.png`) são o avatar circular original. A logo tem texto branco: **só usar sobre fundo escuro**. Pedir ao cliente a versão vetorial (SVG/PDF) para substituir.
+- **Hero:** foto da fachada enviada pelo desenvolvedor (dez/2026), guardada sem alteração em `assets/brand/hero-fachada-original.webp` (2000×1130). No site: `assets/img/hero-{800,1280,2000}.webp` (nitidez leve, sem mudar cor) via `srcset`, e `hero-mobile.webp` (recorte vertical centrado no letreiro) para celular em pé. Enquadramento em `styles.css` (seção hero): telas baixas sobem a foto 3,5%; celular em pé mostra o letreiro inteiro no topo e preenche o resto com a mesma foto desfocada. O "letreiro" provisório com a logo foi removido.
+- **Imagens ilustrativas (dez/2026):** `sobre-{800,1200,1600}.webp` foi gerada por IA (Canva), sem marca; aparece com a etiqueta "Imagem ilustrativa". Card Cidade Satélite e galeria usam recortes da foto real da fachada (`unidade-fachada.webp`, `galeria-fachada*`, `galeria-letreiro*`) — confirmar com o cliente de qual unidade é a foto. Também geradas por IA, com a mesma etiqueta: `app-ilustracao-{800,1200}.webp` (celular com mapa genérico; **não é a tela real do app**) e `galeria-carregador*.webp` (carregador genérico). O card São Francisco / Centro continua sem foto de propósito. Trocar as ilustrativas por fotos/capturas reais quando o cliente enviar.
+- **Formulário:** sem backend; valida e abre o WhatsApp com a mensagem preenchida.
 
 - A prévia anterior (https://ev-green-chargeway.lovable.app) foi feita no Lovable e **seu código não está neste repositório**. Use-a só como referência de conteúdo/estrutura; não assuma que algo dela está aprovado pelo cliente.
 - Ao definir a stack, prefira algo simples e leve (site estático, sem backend). Registre aqui a decisão e os comandos de build/dev/teste.
@@ -29,16 +38,16 @@ Site institucional profissional para apresentar a empresa, os serviços de recar
 ## 4. Identidade visual e referências
 
 - Direção: tecnologia, modernidade, confiança; premium, limpo e profissional.
-- **Tema escuro.** Paleta de referência:
+- **Tema escuro.** Paleta **proposta** como direção visual do site (ainda sujeita à validação do cliente; **não é a identidade visual oficial da empresa**). Se o cliente fornecer logotipo ou cores oficiais, eles prevalecem:
   - `#07111C` fundo principal (azul-marinho profundo)
   - `#101F32` superfícies/cards
   - `#00E5D0` destaque ciano
   - `#00AFA5` destaque verde-água / estados secundários
-- Imagens: veículos elétricos e estações de recarga (de preferência fotos reais da empresa).
+- Imagens: veículos elétricos e estações de recarga. Priorize materiais **fornecidos ou autorizados pelo cliente**. Não reutilize imagens de terceiros (inclusive do Instagram) sem autorização confirmada.
 - Mobile first, com atenção especial à experiência mobile.
 - Evitar: cara de template genérico, excesso de efeitos e animações, decoração sem função, informação inventada.
 - **Referência de qualidade:** https://whitebubbles.com.br/ (outro site do mesmo cliente). Use como padrão de organização e acabamento; **não copie o conteúdo nem a identidade visual**.
-- Instagram oficial (fonte de fotos e informações): https://www.instagram.com/evgreenrr/
+- Instagram oficial: https://www.instagram.com/evgreenrr/. Serve de referência para pesquisar conteúdo e identidade. **Isso não autoriza automaticamente reutilizar as imagens dele.** Antes de usar qualquer imagem no site, confirme com o cliente.
 
 ## 5. Estrutura e funcionalidades previstas
 
@@ -54,7 +63,7 @@ Orientação inicial (ajustável):
 8. Perguntas frequentes
 9. Contato + formulário que abre o WhatsApp com a mensagem preenchida (`https://wa.me/5595991386959?text=...`)
 
-Nada disso está implementado ainda.
+Tudo implementado na v1 (ver seção 2). Seções 3 e 4 aparecem na ordem Estações → Como funciona, como no mockup aprovado.
 
 ## 6. Dados conhecidos
 
@@ -63,20 +72,25 @@ Nada disso está implementado ainda.
 | WhatsApp | (95) 99138-6959 → `5595991386959` | Informado; testar o funcionamento |
 | E-mail | evgreen100925@gmail.com | Informado |
 | Instagram | @evgreenrr | Confirmado |
-| Unidade 1 (matriz) | Cidade Satélite — Center Satellite, local 65 | Endereço completo a validar |
-| Unidade 2 | São Francisco / Centro | Registro impreciso; validar bairro e endereço |
+| Unidades | Informação **preliminar**: menção a Cidade Satélite (Center Satellite, local 65; citada como matriz) e menção imprecisa a São Francisco ou Centro (não está claro qual) | **Não confirmado.** Não presuma que existem duas unidades físicas. Confirme direto com o Ismael a quantidade de unidades, os bairros e os endereços |
+| App Android | https://play.google.com/store/apps/details?id=br.com.evgreen.app | Informado pelo desenvolvedor (dez/2026); abrir e conferir |
+| App iOS | https://apps.apple.com/br/app/ev-green/id6805609885 | Informado pelo desenvolvedor (dez/2026); abrir e conferir |
 | Domínio | evgreen.com.br **está ocupado** | Alternativa não definida |
 
 ## 7. Pendências e informações a validar
 
 Até a confirmação pelo cliente, **não publique estes dados como fatos**. Use placeholders claramente marcados (ex.: `<!-- TODO: validar com cliente -->`) ou omita a informação.
 
-- [ ] Stack e estrutura do projeto (nada definido ainda).
-- [ ] Endereços completos e confirmação das unidades (quantas existem e onde, se a 2ª é em São Francisco ou no Centro).
+- [x] Stack e estrutura do projeto (HTML/CSS/JS estático — ver seção 2).
+- [ ] Unidades: confirmar direto com o Ismael quantas existem, os bairros e os endereços completos (as menções a Cidade Satélite/Center Satellite e São Francisco ou Centro são preliminares).
+- [ ] Paleta de cores: validar a proposta com o cliente ou receber as cores oficiais.
 - [ ] Potência dos carregadores e tipos de conectores.
 - [ ] Horários de funcionamento e preços (e se devem ser divulgados).
-- [ ] Links oficiais do app na Play Store e na App Store (nome exato do app).
-- [ ] Imagens reais da empresa, das estações e do app; logotipo em boa resolução (de preferência SVG).
+- [ ] Links do app: recebidos e aplicados; falta abrir cada um e confirmar que é o app certo.
+- [x] Logo oficial aplicada (raster). [ ] Pedir versão vetorial.
+- [x] Foto de capa da Hero aplicada (2000px). [ ] Se houver arquivo maior/original da câmera, trocar para ganhar nitidez em telas 2K+.
+- [ ] FAQ "Preciso utilizar o aplicativo?": confirmar se o app é obrigatório para iniciar a recarga.
+- [ ] Imagens reais da empresa, das estações e do app, fornecidas ou autorizadas pelo cliente; logotipo em boa resolução (de preferência SVG).
 - [ ] Textos institucionais (história, missão, diferenciais) validados pelo cliente.
 - [ ] Conteúdo do FAQ.
 - [ ] Teste do link do WhatsApp e do formulário.
