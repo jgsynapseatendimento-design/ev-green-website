@@ -92,7 +92,7 @@ Até a confirmação pelo cliente, **não publique estes dados como fatos**. Use
 - [ ] FAQ "Preciso utilizar o aplicativo?": confirmar se o app é obrigatório para iniciar a recarga.
 - [ ] Imagens reais da empresa, das estações e do app, fornecidas ou autorizadas pelo cliente; logotipo em boa resolução (de preferência SVG).
 - [ ] Textos institucionais (história, missão, diferenciais) validados pelo cliente.
-- [ ] Conteúdo do FAQ.
+- [ ] Conteúdo do FAQ: reescrito (dez/2026) com 7 perguntas, sem inventar dados. Pendentes com TODO no HTML: tipos de conector/potência, app obrigatório, preços/horários (e se divulgar), se atende frotas/empresas (remover a pergunta se não).
 - [ ] Teste do link do WhatsApp e do formulário.
 - [ ] Mapas e localização (embed do Google Maps / link de rota para cada unidade).
 - [ ] Domínio (evgreen.com.br ocupado; verificar a disponibilidade real de alternativas antes de sugerir) e hospedagem/publicação.
