@@ -16,22 +16,12 @@
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
   }
 
-  /* ---------- parallax suave da hero ---------- */
-  var parallax = document.querySelector('[data-parallax]');
+  /* header muda ao rolar (sem parallax: mais leve) */
   var ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () {
-      onScrollHeader();
-      if (parallax && !reduceMotion.matches) {
-        var y = window.scrollY;
-        if (y < window.innerHeight * 1.2) {
-          parallax.style.transform = 'translate3d(0,' + (y * 0.18).toFixed(1) + 'px,0)';
-        }
-      }
-      ticking = false;
-    });
+    requestAnimationFrame(function () { onScrollHeader(); ticking = false; });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScrollHeader();
