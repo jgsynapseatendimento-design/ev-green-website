@@ -172,13 +172,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
   height: var(--header-h);
-  transition: background-color .35s var(--ease), border-color .35s var(--ease), backdrop-filter .35s;
+  transition: background-color .35s var(--ease), border-color .35s var(--ease);
   border-bottom: 1px solid transparent;
 }
 .site-header.is-scrolled {
-  background: rgba(7, 17, 28, 0.86);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(7, 17, 28, 0.95);
   border-bottom-color: var(--line);
 }
 .site-header__inner {
@@ -241,7 +239,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 2rem;
     padding: calc(var(--header-h) + 1.5rem) var(--gutter) 2rem;
     background: rgba(7, 17, 28, 0.97);
-    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     overflow-y: auto;
     visibility: hidden; opacity: 0;
     transition: opacity .3s var(--ease), visibility 0s linear .3s;
@@ -320,12 +317,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-align: center;
 }
 .hero__media {
-  position: absolute; inset: -6% 0 -6% 0; z-index: -2;
+  position: absolute; inset: 0; z-index: -2;
   background:
     radial-gradient(70% 55% at 50% 108%, rgba(0, 229, 208, 0.28), transparent 70%),
     radial-gradient(40% 40% at 85% 10%, rgba(0, 175, 165, 0.18), transparent 70%),
     linear-gradient(180deg, #0A2236 0%, var(--petrol) 40%, var(--navy) 100%);
-  will-change: transform;
 }
 /* piso em perspectiva: lembra a baia de recarga enquanto a foto não chega */
 .hero__media::after {
@@ -341,17 +337,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__media picture { position: absolute; inset: 0; }
 /* foto da fachada: enquadra o letreiro e a entrada da baia */
 .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 40%; }
+/* foto inteira na largura, presa no topo (céu, bandeira e letreiro visíveis);
+   se a tela for mais alta que a foto, o fundo desfocado pronto completa embaixo */
+.hero:has(.hero__media img) .hero__media { background: #07111C url("../img/hero-blur.webp") center bottom / cover no-repeat; }
+@media not ((max-width: 700px) and (orientation: portrait)) {
+  .hero__media img {
+    height: auto; object-fit: initial;
+    -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 85%, transparent 100%);
+  }
+}
 .hero:has(.hero__media img) .hero__media::after { display: none; }
 /* com foto: véu escuro só onde o texto pede leitura, sem apagar a fachada */
 .hero:has(.hero__media img) .hero__shade {
   background:
-    radial-gradient(58% 46% at 50% 60%, rgba(7, 17, 28, 0.62), transparent 78%),
-    linear-gradient(180deg, rgba(7, 17, 28, 0.72) 0%, rgba(7, 17, 28, 0.2) 16%, rgba(7, 17, 28, 0.18) 24%, rgba(7, 17, 28, 0.4) 55%, rgba(7, 17, 28, 0.92) 100%);
+    radial-gradient(52% 40% at 50% 58%, rgba(7, 17, 28, 0.5), transparent 78%),
+    linear-gradient(180deg, rgba(7, 17, 28, 0.55) 0%, rgba(7, 17, 28, 0.05) 14%, rgba(7, 17, 28, 0.08) 30%, rgba(7, 17, 28, 0.3) 62%, rgba(7, 17, 28, 0.9) 100%);
 }
 /* telas largas e baixas: sobe a foto para o letreiro não encostar no título */
-@media (orientation: landscape) and (max-height: 900px) {
-  .hero__media picture { top: -3.5%; bottom: 3.5%; }
-}
 /* celular deitado: pouca altura, o título cobre o letreiro; véu mais firme para leitura */
 @media (orientation: landscape) and (max-height: 500px) {
   .hero:has(.hero__media img) .hero__shade { background: rgba(7, 17, 28, 0.66); }
@@ -361,9 +364,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 700px) and (orientation: portrait) {
   .hero__media::before {
     content: ""; position: absolute; inset: 0;
-    background: url("../img/hero-800.webp") 55% 70% / cover no-repeat;
-    filter: blur(22px) brightness(0.55) saturate(1.1);
-    transform: scale(1.15);
+    background: url("../img/hero-blur.webp") 55% 70% / cover no-repeat;
   }
   .hero__media picture { top: 5.4%; bottom: auto; }
   .hero__media img {
@@ -428,15 +429,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
 
-.hero__scroll {
-  position: absolute; left: 50%; bottom: 1.75rem; translate: -50% 0;
-  width: 26px; height: 42px; border: 1.5px solid rgba(244, 247, 248, 0.5); border-radius: 14px;
-}
-.hero__scroll span {
-  position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px;
-  background: var(--cyan); border-radius: 2px;
-}
-
 /* sequência de entrada da hero (único momento orquestrado) */
 .js .hero__line, .js .hero__lead, .js .hero__actions > * { opacity: 0; transform: translateY(18px); }
 .js .charge-bar span { transform: scaleX(0); transform-origin: left; }
@@ -451,12 +443,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .is-loaded .hero__lead { transition-delay: .75s; }
 .is-loaded .hero__actions > :nth-child(1) { transition-delay: .9s; }
 .is-loaded .hero__actions > :nth-child(2) { transition-delay: 1s; }
-.is-loaded .hero__scroll span { animation: scroll-dot 2.2s var(--ease) 2s infinite; }
-@keyframes scroll-dot {
-  0% { opacity: 0; transform: translateY(0); }
-  30% { opacity: 1; }
-  80%, 100% { opacity: 0; transform: translateY(14px); }
-}
 
 /* ---------- sobre ---------- */
 .about {
@@ -667,7 +653,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: min(1100px, 94vw); max-height: 90vh; padding: 0; border: 0; border-radius: var(--r-md);
   background: transparent; overflow: visible;
 }
-.lightbox::backdrop { background: rgba(4, 10, 17, 0.88); backdrop-filter: blur(6px); }
+.lightbox::backdrop { background: rgba(4, 10, 17, 0.92); }
 .lightbox__img { width: 100%; max-height: 86vh; object-fit: contain; border-radius: var(--r-md); }
 .lightbox__close {
   position: absolute; top: -48px; right: 0;
@@ -853,7 +839,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .stations__list { grid-template-columns: 1fr; }
   .hero { padding-bottom: 5rem; }
   .hero__actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; }
-  .hero__scroll { display: none; }
   .site-footer__grid { grid-template-columns: 1fr; }
   .store-buttons .store-btn { flex: 1 1 200px; justify-content: center; }
 }
@@ -876,7 +861,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .js .reveal, .js .hero__line, .js .hero__lead, .js .hero__actions > * { opacity: 1; transform: none; }
   .js .charge-bar span { transform: none; }
   .js .steps__list::after { transform: none; }
-  .hero__media { will-change: auto; }
 }
 
 /* etiqueta para imagens ilustrativas (geradas, não são fotos da empresa) */
