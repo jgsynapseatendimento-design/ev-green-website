@@ -901,3 +901,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 600px) {
   .gallery__grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- divisor em aba: Estações → Como funciona (desce no centro) e Como funciona → App (sobe no centro) ---------- */
+.steps { position: relative; }
+.steps::before, .steps::after {
+  content: ""; position: absolute; left: 50%; translate: -50% 0; z-index: 0; pointer-events: none;
+  width: min(760px, 62%); height: clamp(28px, 2vw + 18px, 48px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0C12 0 16 3 18 10L22 37C24 44 28 47 38 47H562C572 47 576 44 578 37L582 10C584 3 588 0 600 0Z' fill='%2307111C'/%3E%3Cpath d='M0 .5C12 .5 16 3.5 18 10.5L22 37C24 44 28 47 38 47H562C572 47 576 44 578 37L582 10.5C584 3.5 588 .5 600 .5' fill='none' stroke='rgba(170,183,196,0.22)' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.steps::before { top: -1px; }
+.steps::after { bottom: -1px; transform: scaleY(-1); }
+.steps > .container { position: relative; z-index: 1; }
+@media (max-width: 700px) { .steps::before, .steps::after { width: 78%; } }
