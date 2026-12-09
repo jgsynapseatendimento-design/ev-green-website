@@ -15,7 +15,14 @@ Documento de contexto para desenvolvimento. Leia antes de qualquer alteração e
 
 Site institucional profissional para apresentar a empresa, os serviços de recarga, as unidades, a tecnologia, o aplicativo e os canais de contato.
 
-**Estado atual do código (dez/2026):** o repositório contém apenas `README.md` e este arquivo. **Não há código, stack, dependências nem assets.** A stack ainda não foi definida.
+**Estado atual do código (dez/2026):** site estático implementado (v1), sem build e sem dependências.
+
+- **Stack:** HTML + CSS + JavaScript puro. Arquivos: `index.html`, `assets/css/styles.css`, `assets/js/main.js`.
+- **Fonte:** Archivo (variável, eixos peso e largura), self-host em `assets/fonts/` (sem Google Fonts em runtime).
+- **Rodar local:** `python3 -m http.server 8000` na raiz e abrir http://localhost:8000.
+- **Imagens:** nenhuma foto real no repo ainda. Espaços reservados marcados com `TODO` no HTML; lista de arquivos esperados em `assets/img/README.md`.
+- **Logo:** arquivo oficial **não está no repo**. Header/rodapé usam texto provisório "EV GREEN" (não é a logo). Trocar quando o arquivo chegar.
+- **Formulário:** sem backend; valida e abre o WhatsApp com a mensagem preenchida.
 
 - A prévia anterior (https://ev-green-chargeway.lovable.app) foi feita no Lovable e **seu código não está neste repositório**. Use-a só como referência de conteúdo/estrutura; não assuma que algo dela está aprovado pelo cliente.
 - Ao definir a stack, prefira algo simples e leve (site estático, sem backend). Registre aqui a decisão e os comandos de build/dev/teste.
@@ -54,7 +61,7 @@ Orientação inicial (ajustável):
 8. Perguntas frequentes
 9. Contato + formulário que abre o WhatsApp com a mensagem preenchida (`https://wa.me/5595991386959?text=...`)
 
-Nada disso está implementado ainda.
+Tudo implementado na v1 (ver seção 2). Seções 3 e 4 aparecem na ordem Estações → Como funciona, como no mockup aprovado.
 
 ## 6. Dados conhecidos
 
@@ -64,18 +71,22 @@ Nada disso está implementado ainda.
 | E-mail | evgreen100925@gmail.com | Informado |
 | Instagram | @evgreenrr | Confirmado |
 | Unidades | Informação **preliminar**: menção a Cidade Satélite (Center Satellite, local 65; citada como matriz) e menção imprecisa a São Francisco ou Centro (não está claro qual) | **Não confirmado.** Não presuma que existem duas unidades físicas. Confirme direto com o Ismael a quantidade de unidades, os bairros e os endereços |
+| App Android | https://play.google.com/store/apps/details?id=br.com.evgreen.app | Informado pelo desenvolvedor (dez/2026); abrir e conferir |
+| App iOS | https://apps.apple.com/br/app/ev-green/id6805609885 | Informado pelo desenvolvedor (dez/2026); abrir e conferir |
 | Domínio | evgreen.com.br **está ocupado** | Alternativa não definida |
 
 ## 7. Pendências e informações a validar
 
 Até a confirmação pelo cliente, **não publique estes dados como fatos**. Use placeholders claramente marcados (ex.: `<!-- TODO: validar com cliente -->`) ou omita a informação.
 
-- [ ] Stack e estrutura do projeto (nada definido ainda).
+- [x] Stack e estrutura do projeto (HTML/CSS/JS estático — ver seção 2).
 - [ ] Unidades: confirmar direto com o Ismael quantas existem, os bairros e os endereços completos (as menções a Cidade Satélite/Center Satellite e São Francisco ou Centro são preliminares).
 - [ ] Paleta de cores: validar a proposta com o cliente ou receber as cores oficiais.
 - [ ] Potência dos carregadores e tipos de conectores.
 - [ ] Horários de funcionamento e preços (e se devem ser divulgados).
-- [ ] Links oficiais do app na Play Store e na App Store (nome exato do app).
+- [ ] Links do app: recebidos e aplicados; falta abrir cada um e confirmar que é o app certo.
+- [ ] Logo oficial (arquivo) e foto de capa da Hero: não estão no repositório.
+- [ ] FAQ "Preciso utilizar o aplicativo?": confirmar se o app é obrigatório para iniciar a recarga.
 - [ ] Imagens reais da empresa, das estações e do app, fornecidas ou autorizadas pelo cliente; logotipo em boa resolução (de preferência SVG).
 - [ ] Textos institucionais (história, missão, diferenciais) validados pelo cliente.
 - [ ] Conteúdo do FAQ.
