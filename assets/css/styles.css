@@ -494,7 +494,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transform: translateY(-4px);
   box-shadow: 0 18px 40px -24px rgba(0, 229, 208, 0.45);
 }
-.station__photo { aspect-ratio: 16 / 10; border-radius: calc(var(--r-md) - 6px); }
+.station__photo { aspect-ratio: 4 / 3; border-radius: calc(var(--r-md) - 6px); }
 .station__body { padding: 1rem 0.6rem 0.6rem; }
 .station__name {
   display: flex; align-items: center; gap: 0.45rem;
