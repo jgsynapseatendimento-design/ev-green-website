@@ -16,8 +16,8 @@
   <meta property="og:description" content="Estações de recarga para veículos elétricos em Boa Vista, Roraima.">
   <!-- TODO: og:image e og:url quando houver foto de capa aprovada e domínio definido -->
 
-  <!-- TODO: favicon com a logo oficial (SVG/PNG) quando o arquivo for enviado -->
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -47,8 +47,10 @@
   <!-- ========== HEADER ========== -->
   <header class="site-header" id="topo" data-header>
     <div class="container site-header__inner">
-      <!-- TODO: substituir pelo arquivo oficial da logo (assets/img/logo.svg) quando for enviado. Texto provisório, não é a logo. -->
-      <a class="brand" href="#inicio" aria-label="EV GREEN — voltar ao início">EV GREEN</a>
+      <!-- Logo oficial (fundo transparente a partir do arquivo enviado). TODO: trocar por SVG vetorial quando houver. -->
+      <a class="brand" href="#inicio" aria-label="EV GREEN — voltar ao início">
+        <img class="brand__logo" src="assets/img/logo-evgreen-320.webp" srcset="assets/img/logo-evgreen-320.webp 320w, assets/img/logo-evgreen-480.webp 480w, assets/img/logo-evgreen-640.webp 640w" sizes="(max-width: 600px) 120px, 140px" width="320" height="115" alt="EV GREEN" fetchpriority="high">
+      </a>
 
       <nav class="nav" id="menu" aria-label="Navegação principal" data-nav>
         <ul class="nav__list">
@@ -86,6 +88,10 @@
         -->
       </div>
       <div class="hero__shade" aria-hidden="true"></div>
+      <!-- Enquanto a foto de capa não chega, a marca ocupa o lugar do letreiro da fachada. Remover ao inserir hero.webp. -->
+      <div class="hero__sign" aria-hidden="true">
+        <img src="assets/img/logo-evgreen-640.webp" width="640" height="230" alt="" decoding="async">
+      </div>
 
       <div class="container hero__content">
         <h1 class="hero__title" id="hero-title">
@@ -116,14 +122,14 @@
     <section class="about" id="sobre" aria-labelledby="sobre-title">
       <div class="about__media reveal">
         <!-- TODO: foto de veículo elétrico conectado a um carregador EV GREEN (fornecida/autorizada pelo cliente). Proporção 4:3. -->
-        <div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto de veículo elétrico em recarga">
-          <span class="photo-slot__note">Foto em breve</span>
+        <div class="photo-slot photo-slot--fill photo-slot--frame" role="img" aria-label="Espaço reservado para foto de veículo elétrico em recarga">
+          <span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto: veículo conectado a um carregador EV GREEN</span>
         </div>
       </div>
       <div class="about__body">
         <h2 class="section-title reveal" id="sobre-title">Uma nova forma de viver a <em>mobilidade elétrica.</em></h2>
         <p class="reveal">A EV GREEN atua com soluções de recarga para veículos elétricos, aproximando a mobilidade elétrica do dia a dia das pessoas.</p>
-        <span class="rule reveal" aria-hidden="true"></span>
+        <span class="cable reveal" aria-hidden="true"><svg class="cable__plug"><use href="#i-plug-h"/></svg></span>
         <p class="about__sub reveal">Conheça nossas estações e descubra como tornar sua experiência de recarga mais prática.</p>
       </div>
     </section>
@@ -144,6 +150,7 @@
           <!-- Cartão 1 — endereço e link de mapa: TODO validar com o cliente -->
           <li class="station reveal" data-station="cidade-satelite">
             <div class="station__photo photo-slot" role="img" aria-label="Espaço reservado para foto da unidade Cidade Satélite">
+              <span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto da unidade</span>
               <!-- TODO: <img src="assets/img/unidade-cidade-satelite.webp" alt="Fachada da unidade EV GREEN Cidade Satélite" width="800" height="500" loading="lazy" decoding="async"> -->
             </div>
             <div class="station__body">
@@ -159,6 +166,7 @@
           <!-- Cartão 2 — endereço e link de mapa: TODO validar com o cliente -->
           <li class="station reveal" data-station="sao-francisco-centro">
             <div class="station__photo photo-slot" role="img" aria-label="Espaço reservado para foto da unidade São Francisco / Centro">
+              <span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto da unidade</span>
               <!-- TODO: <img src="assets/img/unidade-sao-francisco.webp" alt="Fachada da unidade EV GREEN São Francisco / Centro" width="800" height="500" loading="lazy" decoding="async"> -->
             </div>
             <div class="station__body">
@@ -186,7 +194,7 @@
             <p>Localize uma estação EV GREEN.</p>
           </li>
           <li class="step reveal">
-            <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-plug"/></svg></span>
+            <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-car"/></svg></span>
             <h3 class="step__title"><span class="step__num">02.</span> Inicie sua recarga.</h3>
             <p>Utilize o aplicativo para acessar os recursos de recarga disponíveis.</p>
           </li>
@@ -204,9 +212,10 @@
       <div class="container app__grid">
         <div class="app__device reveal" aria-hidden="true">
           <div class="phone">
+            <span class="phone__btn phone__btn--a"></span><span class="phone__btn phone__btn--b"></span><span class="phone__btn phone__btn--c"></span>
             <div class="phone__screen">
               <!-- TODO: captura real do aplicativo EV GREEN (≈1170×2532). Ex.: <img src="assets/img/app-tela.webp" alt="Tela do aplicativo EV GREEN" loading="lazy"> -->
-              <span class="photo-slot__note">Tela do app em breve</span>
+              <span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Captura real do app</span>
             </div>
           </div>
         </div>
@@ -232,7 +241,7 @@
       <div class="container benefits__grid">
         <div class="benefits__intro reveal">
           <h2 class="section-title" id="beneficios-title">Mobilidade elétrica com mais <em>praticidade.</em></h2>
-          <span class="rule" aria-hidden="true"></span>
+          <span class="cable" aria-hidden="true"><svg class="cable__plug"><use href="#i-plug-h"/></svg></span>
         </div>
         <ul class="benefits__list" role="list">
           <li class="benefit reveal"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><p>Facilidade para encontrar pontos de recarga.</p></li>
@@ -255,9 +264,9 @@
           A ampliação (lightbox) já funciona para qualquer item com data-full.
         -->
         <ul class="gallery__grid" role="list" data-gallery>
-          <li class="gallery__item gallery__item--wide reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto da EV GREEN"><span class="photo-slot__note">Foto em breve</span></div></li>
-          <li class="gallery__item reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto da EV GREEN"></div></li>
-          <li class="gallery__item reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto da EV GREEN"></div></li>
+          <li class="gallery__item reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto da fachada"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Fachada da unidade</span></div></li>
+          <li class="gallery__item gallery__item--wide reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto do letreiro"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Letreiro / eletroposto</span></div></li>
+          <li class="gallery__item reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto do carregador"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Carregador em uso</span></div></li>
         </ul>
       </div>
     </section>
@@ -293,7 +302,7 @@
           </div>
         </section>
 
-        <section class="contact" id="contato" aria-labelledby="contato-title">
+        <section class="contact panel" id="contato" aria-labelledby="contato-title">
           <div class="contact__info reveal">
             <h2 class="section-title section-title--sm" id="contato-title">Vamos conversar?</h2>
             <p>Precisa de ajuda ou deseja saber mais sobre a EV GREEN? Entre em contato com nossa equipe.</p>
@@ -349,8 +358,9 @@
   <footer class="site-footer">
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
-        <!-- TODO: logo oficial -->
-        <a class="brand" href="#inicio">EV GREEN</a>
+        <a class="brand brand--footer" href="#inicio" aria-label="EV GREEN — voltar ao início">
+          <img class="brand__logo" src="assets/img/logo-evgreen-320.webp" srcset="assets/img/logo-evgreen-320.webp 320w, assets/img/logo-evgreen-480.webp 480w, assets/img/logo-evgreen-640.webp 640w" sizes="180px" width="320" height="115" alt="EV GREEN" loading="lazy" decoding="async">
+        </a>
         <p>Soluções de recarga para veículos elétricos.</p>
         <p class="site-footer__place">Boa Vista — Roraima, Brasil</p>
       </div>
@@ -388,6 +398,10 @@
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-plug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 16.5H4a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .6-1.4L5.5 9l1.6-3.2A1.5 1.5 0 0 1 8.4 5h7.2a1.5 1.5 0 0 1 1.3.8L18.5 9l1.9 1.9a2 2 0 0 1 .6 1.4v3.2a1 1 0 0 1-1 1h-1M9 16.5h6M5.5 9h13"/><circle cx="7" cy="16.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <!-- plugue horizontal: ecoa o cabo do logotipo -->
+    <symbol id="i-plug-h" viewBox="0 0 24 16"><path fill="currentColor" d="M10 3h6a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-6zM3 5h7v2H3zM3 9h7v2H3zM20 7h4v2h-4z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 12.5 2.7 2.7L16.5 9"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10.5 18.5h3"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8z"/></symbol>

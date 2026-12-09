@@ -1,10 +1,10 @@
 # Imagens do site
 
-Pasta vazia de propósito: nenhuma foto foi enviada/autorizada ainda. Ao receber, salvar aqui (WebP, otimizado) e descomentar o `<img>` correspondente em `index.html` (procure por `TODO`).
+Fotos: nenhuma foi enviada/autorizada ainda (só a logo). Ao receber, salvar aqui (WebP, otimizado) e descomentar o `<img>` correspondente em `index.html` (procure por `TODO`).
 
 | Arquivo esperado | Onde aparece | Tamanho sugerido |
 |---|---|---|
-| `logo.svg` | header, rodapé, favicon | vetor |
+| `logo-evgreen*.webp/png` | header, rodapé | ✅ já aplicado (raster). Ideal: receber SVG |
 | `hero.webp` | Hero (foto de capa / fachada) | 1920×1080 |
 | `sobre.webp` | Sobre (veículo conectado ao carregador) | 1200×900 |
 | `unidade-cidade-satelite.webp` | Card Cidade Satélite | 800×500 |
