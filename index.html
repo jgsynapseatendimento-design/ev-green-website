@@ -116,9 +116,10 @@
     <!-- ========== SOBRE ========== -->
     <section class="about" id="sobre" aria-labelledby="sobre-title">
       <div class="about__media reveal">
-        <!-- TODO: foto de veículo elétrico conectado a um carregador EV GREEN (fornecida/autorizada pelo cliente). Proporção 4:3. -->
-        <div class="photo-slot photo-slot--fill photo-slot--frame" role="img" aria-label="Espaço reservado para foto de veículo elétrico em recarga">
-          <span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto: veículo conectado a um carregador EV GREEN</span>
+        <!-- Imagem ilustrativa gerada por IA (não é foto da EV GREEN). TODO: trocar por foto real autorizada pelo cliente. -->
+        <div class="photo-slot photo-slot--fill photo-slot--frame">
+          <img src="assets/img/sobre-1200.webp" srcset="assets/img/sobre-800.webp 800w, assets/img/sobre-1200.webp 1200w, assets/img/sobre-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" alt="Veículo elétrico conectado a um carregador (imagem ilustrativa)" loading="lazy" decoding="async">
+          <span class="img-tag">Imagem ilustrativa</span>
         </div>
       </div>
       <div class="about__body">
@@ -144,9 +145,9 @@
         <ul class="stations__list" role="list">
           <!-- Cartão 1 — endereço e link de mapa: TODO validar com o cliente -->
           <li class="station reveal" data-station="cidade-satelite">
-            <div class="station__photo photo-slot" role="img" aria-label="Espaço reservado para foto da unidade Cidade Satélite">
-              <span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto da unidade</span>
-              <!-- TODO: <img src="assets/img/unidade-cidade-satelite.webp" alt="Fachada da unidade EV GREEN Cidade Satélite" width="800" height="500" loading="lazy" decoding="async"> -->
+            <!-- Foto real da fachada enviada pelo desenvolvedor. TODO: confirmar com o cliente se é a unidade Cidade Satélite. -->
+            <div class="station__photo photo-slot">
+              <img src="assets/img/unidade-fachada.webp" alt="Fachada do eletroposto EV GREEN" width="800" height="500" loading="lazy" decoding="async">
             </div>
             <div class="station__body">
               <h3 class="station__name">
@@ -259,8 +260,8 @@
           A ampliação (lightbox) já funciona para qualquer item com data-full.
         -->
         <ul class="gallery__grid" role="list" data-gallery>
-          <li class="gallery__item reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto da fachada"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Fachada da unidade</span></div></li>
-          <li class="gallery__item gallery__item--wide reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto do letreiro"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Letreiro / eletroposto</span></div></li>
+          <li class="gallery__item reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-fachada.webp"><img src="assets/img/galeria-fachada-thumb.webp" alt="Fachada do eletroposto EV GREEN" width="800" height="452" loading="lazy" decoding="async"></button></li>
+          <li class="gallery__item gallery__item--wide reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-letreiro.webp"><img src="assets/img/galeria-letreiro-thumb.webp" alt="Letreiro EV GREEN Eletroposto" width="800" height="478" loading="lazy" decoding="async"></button></li>
           <li class="gallery__item reveal"><div class="photo-slot photo-slot--fill" role="img" aria-label="Espaço reservado para foto do carregador"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Carregador em uso</span></div></li>
         </ul>
       </div>

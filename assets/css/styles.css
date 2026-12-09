@@ -878,3 +878,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .js .steps__list::after { transform: none; }
   .hero__media { will-change: auto; }
 }
+
+/* etiqueta para imagens ilustrativas (geradas, não são fotos da empresa) */
+.img-tag {
+  position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 2;
+  padding: 0.25rem 0.6rem; border-radius: 999px;
+  font-size: 0.7rem; letter-spacing: 0.02em; color: rgba(244, 247, 248, 0.85);
+  background: rgba(7, 17, 28, 0.7); border: 1px solid rgba(244, 247, 248, 0.15);
+}
