@@ -907,3 +907,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stations .section-title { max-width: 13em; }
 .app .section-title { max-width: 16em; }
 .benefits { padding-block: clamp(2.75rem, 2rem + 3vw, 4.25rem); }
+
+/* Galeria sem fotos: espaço reservado ocupa a altura do item */
+.gallery__item > .photo-slot { width: 100%; height: 100%; }

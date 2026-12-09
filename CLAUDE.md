@@ -23,7 +23,7 @@ Site institucional profissional para apresentar a empresa, os serviços de recar
 - **Imagens:** nenhuma foto real no repo ainda. Espaços reservados marcados com `TODO` no HTML; lista de arquivos esperados em `assets/img/README.md`.
 - **Logo:** arquivo enviado pelo desenvolvedor (dez/2026) guardado sem alteração em `assets/brand/logo-evgreen-original.webp` (é o avatar circular, fundo azul). Para o site, o fundo azul foi removido por chave de cor, sem mexer no desenho: `assets/img/logo-evgreen.png` (mestre) e `logo-evgreen-{320,480,640}.webp`. Favicons (`favicon-64.png`, `apple-touch-icon.png`, `icon-512.png`) são o avatar circular original. A logo tem texto branco: **só usar sobre fundo escuro**. Pedir ao cliente a versão vetorial (SVG/PDF) para substituir.
 - **Hero:** foto da fachada enviada pelo desenvolvedor (dez/2026), guardada sem alteração em `assets/brand/hero-fachada-original.webp` (2000×1130). No site: `assets/img/hero-{800,1280,2000}.webp` (nitidez leve, sem mudar cor) via `srcset`, e `hero-mobile.webp` (recorte vertical centrado no letreiro) para celular em pé. Enquadramento em `styles.css` (seção hero): telas baixas sobem a foto 3,5%; celular em pé mostra o letreiro inteiro no topo e preenche o resto com a mesma foto desfocada. O "letreiro" provisório com a logo foi removido.
-- **Imagens ilustrativas (dez/2026):** `sobre-{800,1200,1600}.webp` foi gerada por IA (Canva), sem marca; aparece com a etiqueta "Imagem ilustrativa". Card Cidade Satélite e galeria usam recortes da foto real da fachada (`unidade-fachada.webp`, `galeria-fachada*`, `galeria-letreiro*`) — confirmar com o cliente de qual unidade é a foto. Também geradas por IA, com a mesma etiqueta: `app-ilustracao-{800,1200}.webp` (celular com mapa genérico; **não é a tela real do app**) e `galeria-carregador*.webp` (carregador genérico). O card São Francisco / Centro continua sem foto de propósito. Trocar as ilustrativas por fotos/capturas reais quando o cliente enviar.
+- **Imagens ilustrativas (dez/2026):** `sobre-{800,1200,1600}.webp` e `app-ilustracao-{800,1200}.webp` foram geradas por IA (Canva) e aparecem com a etiqueta "Imagem ilustrativa" (a do app **não é a tela real do app**). A pedido do desenvolvedor, os cards de unidade e a galeria estão **sem fotos** (espaços "Foto da unidade" / "Foto em breve") até o cliente enviar as reais; os recortes anteriores e o carregador gerado por IA foram removidos. Trocar as ilustrativas por fotos/capturas reais quando o cliente enviar.
 - **Formulário:** sem backend; valida e abre o WhatsApp com a mensagem preenchida.
 
 - A prévia anterior (https://ev-green-chargeway.lovable.app) foi feita no Lovable e **seu código não está neste repositório**. Use-a só como referência de conteúdo/estrutura; não assuma que algo dela está aprovado pelo cliente.
@@ -72,7 +72,7 @@ Tudo implementado na v1 (ver seção 2). Seções 3 e 4 aparecem na ordem Estaç
 | WhatsApp | (95) 99138-6959 → `5595991386959` | Informado; testar o funcionamento |
 | E-mail | evgreen100925@gmail.com | Informado |
 | Instagram | @evgreenrr | Confirmado |
-| Unidades | Informação **preliminar**: menção a Cidade Satélite (Center Satellite, local 65; citada como matriz) e menção imprecisa a São Francisco ou Centro (não está claro qual) | **Não confirmado.** Não presuma que existem duas unidades físicas. Confirme direto com o Ismael a quantidade de unidades, os bairros e os endereços |
+| Unidades | **Cidade Satélite:** Av. Consolação de Matos, 289 — Cidade Satélite, Boa Vista - RR, 69317-474. **São Francisco:** R. Valério Magalhães, 266 — São Francisco, Boa Vista - RR, 69305-150. Links do Google Maps no `index.html` | Informado pelo desenvolvedor (dez/2026) com links do Google Maps |
 | App Android | https://play.google.com/store/apps/details?id=br.com.evgreen.app | Informado pelo desenvolvedor (dez/2026); abrir e conferir |
 | App iOS | https://apps.apple.com/br/app/ev-green/id6805609885 | Informado pelo desenvolvedor (dez/2026); abrir e conferir |
 | Domínio | evgreen.com.br **está ocupado** | Alternativa não definida |
@@ -82,7 +82,7 @@ Tudo implementado na v1 (ver seção 2). Seções 3 e 4 aparecem na ordem Estaç
 Até a confirmação pelo cliente, **não publique estes dados como fatos**. Use placeholders claramente marcados (ex.: `<!-- TODO: validar com cliente -->`) ou omita a informação.
 
 - [x] Stack e estrutura do projeto (HTML/CSS/JS estático — ver seção 2).
-- [ ] Unidades: confirmar direto com o Ismael quantas existem, os bairros e os endereços completos (as menções a Cidade Satélite/Center Satellite e São Francisco ou Centro são preliminares).
+- [x] Unidades: duas — Cidade Satélite e São Francisco, com endereço e link do Google Maps (informado pelo desenvolvedor, dez/2026). [ ] Fotos reais de cada unidade.
 - [ ] Paleta de cores: validar a proposta com o cliente ou receber as cores oficiais.
 - [ ] Potência dos carregadores e tipos de conectores.
 - [ ] Horários de funcionamento e preços (e se devem ser divulgados).
