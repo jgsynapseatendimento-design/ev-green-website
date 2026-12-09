@@ -22,7 +22,7 @@ Site institucional profissional para apresentar a empresa, os serviços de recar
 - **Rodar local:** `python3 -m http.server 8000` na raiz e abrir http://localhost:8000.
 - **Imagens:** nenhuma foto real no repo ainda. Espaços reservados marcados com `TODO` no HTML; lista de arquivos esperados em `assets/img/README.md`.
 - **Logo:** arquivo enviado pelo desenvolvedor (dez/2026) guardado sem alteração em `assets/brand/logo-evgreen-original.webp` (é o avatar circular, fundo azul). Para o site, o fundo azul foi removido por chave de cor, sem mexer no desenho: `assets/img/logo-evgreen.png` (mestre) e `logo-evgreen-{320,480,640}.webp`. Favicons (`favicon-64.png`, `apple-touch-icon.png`, `icon-512.png`) são o avatar circular original. A logo tem texto branco: **só usar sobre fundo escuro**. Pedir ao cliente a versão vetorial (SVG/PDF) para substituir.
-- **Hero:** sem foto original (o mockup não serve como foto). Enquanto não chega, a logo aparece como "letreiro" acima do título (some sozinha quando houver `<img>` em `.hero__media`).
+- **Hero:** foto da fachada enviada pelo desenvolvedor (dez/2026), guardada sem alteração em `assets/brand/hero-fachada-original.webp` (2000×1130). No site: `assets/img/hero-{800,1280,2000}.webp` (nitidez leve, sem mudar cor) via `srcset`, e `hero-mobile.webp` (recorte vertical centrado no letreiro) para celular em pé. Enquadramento em `styles.css` (seção hero): telas baixas sobem a foto 3,5%; celular em pé mostra o letreiro inteiro no topo e preenche o resto com a mesma foto desfocada. O "letreiro" provisório com a logo foi removido.
 - **Formulário:** sem backend; valida e abre o WhatsApp com a mensagem preenchida.
 
 - A prévia anterior (https://ev-green-chargeway.lovable.app) foi feita no Lovable e **seu código não está neste repositório**. Use-a só como referência de conteúdo/estrutura; não assuma que algo dela está aprovado pelo cliente.
@@ -87,7 +87,7 @@ Até a confirmação pelo cliente, **não publique estes dados como fatos**. Use
 - [ ] Horários de funcionamento e preços (e se devem ser divulgados).
 - [ ] Links do app: recebidos e aplicados; falta abrir cada um e confirmar que é o app certo.
 - [x] Logo oficial aplicada (raster). [ ] Pedir versão vetorial.
-- [ ] Foto de capa da Hero em arquivo original (alta resolução).
+- [x] Foto de capa da Hero aplicada (2000px). [ ] Se houver arquivo maior/original da câmera, trocar para ganhar nitidez em telas 2K+.
 - [ ] FAQ "Preciso utilizar o aplicativo?": confirmar se o app é obrigatório para iniciar a recarga.
 - [ ] Imagens reais da empresa, das estações e do app, fornecidas ou autorizadas pelo cliente; logotipo em boa resolução (de preferência SVG).
 - [ ] Textos institucionais (história, missão, diferenciais) validados pelo cliente.

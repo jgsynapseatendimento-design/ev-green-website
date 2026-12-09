@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="EV GREEN">
   <meta property="og:title" content="EV GREEN | Recarga para Veículos Elétricos em Boa Vista">
   <meta property="og:description" content="Estações de recarga para veículos elétricos em Boa Vista, Roraima.">
-  <!-- TODO: og:image e og:url quando houver foto de capa aprovada e domínio definido -->
+  <!-- TODO: og:image (usar assets/img/hero-1280.webp com URL absoluta) e og:url quando o domínio for definido -->
 
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -81,17 +81,12 @@
     <!-- ========== HERO ========== -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero__media" data-parallax aria-hidden="true">
-        <!--
-          TODO: foto de capa (fachada da unidade). Ao receber o arquivo, salvar em
-          assets/img/hero.webp (≈1920px de largura) e descomentar:
-          <img src="assets/img/hero.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
-        -->
+        <picture>
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/img/hero-mobile.webp" width="780" height="864">
+          <img src="assets/img/hero-1280.webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1280.webp 1280w, assets/img/hero-2000.webp 2000w" sizes="max(100vw, 198vh)" alt="" width="2000" height="1130" fetchpriority="high" decoding="async">
+        </picture>
       </div>
       <div class="hero__shade" aria-hidden="true"></div>
-      <!-- Enquanto a foto de capa não chega, a marca ocupa o lugar do letreiro da fachada. Remover ao inserir hero.webp. -->
-      <div class="hero__sign" aria-hidden="true">
-        <img src="assets/img/logo-evgreen-640.webp" width="640" height="230" alt="" decoding="async">
-      </div>
 
       <div class="container hero__content">
         <h1 class="hero__title" id="hero-title">
