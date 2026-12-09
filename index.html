@@ -143,36 +143,32 @@
         </div>
 
         <ul class="stations__list" role="list">
-          <!-- Cartão 1 — endereço e link de mapa: TODO validar com o cliente -->
           <li class="station reveal" data-station="cidade-satelite">
-            <!-- Foto real da fachada enviada pelo desenvolvedor. TODO: confirmar com o cliente se é a unidade Cidade Satélite. -->
-            <div class="station__photo photo-slot">
-              <img src="assets/img/unidade-fachada.webp" alt="Fachada do eletroposto EV GREEN" width="800" height="500" loading="lazy" decoding="async">
+            <div class="station__photo photo-slot" role="img" aria-label="Espaço reservado para foto da unidade Cidade Satélite">
+              <span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto da unidade</span>
+              <!-- TODO: foto real enviada pelo cliente: <img src="assets/img/unidade-cidade-satelite.webp" alt="Fachada da unidade EV GREEN Cidade Satélite" width="800" height="500" loading="lazy" decoding="async"> -->
             </div>
             <div class="station__body">
               <h3 class="station__name">
                 <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
                 Cidade Satélite
               </h3>
-              <!-- TODO: endereço completo da unidade -->
-              <p class="station__meta">Boa Vista — RR</p>
-              <a class="station__link" href="https://wa.me/5595991386959?text=Ol%C3%A1!%20Gostaria%20da%20localiza%C3%A7%C3%A3o%20da%20unidade%20Cidade%20Sat%C3%A9lite." target="_blank" rel="noopener">Pedir localização</a>
+              <p class="station__meta">Av. Consolação de Matos, 289 — Cidade Satélite<br>Boa Vista — RR, 69317-474</p>
+              <a class="station__link" href="https://www.google.com/maps/place/EV+GREEN+ESTACAO+DE+CARGA/@2.8414312,-60.8173758,13z/data=!4m10!1m2!2m1!1sEv+Green+Roraima!3m6!1s0x8d930556a910cce5:0x89c5c8557eb3044c!8m2!3d2.8414312!4d-60.745278!15sChBFdiBHcmVlbiBSb3JhaW1hkgEhZWxlY3RyaWNfdmVoaWNsZV9jaGFyZ2luZ19zdGF0aW9u4AEA!16s%2Fg%2F11p28y436w" target="_blank" rel="noopener">Ver no mapa</a>
             </div>
           </li>
-          <!-- Cartão 2 — endereço e link de mapa: TODO validar com o cliente -->
-          <li class="station reveal" data-station="sao-francisco-centro">
-            <div class="station__photo photo-slot" role="img" aria-label="Espaço reservado para foto da unidade São Francisco / Centro">
+          <li class="station reveal" data-station="sao-francisco">
+            <div class="station__photo photo-slot" role="img" aria-label="Espaço reservado para foto da unidade São Francisco">
               <span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto da unidade</span>
-              <!-- TODO: <img src="assets/img/unidade-sao-francisco.webp" alt="Fachada da unidade EV GREEN São Francisco / Centro" width="800" height="500" loading="lazy" decoding="async"> -->
+              <!-- TODO: foto real enviada pelo cliente: <img src="assets/img/unidade-sao-francisco.webp" alt="Fachada da unidade EV GREEN São Francisco" width="800" height="500" loading="lazy" decoding="async"> -->
             </div>
             <div class="station__body">
               <h3 class="station__name">
                 <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-                São Francisco / Centro
+                São Francisco
               </h3>
-              <!-- TODO: endereço completo da unidade -->
-              <p class="station__meta">Boa Vista — RR</p>
-              <a class="station__link" href="https://wa.me/5595991386959?text=Ol%C3%A1!%20Gostaria%20da%20localiza%C3%A7%C3%A3o%20da%20unidade%20S%C3%A3o%20Francisco%20%2F%20Centro." target="_blank" rel="noopener">Pedir localização</a>
+              <p class="station__meta">R. Valério Magalhães, 266 — São Francisco<br>Boa Vista — RR, 69305-150</p>
+              <a class="station__link" href="https://www.google.com/maps/place/Esta%C3%A7%C3%A3o+de+recarga+da+EV+GREEN/@2.8292828,-60.6779848,17z/data=!3m1!4b1!4m6!3m5!1s0x8d9305006cd0fd27:0x49071481498062ef!8m2!3d2.8292774!4d-60.6754099!16s%2Fg%2F11_1tbjcg0" target="_blank" rel="noopener">Ver no mapa</a>
             </div>
           </li>
         </ul>
@@ -256,9 +252,9 @@
           A ampliação (lightbox) já funciona para qualquer item com data-full.
         -->
         <ul class="gallery__grid" role="list" data-gallery>
-          <li class="gallery__item reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-fachada.webp"><img src="assets/img/galeria-fachada-thumb.webp" alt="Fachada do eletroposto EV GREEN" width="800" height="452" loading="lazy" decoding="async"></button></li>
-          <li class="gallery__item gallery__item--wide reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-letreiro.webp"><img src="assets/img/galeria-letreiro-thumb.webp" alt="Letreiro EV GREEN Eletroposto" width="800" height="478" loading="lazy" decoding="async"></button></li>
-          <li class="gallery__item gallery__item--tagged reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-carregador.webp"><img src="assets/img/galeria-carregador-thumb.webp" alt="Carregador de parede para veículo elétrico (imagem ilustrativa)" width="800" height="600" loading="lazy" decoding="async"></button><span class="img-tag">Imagem ilustrativa</span></li>
+          <li class="gallery__item reveal"><div class="photo-slot" role="img" aria-label="Espaço reservado para foto da galeria"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto em breve</span></div></li>
+          <li class="gallery__item gallery__item--wide reveal"><div class="photo-slot" role="img" aria-label="Espaço reservado para foto da galeria"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto em breve</span></div></li>
+          <li class="gallery__item reveal"><div class="photo-slot" role="img" aria-label="Espaço reservado para foto da galeria"><span class="photo-slot__note"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Foto em breve</span></div></li>
         </ul>
       </div>
     </section>
