@@ -903,18 +903,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ---------- divisor em aba (desce no centro ao entrar, sobe ao sair): Como funciona e Benefícios ---------- */
-.steps, .benefits { position: relative; }
-.steps::before, .steps::after, .benefits::before, .benefits::after {
+.steps, .benefits, .about { position: relative; }
+.steps::before, .steps::after, .benefits::before, .benefits::after, .about::before, .about::after {
   content: ""; position: absolute; left: 50%; translate: -50% 0; z-index: 0; pointer-events: none;
   width: min(760px, 62%); height: clamp(28px, 2vw + 18px, 48px);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0C12 0 16 3 18 10L22 37C24 44 28 47 38 47H562C572 47 576 44 578 37L582 10C584 3 588 0 600 0Z' fill='%2307111C'/%3E%3Cpath d='M0 .5C12 .5 16 3.5 18 10.5L22 37C24 44 28 47 38 47H562C572 47 576 44 578 37L582 10.5C584 3.5 588 .5 600 .5' fill='none' stroke='rgba(170,183,196,0.22)' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
-.steps::before, .benefits::before { top: -1px; }
-.steps::after, .benefits::after { bottom: -1px; transform: scaleY(-1); }
+.steps::before, .benefits::before, .about::before { top: -1px; }
+.steps::after, .benefits::after, .about::after { bottom: -1px; transform: scaleY(-1); }
 .steps > .container, .benefits > .container { position: relative; z-index: 1; }
 /* espaço extra para a aba não encostar nos benefícios */
 .benefits { padding-block: calc(clamp(2.75rem, 2rem + 3vw, 4.25rem) + 1.75rem); }
-@media (max-width: 700px) { .steps::before, .steps::after, .benefits::before, .benefits::after { width: 78%; } }
+@media (max-width: 700px) { .steps::before, .steps::after, .benefits::before, .benefits::after, .about::before, .about::after { width: 78%; } }
+/* no Sobre a aba fica por cima da foto */
+.about::before, .about::after { z-index: 2; }
 
 /* menu do topo centralizado (desktop) */
 @media (min-width: 1081px) {
@@ -927,3 +929,5 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .nav__list { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
   .nav__cta { margin-left: auto; }
 }
+/* desktop: a aba cobre o canto direito da foto do Sobre; etiqueta vai para a esquerda */
+@media (min-width: 861px) { .about .img-tag { right: auto; left: 0.75rem; bottom: 1rem; } }
