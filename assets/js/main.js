@@ -10,21 +10,25 @@
     requestAnimationFrame(function () { document.documentElement.classList.add('is-loaded'); });
   });
 
-  /* ---------- header: estado ao rolar ---------- */
-  var header = document.querySelector('[data-header]');
-  function onScrollHeader() {
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
-  }
+  var hasIO = 'IntersectionObserver' in window;
 
-  /* header muda ao rolar (sem parallax: mais leve) */
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { onScrollHeader(); ticking = false; });
+  /* ---------- header: estado ao rolar ----------
+     Sentinela a 24px do topo + IntersectionObserver: sem ler scrollY nem
+     forçar layout a cada rolagem (mais leve no celular). */
+  var header = document.querySelector('[data-header]');
+  if (header && hasIO) {
+    var sentinel = document.createElement('div');
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.cssText = 'position:absolute;top:24px;left:0;width:1px;height:1px;pointer-events:none;';
+    document.body.insertBefore(sentinel, document.body.firstChild);
+    new IntersectionObserver(function (entries) {
+      header.classList.toggle('is-scrolled', !entries[0].isIntersecting);
+    }).observe(sentinel);
+  } else if (header) {
+    var onScrollHeader = function () { header.classList.toggle('is-scrolled', window.scrollY > 24); };
+    window.addEventListener('scroll', onScrollHeader, { passive: true });
+    onScrollHeader();
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScrollHeader();
 
   /* ---------- menu mobile ---------- */
   var toggle = document.querySelector('[data-menu-toggle]');
@@ -38,6 +42,11 @@
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     if (label) label.textContent = open ? 'Fechar menu' : 'Abrir menu';
+    // com o menu cobrindo a tela, o resto da página não deve receber foco
+    ['.skip-link', 'main', '.site-footer', '[data-wa-float]'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.inert = open;
+    });
     if (open) {
       var first = nav.querySelector('a');
       if (first) setTimeout(function () { first.focus(); }, 50);
@@ -60,11 +69,14 @@
     if (mqMobile.addEventListener) mqMobile.addEventListener('change', onMq);
   }
 
-  /* ---------- menu: seção ativa ---------- */
+  /* ---------- menu: seção ativa ----------
+     Uma faixa fina a 35% da altura da tela; a seção que a cruza fica ativa.
+     Feito com IntersectionObserver (sem getBoundingClientRect na rolagem). */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav__link'));
-  var sections = links
-    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-    .filter(Boolean);
+  var linkIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+  // ordem do documento (não a do menu)
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'))
+    .filter(function (s) { return linkIds.indexOf(s.id) !== -1; });
 
   function setActive(id) {
     links.forEach(function (a) {
@@ -73,29 +85,58 @@
       if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
   }
-  function updateActive() {
-    var mark = window.innerHeight * 0.35;
-    var current = sections[0];
-    sections.forEach(function (s) {
-      if (s.getBoundingClientRect().top - mark <= 0) current = s;
-    });
-    // fim da página: último item
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      current = sections[sections.length - 1];
+  if (hasIO && sections.length) {
+    var inBand = {};
+    var atEnd = false;
+    var refreshActive = function () {
+      var id = null;
+      if (atEnd) id = sections[sections.length - 1].id;
+      else {
+        for (var i = 0; i < sections.length; i++) {
+          if (inBand[sections[i].id]) { id = sections[i].id; break; }
+        }
+      }
+      if (id) setActive(id);
+    };
+    var bandIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { inBand[e.target.id] = e.isIntersecting; });
+      refreshActive();
+    }, { rootMargin: '-35% 0px -64% 0px' });
+    sections.forEach(function (s) { bandIO.observe(s); });
+    // fim da página: último item (Contato divide a linha com o FAQ no desktop)
+    var pageEnd = document.querySelector('.site-footer__bottom');
+    if (pageEnd) {
+      new IntersectionObserver(function (entries) {
+        atEnd = entries[0].isIntersecting;
+        refreshActive();
+      }, { threshold: 0.9 }).observe(pageEnd);
     }
-    if (current) setActive(current.id);
   }
-  var activeTick = false;
-  window.addEventListener('scroll', function () {
-    if (activeTick) return;
-    activeTick = true;
-    requestAnimationFrame(function () { updateActive(); activeTick = false; });
-  }, { passive: true });
-  updateActive();
+
+  /* ---------- atalho fixo do WhatsApp ----------
+     Aparece depois da Hero; some enquanto a seção de contato está na tela
+     (lá já há WhatsApp e o botão poderia cobrir o "Enviar"). */
+  var waFloat = document.querySelector('[data-wa-float]');
+  var heroEl = document.getElementById('inicio');
+  var contactEl = document.getElementById('contato');
+  if (waFloat && hasIO && heroEl && contactEl) {
+    var seen = { inicio: true, contato: false };
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      waFloat.classList.toggle('is-visible', !seen.inicio && !seen.contato);
+    }).observe(heroEl);
+    // observer separado: o contato só esconde quando ocupa boa parte da tela
+    new IntersectionObserver(function (entries) {
+      seen.contato = entries[0].isIntersecting;
+      waFloat.classList.toggle('is-visible', !seen.inicio && !seen.contato);
+    }, { rootMargin: '0px 0px -40% 0px' }).observe(contactEl);
+  } else if (waFloat) {
+    waFloat.classList.add('is-visible');
+  }
 
   /* ---------- revelação ao rolar ---------- */
   var revealEls = document.querySelectorAll('.reveal, [data-steps]');
-  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+  if (hasIO && !reduceMotion.matches) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;

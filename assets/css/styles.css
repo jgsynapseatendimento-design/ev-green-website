@@ -931,3 +931,38 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 /* desktop: a aba cobre o canto direito da foto do Sobre; etiqueta vai para a esquerda */
 @media (min-width: 861px) { .about .img-tag { right: auto; left: 0.75rem; bottom: 1rem; } }
+
+/* =========================================================
+   Otimização (dez/2026): acessibilidade e conversão
+   ========================================================= */
+
+/* menu do topo sobre a foto da Hero: cinza ficava com contraste ~2,8:1 sobre o céu;
+   branco com sombra leve passa de 4,9:1. Ao rolar, o fundo escuro volta ao cinza original. */
+@media (min-width: 1081px) {
+  .site-header:not(.is-scrolled) .nav__link { color: var(--white); text-shadow: 0 1px 10px rgba(7, 17, 28, 0.6); }
+}
+
+/* texto de apoio da Hero: mesma sombra suave do título, para pontos claros da foto */
+.hero__lead { text-shadow: 0 1px 14px rgba(7, 17, 28, 0.75); }
+
+/* links dentro do texto dos passos: mantêm a cor do texto, sublinhado ciano discreto */
+.step p a { text-decoration-color: rgba(0, 229, 208, 0.55); text-underline-offset: 3px; }
+.step p a:hover { color: var(--cyan); }
+
+/* atalho fixo para o WhatsApp */
+.wa-float {
+  position: fixed; z-index: 90;
+  right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--cyan); color: var(--navy);
+  box-shadow: 0 10px 28px -10px rgba(0, 229, 208, 0.6), 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear 0s, background-color .25s;
+}
+.wa-float .icon { width: 28px; height: 28px; }
+.wa-float:hover { background: #3DF0DE; }
+.wa-float:focus-visible { outline-color: var(--white); outline-offset: 4px; border-radius: 50%; }
+.js .wa-float:not(.is-visible), .menu-open .wa-float {
+  opacity: 0; transform: translateY(12px) scale(0.9); visibility: hidden;
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+}
+@media print { .wa-float { display: none; } }
