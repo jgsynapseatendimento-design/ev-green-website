@@ -212,6 +212,9 @@
 
   function canAnimate() { return motionReady && !reduceMotion.matches; }
 
+  // iOS Safari só aplica :active no toque se houver um listener de touchstart (retorno de toque no CSS)
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
   /* ---------- header: estado ao rolar ---------- */
   var header = document.querySelector('[data-header]');
   function onScrollHeader() {
@@ -423,14 +426,29 @@
       else setError(msg, '');
 
       if (first) first.focus();
+      if (!ok) shakeInvalid();
       return ok;
+    }
+
+    // campo inválido: tremor curto de 4px (3 ciclos, 300ms); com reduced motion fica só a cor
+    function shakeInvalid() {
+      if (!canAnimate()) return;
+      form.querySelectorAll('[aria-invalid="true"]').forEach(function (el) {
+        gsap.to(el, { keyframes: { x: [0, -4, 4, -4, 4, -4, 0] }, duration: 0.3, ease: 'none', overwrite: true,
+          onComplete: function () { gsap.set(el, { clearProps: 'transform' }); } });
+      });
+    }
+    // mensagem de status aparece com fade de 200ms (só opacidade: vale também com reduced motion)
+    function showStatus(text, ok) {
+      status.classList.toggle('is-ok', ok);
+      status.textContent = text;
+      if (motionReady) gsap.fromTo(status, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'out', clearProps: 'opacity' });
     }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate()) {
-        status.classList.remove('is-ok');
-        status.textContent = 'Confira os campos destacados.';
+        showStatus('Confira os campos destacados.', false);
         return;
       }
       var lines = [
@@ -447,8 +465,7 @@
       var win = window.open(url, '_blank');
       if (win) win.opener = null;
       else window.location.href = url; // pop-up bloqueado
-      status.classList.add('is-ok');
-      status.textContent = 'Abrimos o WhatsApp com sua mensagem. Confira e toque em enviar por lá.';
+      showStatus('Abrimos o WhatsApp com sua mensagem. Confira e toque em enviar por lá.', true);
     });
 
     ['nome', 'mensagem'].forEach(function (name) {
