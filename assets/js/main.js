@@ -5,10 +5,107 @@
   var WHATSAPP = '5595991386959';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------- entrada da hero ---------- */
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { document.documentElement.classList.add('is-loaded'); });
-  });
+  /* ---------- motion (GSAP + diretrizes de Emil Kowalski) ----------
+     Regras: só transform/opacity/clip-path; ease-out forte nas entradas;
+     uma entrada por container; stagger com intervalos decrescentes;
+     nada bloqueia o clique; reduced motion = só fade, sem deslocamento. */
+  var motionReady = false;
+
+  function heroIntro(motion, y, at) {
+    gsap.timeline({ defaults: { ease: 'out', duration: motion ? 0.55 : 0.3 } })
+      .fromTo('.hero__line', { autoAlpha: 0, y: y(24) },
+              { autoAlpha: 1, y: 0, duration: motion ? 0.6 : 0.3,
+                stagger: function (i) { return at([0, 0.12, 0.2][i]); } }, 0)
+      .fromTo('.hero__lead', { autoAlpha: 0, y: y(8) }, { autoAlpha: 1, y: 0 }, at(0.3))
+      .fromTo('.hero__actions > *', { autoAlpha: 0, y: y(6) },
+              { autoAlpha: 1, y: 0, stagger: at(0.04), clearProps: 'transform' }, at(0.38))
+      .fromTo('.charge-bar span', { scaleX: motion ? 0 : 1 },
+              { scaleX: 1, ease: 'inOut', duration: motion ? 0.7 : 0.01 }, at(0.35));
+  }
+
+  function scrollReveals(motion, y) {
+    var els = gsap.utils.toArray('.reveal');
+    if (!els.length) return;
+    gsap.set(els, { autoAlpha: 0, y: y(20) });
+    var gaps = [0, 0.07, 0.12, 0.15, 0.17]; // intervalos 70/50/30/20ms; do 5º em diante juntos
+    ScrollTrigger.batch(els, {
+      start: 'top 90%',
+      once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, {
+          autoAlpha: 1, y: 0, ease: 'out', duration: motion ? 0.6 : 0.3, clearProps: 'transform',
+          stagger: function (i) { return motion ? gaps[Math.min(i, 4)] : 0; }
+        });
+      }
+    });
+  }
+
+  function stationsReveal(motion) {
+    var list = document.querySelector('.stations__list');
+    if (!list) return;
+    var tl = gsap.timeline({ defaults: { ease: 'out' },
+      scrollTrigger: { trigger: list, start: 'top 85%', once: true } });
+    list.querySelectorAll('.station').forEach(function (card, i) {
+      var t = motion ? i * 0.08 : 0;
+      tl.fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, duration: motion ? 0.45 : 0.3 }, t);
+      var img = card.querySelector('.station__photo img');
+      if (img && motion) {
+        tl.fromTo(img, { clipPath: 'inset(0% 0% 100% 0%)' },
+                  { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, clearProps: 'clipPath' }, t);
+      }
+    });
+  }
+
+  function stepsCharge(motion, y) {
+    var list = document.querySelector('[data-steps]');
+    if (!list) return;
+    var tl = gsap.timeline({ defaults: { ease: 'out' },
+      scrollTrigger: { trigger: list, start: 'top 78%', once: true } });
+    if (motion) {
+      // a trilha (::after) cresce pela variável --charge; horizontal ou vertical fica a cargo do CSS
+      tl.fromTo(list, { '--charge': 0 }, { '--charge': 1, duration: 0.9, ease: 'inOut' }, 0);
+      tl.call(function () { list.classList.add('is-charged'); }, null, 0.9);
+    } else {
+      gsap.set(list, { '--charge': 1 });
+    }
+    // cada passo aparece quando a corrente chega até ele (0, ~metade e fim da trilha)
+    var arrive = [0, 0.38, 0.8];
+    list.querySelectorAll('.step').forEach(function (step, i) {
+      var t = motion ? arrive[Math.min(i, 2)] : 0;
+      tl.fromTo(step, { autoAlpha: 0, y: y(12) },
+                { autoAlpha: 1, y: 0, duration: motion ? 0.5 : 0.3, clearProps: 'transform' }, t);
+      var icon = step.querySelector('.step__icon');
+      if (icon && motion) tl.fromTo(icon, { scale: 0.9 }, { scale: 1, duration: 0.35, clearProps: 'transform' }, t + 0.04);
+    });
+  }
+
+  function initMotion() {
+    if (!window.gsap || !window.ScrollTrigger || !window.CustomEase) {
+      document.documentElement.classList.add('motion-fallback');
+      return;
+    }
+    clearTimeout(window.__motionFallback);
+    gsap.registerPlugin(ScrollTrigger, CustomEase);
+    CustomEase.create('out', '0.23, 1, 0.32, 1');     // entradas e saídas
+    CustomEase.create('inOut', '0.77, 0, 0.175, 1');  // movimento na tela
+
+    gsap.matchMedia().add({
+      motion: '(prefers-reduced-motion: no-preference)',
+      reduce: '(prefers-reduced-motion: reduce)'
+    }, function (ctx) {
+      var motion = ctx.conditions.motion;
+      var y = function (px) { return motion ? px : 0; };  // reduce: só fade
+      var at = function (t) { return motion ? t : 0; };   // reduce: sem atrasos
+      heroIntro(motion, y, at);
+      scrollReveals(motion, y);
+      stationsReveal(motion);
+      stepsCharge(motion, y);
+    });
+    motionReady = true;
+  }
+  initMotion();
+
+  function canAnimate() { return motionReady && !reduceMotion.matches; }
 
   /* ---------- header: estado ao rolar ---------- */
   var header = document.querySelector('[data-header]');
@@ -95,27 +192,6 @@
   }, { passive: true });
   updateActive();
 
-  /* ---------- revelação ao rolar ---------- */
-  var revealEls = document.querySelectorAll('.reveal, [data-steps]');
-  if ('IntersectionObserver' in window && !reduceMotion.matches) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        // escalona irmãos que entram juntos
-        var siblings = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
-        var idx = Array.prototype.indexOf.call(siblings, el);
-        // o atraso vira variável CSS: só afeta a animação de entrada
-        if (idx > 0) el.style.setProperty('--reveal-delay', Math.min(idx, 5) * 60 + 'ms');
-        el.classList.add('is-in');
-        io.unobserve(el);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('is-in'); });
-  }
-
   /* ---------- FAQ: abrir/fechar com transição ---------- */
   document.querySelectorAll('[data-faq] details').forEach(function (d) {
     var summary = d.querySelector('summary');
@@ -135,7 +211,7 @@
       anim = body.animate(
         [{ height: from + 'px', opacity: opening ? 0 : 1 }, { height: to + 'px', opacity: opening ? 1 : 0 }],
         // abre um pouco mais devagar do que fecha
-        { duration: opening ? 260 : 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        { duration: opening ? 250 : 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
       );
       anim.onfinish = function () {
         if (!opening) d.open = false;
@@ -155,12 +231,46 @@
       var thumb = btn.querySelector('img');
       dialogImg.src = btn.getAttribute('data-full');
       dialogImg.alt = thumb ? thumb.alt : '';
+      dialog.classList.remove('is-closing');
       dialog.showModal();
+      if (!canAnimate()) return;
+      gsap.set(dialogImg, { autoAlpha: 0 });
+      var grow = function () {
+        // parte do retângulo visível da miniatura: mesma largura, recortada na proporção dela
+        var from = btn.getBoundingClientRect();
+        var to = dialogImg.getBoundingClientRect();
+        if (!to.width) { gsap.set(dialogImg, { autoAlpha: 1 }); return; }
+        var s = from.width / to.width;
+        var insetY = Math.max(0, (to.height - from.height / s) / 2);
+        var insetX = Math.max(0, (to.width - from.width / s) / 2);
+        gsap.fromTo(dialogImg, {
+          autoAlpha: 1, scale: s, transformOrigin: '50% 50%',
+          x: (from.left + from.width / 2) - (to.left + to.width / 2),
+          y: (from.top + from.height / 2) - (to.top + to.height / 2),
+          clipPath: 'inset(' + insetY + 'px ' + insetX + 'px round ' + (16 / s) + 'px)'
+        }, {
+          scale: 1, x: 0, y: 0, clipPath: 'inset(0px 0px round 16px)',
+          duration: 0.4, ease: 'out', clearProps: 'transform,clipPath'
+        });
+      };
+      if (dialogImg.decode) dialogImg.decode().then(grow, grow); else grow();
     });
+
+    function closeLightbox() {
+      if (!canAnimate()) { dialog.close(); return; }
+      dialog.classList.add('is-closing');
+      gsap.to(dialogImg, { autoAlpha: 0, duration: 0.18, ease: 'out',
+        onComplete: function () { dialog.close(); } });
+    }
     dialog.addEventListener('click', function (e) {
-      if (e.target === dialog || e.target.closest('[data-lightbox-close]')) dialog.close();
+      if (e.target === dialog || e.target.closest('[data-lightbox-close]')) closeLightbox();
     });
-    dialog.addEventListener('close', function () { dialogImg.removeAttribute('src'); });
+    // Esc fecha na hora (nativo do <dialog>): ação de teclado não ganha animação
+    dialog.addEventListener('close', function () {
+      dialog.classList.remove('is-closing');
+      if (window.gsap) gsap.set(dialogImg, { clearProps: 'all' });
+      dialogImg.removeAttribute('src');
+    });
   }
 
   /* ---------- formulário → WhatsApp ---------- */
