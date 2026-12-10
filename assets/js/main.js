@@ -18,8 +18,9 @@
               { autoAlpha: 1, y: 0, duration: motion ? 0.6 : 0.3,
                 stagger: function (i) { return at([0, 0.12, 0.2][i]); } }, 0)
       .fromTo('.hero__lead', { autoAlpha: 0, y: y(8) }, { autoAlpha: 1, y: 0 }, at(0.3))
-      .fromTo('.hero__actions > *', { autoAlpha: 0, y: y(6) },
-              { autoAlpha: 1, y: 0, stagger: at(0.04), clearProps: 'transform' }, at(0.38))
+      // os botões têm transition em transform (retorno de toque): desligada durante a entrada
+      .fromTo('.hero__actions > *', { autoAlpha: 0, y: y(6), transition: 'none' },
+              { autoAlpha: 1, y: 0, stagger: at(0.04), clearProps: 'transform,transition' }, at(0.38))
       .fromTo('.charge-bar span', { scaleX: motion ? 0 : 1 },
               { scaleX: 1, ease: 'inOut', duration: motion ? 0.7 : 0.01 }, at(0.35));
   }
