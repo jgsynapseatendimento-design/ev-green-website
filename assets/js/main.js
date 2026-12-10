@@ -24,6 +24,28 @@
               { scaleX: 1, ease: 'inOut', duration: motion ? 0.7 : 0.01 }, at(0.35));
   }
 
+  // tempo (0..1) em que a curva atinge o valor f: inverso da ease por bisseção
+  function easeInverse(ease, f) {
+    var lo = 0, hi = 1;
+    for (var i = 0; i < 24; i++) { var mid = (lo + hi) / 2; if (ease(mid) < f) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  // momento (s) em que a trilha de "Como funciona" chega ao centro do ícone de cada passo
+  function trailArrivals(list, steps, duration) {
+    var cs = getComputedStyle(list, '::after');
+    var r = list.getBoundingClientRect();
+    var horizontal = parseFloat(cs.height) <= 2;
+    var start = horizontal ? r.left + parseFloat(cs.left) : r.top + parseFloat(cs.top);
+    var end = horizontal ? r.right - parseFloat(cs.right) : r.bottom - parseFloat(cs.bottom);
+    var ease = gsap.parseEase('inOut');
+    return steps.map(function (step) {
+      var ic = (step.querySelector('.step__icon') || step).getBoundingClientRect();
+      var c = horizontal ? ic.left + ic.width / 2 : ic.top + ic.height / 2;
+      var f = end > start ? Math.min(1, Math.max(0, (c - start) / (end - start))) : 0;
+      return duration * easeInverse(ease, f);
+    });
+  }
+
   /* Seções: cada uma registra uma timeline montada só quando a seção entra na tela
      (assim as medidas usam o layout real) e tocada uma vez. */
   function createSections(M) {
@@ -35,6 +57,26 @@
     function fadeUp(tl, el, pos) {
       if (!el) return;
       tl.fromTo(el, { autoAlpha: 0, y: M.y(20) }, { autoAlpha: 1, y: 0, clearProps: 'transform' }, pos);
+    }
+    // foto revelada de cima para baixo (clip-path); a caixa só faz fade
+    function photoReveal(tl, box, img, pos) {
+      if (!box) return;
+      tl.fromTo(box, { autoAlpha: 0 }, { autoAlpha: 1, duration: M.motion ? 0.45 : 0.3 }, pos);
+      if (img && M.motion) {
+        tl.fromTo(img, { clipPath: 'inset(0% 0% 100% 0%)' },
+                  { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, clearProps: 'clipPath' }, pos);
+      }
+    }
+    // cabo da logo: a linha cresce (--draw) e o plugue chega junto com a ponta
+    function drawCable(tl, cable, pos) {
+      var plug = q(cable, '.cable__plug');
+      if (!cable || !plug || !M.motion) return;
+      // getBoundingClientRect: o plugue é um <svg>, que não tem offsetWidth
+      var dist = cable.getBoundingClientRect().width - plug.getBoundingClientRect().width;
+      tl.fromTo(cable, { '--draw': 0 }, { '--draw': 1, duration: 0.6, ease: 'inOut' }, pos);
+      // o CSS espelha o plugue (scaleX(-1)); rotation/scaleY explícitos evitam que o GSAP leia isso como 180°
+      tl.fromTo(plug, { x: -dist, scaleX: -1, scaleY: 1, rotation: 0 },
+                { x: 0, scaleX: -1, scaleY: 1, rotation: 0, duration: 0.6, ease: 'inOut', clearProps: 'transform' }, pos);
     }
     function section(root, trigger, start, build) {
       if (!root || !trigger) return;
@@ -52,8 +94,13 @@
     // Sobre
     var about = document.getElementById('sobre');
     section(about, about, 'top 75%', function (tl) {
-      fadeUp(tl, q(about, '.about__media'), 0);
-      qa(about, '.about__body .reveal').forEach(function (el, i) { fadeUp(tl, el, M.at(0.1) + wave(i)); });
+      photoReveal(tl, q(about, '.about__media'), q(about, '.about__media img'), 0);
+      fadeUp(tl, q(about, '.section-title'), M.at(0.1));
+      fadeUp(tl, q(about, '.about__body > p:not(.about__sub)'), M.at(0.17));
+      var cable = q(about, '.cable');
+      fadeUp(tl, cable, M.at(0.22));
+      drawCable(tl, cable, M.at(0.22));
+      fadeUp(tl, q(about, '.about__sub'), M.at(0.4));
     });
 
     // Estações
@@ -61,13 +108,7 @@
     section(stations, stations, 'top 75%', function (tl) {
       fadeUp(tl, q(stations, '.stations__intro'), 0);
       qa(stations, '.station').forEach(function (card, i) {
-        var t = M.at(0.1 + i * 0.08);
-        tl.fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, duration: M.motion ? 0.45 : 0.3 }, t);
-        var img = q(card, '.station__photo img');
-        if (img && M.motion) {
-          tl.fromTo(img, { clipPath: 'inset(0% 0% 100% 0%)' },
-                    { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, clearProps: 'clipPath' }, t);
-        }
+        photoReveal(tl, card, q(card, '.station__photo img'), M.at(0.1 + i * 0.08));
       });
     });
 
@@ -83,20 +124,25 @@
       } else {
         gsap.set(list, { '--charge': 1 });
       }
-      var arrive = [0, 0.38, 0.8];
-      qa(list, '.step').forEach(function (step, i) {
-        var t = T0 + M.at(arrive[Math.min(i, 2)]);
+      // cada passo aparece quando a corrente chega ao ícone dele: a posição vem do layout
+      // real (trilha horizontal no desktop, vertical até 720px) e o tempo, da curva inOut
+      var stepEls = qa(list, '.step');
+      var arrive = M.motion ? trailArrivals(list, stepEls, 0.9) : [];
+      stepEls.forEach(function (step, i) {
+        var t = M.motion ? T0 + arrive[i] : 0;
         tl.fromTo(step, { autoAlpha: 0, y: M.y(12) },
                   { autoAlpha: 1, y: 0, duration: M.motion ? 0.5 : 0.3, clearProps: 'transform' }, t);
-        var icon = q(step, '.step__icon');
-        if (icon && M.motion) tl.fromTo(icon, { scale: 0.9 }, { scale: 1, duration: 0.35, clearProps: 'transform' }, t + 0.04);
+        // o SVG dentro do círculo (o círculo tem transição de hover em transform)
+        var icon = q(step, '.step__icon .icon');
+        if (icon && M.motion) tl.fromTo(icon, { scale: 0.9, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.35, clearProps: 'transform' }, t + 0.04);
       });
     });
 
     // Aplicativo
     var app = document.getElementById('aplicativo');
     section(app, app, 'top 75%', function (tl) {
-      fadeUp(tl, q(app, '.app__device'), 0);
+      // a ilustração só faz fade junto do título; os botões das lojas (a ação) entram por último
+      tl.fromTo(q(app, '.app__device'), { autoAlpha: 0 }, { autoAlpha: 1, duration: M.motion ? 0.45 : 0.3 }, 0);
       qa(app, '.app__body .reveal').forEach(function (el, i) { fadeUp(tl, el, wave(i)); });
     });
 
@@ -104,6 +150,7 @@
     var benefits = document.querySelector('.benefits');
     section(benefits, benefits, 'top 75%', function (tl) {
       fadeUp(tl, q(benefits, '.benefits__intro'), 0);
+      drawCable(tl, q(benefits, '.cable'), M.at(0.1));
       qa(benefits, '.benefit').forEach(function (el, i) { fadeUp(tl, el, M.at(0.15) + wave(i)); });
     });
 
@@ -111,7 +158,8 @@
     var gal = document.getElementById('galeria');
     section(gal, gal, 'top 75%', function (tl) {
       fadeUp(tl, q(gal, '.section-title'), 0);
-      qa(gal, '.gallery__item').forEach(function (el, i) { fadeUp(tl, el, M.at(0.1) + wave(i)); });
+      // mesma linguagem das fotos do site: fade da caixa + foto revelada de cima para baixo
+      qa(gal, '.gallery__item').forEach(function (el, i) { photoReveal(tl, el, q(el, 'img'), M.at(0.1) + wave(i)); });
     });
 
     // FAQ: só o título entra; os itens são conteúdo de consulta e ficam parados
