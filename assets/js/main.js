@@ -106,7 +106,7 @@
         var siblings = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
         var idx = Array.prototype.indexOf.call(siblings, el);
         // o atraso vira variável CSS: só afeta a animação de entrada
-        if (idx > 0) el.style.setProperty('--reveal-delay', Math.min(idx, 5) * 70 + 'ms');
+        if (idx > 0) el.style.setProperty('--reveal-delay', Math.min(idx, 5) * 60 + 'ms');
         el.classList.add('is-in');
         io.unobserve(el);
       });
@@ -134,7 +134,8 @@
       var to = opening ? full : 0;
       anim = body.animate(
         [{ height: from + 'px', opacity: opening ? 0 : 1 }, { height: to + 'px', opacity: opening ? 1 : 0 }],
-        { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        // abre um pouco mais devagar do que fecha
+        { duration: opening ? 260 : 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
       );
       anim.onfinish = function () {
         if (!opening) d.open = false;
