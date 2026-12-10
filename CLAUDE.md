@@ -39,6 +39,14 @@ Site institucional profissional para apresentar a empresa, os serviços de recar
   - Menu, FAQ (altura no WAAPI, 250/200ms), formulário e rodapé ficam sem coreografia de propósito. Sem parallax e sem smooth scroll.
   - Elementos animados pelo GSAP não podem ter `transition` CSS em `transform` (a transição atrasa o tween); por isso saiu a de `.gallery__item`.
   - **Pendente:** confirmar com o cliente se ele quer esse acabamento (é uma dependência nova). Na hospedagem, servir JS/CSS com gzip ou brotli: sem compressão, os ~125 KB do GSAP pioram o LCP mobile.
+- **Remap de motion v3 (dez/2026, branch `v3-remap`, diretriz aprovada pelo desenvolvedor):** mesmo GSAP e mesmas regras da v2, reorganizado por seção. Detalhes:
+  - `main.js` tem um registro de seções (`createSections`): cada seção (Sobre, Estações, Como funciona, Aplicativo, Benefícios, Galeria, FAQ, Contato) monta **uma** timeline quando entra na tela (`ScrollTrigger.create` com `once`) e a toca uma vez; ordem título → apoio → conteúdo, intervalos 70/50/30/20ms. Substitui o `ScrollTrigger.batch` global. Qualquer `.reveal` fora dessas seções entra sozinho (rede de segurança). "Como funciona" dispara pela lista dos passos; FAQ e Contato pelos próprios blocos.
+  - Linguagem única para fotos: fade da caixa + foto revelada de cima para baixo por `clip-path` (Sobre, Estações, Galeria). A ilustração do app só faz fade.
+  - Cabo da logo "se desenha" no Sobre e nos Benefícios: a linha cresce por `--draw` (CSS `.cable::before`) e o plugue chega junto da ponta. O plugue é espelhado no CSS: o tween fixa `scaleX: -1, scaleY: 1, rotation: 0`, senão o GSAP lê o espelho como 180°.
+  - "Como funciona": cada passo começa quando a corrente chega ao ícone dele; o tempo é calculado na hora (posição real do ícone na trilha + inverso da curva `inOut`), no desktop (trilha horizontal) e até 720px (vertical). A escala de entrada anima o SVG dentro do círculo, não o círculo (que tem transição de hover).
+  - Toque: `:active` com `scale(.97)` em 160ms em `.btn`, `.store-btn`, `.social`, `.gallery__open` e `.menu-toggle`; listener passivo de `touchstart` para o iOS aplicar `:active`. Formulário: campo inválido treme 4px (300ms, só sem reduced motion) e a mensagem de status entra com fade de 200ms.
+  - Elementos com `transition` em `transform` que o GSAP move (botões do hero) têm a transição desligada durante o tween (`transition: 'none'` + `clearProps`).
+  - Pendente: conferir o `:active` no toque em celular real (a emulação do Chrome não aplica `:active` no toque).
 
 - A prévia anterior (https://ev-green-chargeway.lovable.app) foi feita no Lovable e **seu código não está neste repositório**. Use-a só como referência de conteúdo/estrutura; não assuma que algo dela está aprovado pelo cliente.
 - Ao definir a stack, prefira algo simples e leve (site estático, sem backend). Registre aqui a decisão e os comandos de build/dev/teste.
