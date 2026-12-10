@@ -15,9 +15,9 @@ Documento de contexto para desenvolvimento. Leia antes de qualquer alteração e
 
 Site institucional profissional para apresentar a empresa, os serviços de recarga, as unidades, a tecnologia, o aplicativo e os canais de contato.
 
-**Estado atual do código (dez/2026):** site estático implementado (v1), sem build e sem dependências.
+**Estado atual do código (dez/2026):** site estático implementado (v1), sem build. Única dependência: GSAP 3.15.1 (motion v2), hospedado no próprio site em `assets/js/vendor/`, sem CDN e sem npm em tempo de execução; o site funciona completo se ele falhar.
 
-- **Stack:** HTML + CSS + JavaScript puro. Arquivos: `index.html`, `assets/css/styles.css`, `assets/js/main.js`.
+- **Stack:** HTML + CSS + JavaScript puro. Arquivos: `index.html`, `assets/css/styles.css`, `assets/js/main.js`, mais `assets/js/vendor/{gsap,ScrollTrigger,CustomEase}.min.js` (copiados do pacote do npm com `npm pack gsap@3.15.1`; não editar).
 - **Fonte:** Archivo (variável, eixos peso e largura), self-host em `assets/fonts/` (sem Google Fonts em runtime).
 - **Rodar local:** `python3 -m http.server 8000` na raiz e abrir http://localhost:8000.
 - **Imagens:** nenhuma foto real no repo ainda. Espaços reservados marcados com `TODO` no HTML; lista de arquivos esperados em `assets/img/README.md`.
@@ -32,6 +32,13 @@ Site institucional profissional para apresentar a empresa, os serviços de recar
   - Só a foto do hero tem `fetchpriority="high"` (o logo do header não tem mais).
   - Tempos: hero termina em ~1,3s; card de estação 0,25s; FAQ abre em 260ms e fecha em 200ms.
   - CSS de 933 para 830 linhas (celular em CSS, `.hero__sign`, `.hero__media::after`, `.rule`, `.photo-slot__note`, variantes antigas da galeria removidos; duplicatas unificadas). Visual conferido pixel a pixel antes/depois em 390, 600, 800, 1080, 1366 e 1920px.
+- **Motion v2 (dez/2026):** GSAP 3.15 (núcleo + ScrollTrigger + CustomEase) hospedado em `assets/js/vendor/`, sem CDN; rede de segurança mostra tudo se o GSAP falhar. Regras de motion: só transform/opacity/clip-path, ease-out forte, uma entrada por container, reduced motion = só fade. Detalhes:
+  - Substitui o reveal da Versão 1 (IntersectionObserver + `reveal-up`) por `ScrollTrigger.batch` (intervalos 70/50/30/20ms). Coreografia própria no hero (~1,05s), nas estações (fade + foto revelada por `clip-path`), em "Como funciona" (trilha por `--charge`, cada passo aparece quando a corrente chega) e no lightbox (a foto cresce da miniatura e fecha com fade de 180ms; Esc fecha na hora). Tudo dentro de `gsap.matchMedia()`.
+  - Curvas: `out` = `cubic-bezier(0.23, 1, 0.32, 1)` (entradas, saídas, toque); `inOut` = `cubic-bezier(0.77, 0, 0.175, 1)` (movimento na tela). No CSS: `--ease-out` e `--ease-in-out`.
+  - Rede de segurança: script no `<head>` adiciona `motion-fallback` após 2,5s; o `main.js` adiciona na hora se o GSAP não carregou. Com `motion-fallback`, todo o conteúdo aparece sem animação.
+  - Menu, FAQ (altura no WAAPI, 250/200ms), formulário e rodapé ficam sem coreografia de propósito. Sem parallax e sem smooth scroll.
+  - Elementos animados pelo GSAP não podem ter `transition` CSS em `transform` (a transição atrasa o tween); por isso saiu a de `.gallery__item`.
+  - **Pendente:** confirmar com o cliente se ele quer esse acabamento (é uma dependência nova). Na hospedagem, servir JS/CSS com gzip ou brotli: sem compressão, os ~125 KB do GSAP pioram o LCP mobile.
 
 - A prévia anterior (https://ev-green-chargeway.lovable.app) foi feita no Lovable e **seu código não está neste repositório**. Use-a só como referência de conteúdo/estrutura; não assuma que algo dela está aprovado pelo cliente.
 - Ao definir a stack, prefira algo simples e leve (site estático, sem backend). Registre aqui a decisão e os comandos de build/dev/teste.
