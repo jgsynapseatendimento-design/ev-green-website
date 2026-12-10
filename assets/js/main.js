@@ -204,8 +204,6 @@
       heroIntro(motion, M.y, M.at);
       createSections(M);
     });
-    // fontes mudam a altura do texto: recalcula os pontos de disparo
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
     motionReady = true;
   }
   initMotion();
