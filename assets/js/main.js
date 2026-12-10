@@ -1,4 +1,4 @@
-/* EV GREEN — interações do site (sem dependências) */
+/* EV GREEN — interações do site (motion com GSAP hospedado em assets/js/vendor/) */
 (function () {
   'use strict';
 
@@ -7,9 +7,10 @@
 
   /* ---------- motion (GSAP + diretrizes de Emil Kowalski) ----------
      Regras: só transform/opacity/clip-path; ease-out forte nas entradas;
-     uma entrada por container; stagger com intervalos decrescentes;
-     nada bloqueia o clique; reduced motion = só fade, sem deslocamento. */
+     uma timeline por seção, disparada uma vez; stagger com intervalos
+     decrescentes; nada bloqueia o clique; reduced motion = só fade. */
   var motionReady = false;
+  var GAPS = [0, 0.07, 0.12, 0.15, 0.17]; // intervalos 70/50/30/20ms; do 5º em diante juntos
 
   function heroIntro(motion, y, at) {
     gsap.timeline({ defaults: { ease: 'out', duration: motion ? 0.55 : 0.3 } })
@@ -23,59 +24,111 @@
               { scaleX: 1, ease: 'inOut', duration: motion ? 0.7 : 0.01 }, at(0.35));
   }
 
-  function scrollReveals(motion, y) {
-    var els = gsap.utils.toArray('.reveal');
-    if (!els.length) return;
-    gsap.set(els, { autoAlpha: 0, y: y(20) });
-    var gaps = [0, 0.07, 0.12, 0.15, 0.17]; // intervalos 70/50/30/20ms; do 5º em diante juntos
-    ScrollTrigger.batch(els, {
-      start: 'top 90%',
-      once: true,
-      onEnter: function (batch) {
-        gsap.to(batch, {
-          autoAlpha: 1, y: 0, ease: 'out', duration: motion ? 0.6 : 0.3, clearProps: 'transform',
-          stagger: function (i) { return motion ? gaps[Math.min(i, 4)] : 0; }
-        });
-      }
-    });
-  }
+  /* Seções: cada uma registra uma timeline montada só quando a seção entra na tela
+     (assim as medidas usam o layout real) e tocada uma vez. */
+  function createSections(M) {
+    var roots = [];
+    var q = function (root, sel) { return root ? root.querySelector(sel) : null; };
+    var qa = function (root, sel) { return root ? Array.prototype.slice.call(root.querySelectorAll(sel)) : []; };
+    var wave = function (i) { return M.at(GAPS[Math.min(i, GAPS.length - 1)]); };
 
-  function stationsReveal(motion) {
-    var list = document.querySelector('.stations__list');
-    if (!list) return;
-    var tl = gsap.timeline({ defaults: { ease: 'out' },
-      scrollTrigger: { trigger: list, start: 'top 85%', once: true } });
-    list.querySelectorAll('.station').forEach(function (card, i) {
-      var t = motion ? i * 0.08 : 0;
-      tl.fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, duration: motion ? 0.45 : 0.3 }, t);
-      var img = card.querySelector('.station__photo img');
-      if (img && motion) {
-        tl.fromTo(img, { clipPath: 'inset(0% 0% 100% 0%)' },
-                  { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, clearProps: 'clipPath' }, t);
-      }
-    });
-  }
-
-  function stepsCharge(motion, y) {
-    var list = document.querySelector('[data-steps]');
-    if (!list) return;
-    var tl = gsap.timeline({ defaults: { ease: 'out' },
-      scrollTrigger: { trigger: list, start: 'top 78%', once: true } });
-    if (motion) {
-      // a trilha (::after) cresce pela variável --charge; horizontal ou vertical fica a cargo do CSS
-      tl.fromTo(list, { '--charge': 0 }, { '--charge': 1, duration: 0.9, ease: 'inOut' }, 0);
-      tl.call(function () { list.classList.add('is-charged'); }, null, 0.9);
-    } else {
-      gsap.set(list, { '--charge': 1 });
+    function fadeUp(tl, el, pos) {
+      if (!el) return;
+      tl.fromTo(el, { autoAlpha: 0, y: M.y(20) }, { autoAlpha: 1, y: 0, clearProps: 'transform' }, pos);
     }
-    // cada passo aparece quando a corrente chega até ele (0, ~metade e fim da trilha)
-    var arrive = [0, 0.38, 0.8];
-    list.querySelectorAll('.step').forEach(function (step, i) {
-      var t = motion ? arrive[Math.min(i, 2)] : 0;
-      tl.fromTo(step, { autoAlpha: 0, y: y(12) },
-                { autoAlpha: 1, y: 0, duration: motion ? 0.5 : 0.3, clearProps: 'transform' }, t);
-      var icon = step.querySelector('.step__icon');
-      if (icon && motion) tl.fromTo(icon, { scale: 0.9 }, { scale: 1, duration: 0.35, clearProps: 'transform' }, t + 0.04);
+    function section(root, trigger, start, build) {
+      if (!root || !trigger) return;
+      roots.push(root);
+      ScrollTrigger.create({
+        trigger: trigger, start: start, once: true,
+        onEnter: function () {
+          M.ctx.add(function () {
+            build(gsap.timeline({ defaults: { ease: 'out', duration: M.motion ? 0.6 : 0.3 } }));
+          });
+        }
+      });
+    }
+
+    // Sobre
+    var about = document.getElementById('sobre');
+    section(about, about, 'top 75%', function (tl) {
+      fadeUp(tl, q(about, '.about__media'), 0);
+      qa(about, '.about__body .reveal').forEach(function (el, i) { fadeUp(tl, el, M.at(0.1) + wave(i)); });
+    });
+
+    // Estações
+    var stations = document.getElementById('estacoes');
+    section(stations, stations, 'top 75%', function (tl) {
+      fadeUp(tl, q(stations, '.stations__intro'), 0);
+      qa(stations, '.station').forEach(function (card, i) {
+        var t = M.at(0.1 + i * 0.08);
+        tl.fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, duration: M.motion ? 0.45 : 0.3 }, t);
+        var img = q(card, '.station__photo img');
+        if (img && M.motion) {
+          tl.fromTo(img, { clipPath: 'inset(0% 0% 100% 0%)' },
+                    { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, clearProps: 'clipPath' }, t);
+        }
+      });
+    });
+
+    // Como funciona: dispara pela lista (o título fica logo acima dela)
+    var steps = document.getElementById('como-funciona');
+    var list = q(steps, '[data-steps]');
+    section(steps, list, 'top 85%', function (tl) {
+      fadeUp(tl, q(steps, '.section-title'), 0);
+      var T0 = M.at(0.1);
+      if (M.motion) {
+        tl.fromTo(list, { '--charge': 0 }, { '--charge': 1, duration: 0.9, ease: 'inOut' }, T0);
+        tl.call(function () { list.classList.add('is-charged'); }, null, T0 + 0.9);
+      } else {
+        gsap.set(list, { '--charge': 1 });
+      }
+      var arrive = [0, 0.38, 0.8];
+      qa(list, '.step').forEach(function (step, i) {
+        var t = T0 + M.at(arrive[Math.min(i, 2)]);
+        tl.fromTo(step, { autoAlpha: 0, y: M.y(12) },
+                  { autoAlpha: 1, y: 0, duration: M.motion ? 0.5 : 0.3, clearProps: 'transform' }, t);
+        var icon = q(step, '.step__icon');
+        if (icon && M.motion) tl.fromTo(icon, { scale: 0.9 }, { scale: 1, duration: 0.35, clearProps: 'transform' }, t + 0.04);
+      });
+    });
+
+    // Aplicativo
+    var app = document.getElementById('aplicativo');
+    section(app, app, 'top 75%', function (tl) {
+      fadeUp(tl, q(app, '.app__device'), 0);
+      qa(app, '.app__body .reveal').forEach(function (el, i) { fadeUp(tl, el, wave(i)); });
+    });
+
+    // Benefícios
+    var benefits = document.querySelector('.benefits');
+    section(benefits, benefits, 'top 75%', function (tl) {
+      fadeUp(tl, q(benefits, '.benefits__intro'), 0);
+      qa(benefits, '.benefit').forEach(function (el, i) { fadeUp(tl, el, M.at(0.15) + wave(i)); });
+    });
+
+    // Galeria
+    var gal = document.getElementById('galeria');
+    section(gal, gal, 'top 75%', function (tl) {
+      fadeUp(tl, q(gal, '.section-title'), 0);
+      qa(gal, '.gallery__item').forEach(function (el, i) { fadeUp(tl, el, M.at(0.1) + wave(i)); });
+    });
+
+    // FAQ: só o título entra; os itens são conteúdo de consulta e ficam parados
+    var faq = document.getElementById('faq');
+    section(faq, faq, 'top 85%', function (tl) { fadeUp(tl, q(faq, '.section-title'), 0); });
+
+    // Contato
+    var contact = document.getElementById('contato');
+    section(contact, contact, 'top 85%', function (tl) {
+      fadeUp(tl, q(contact, '.contact__info'), 0);
+      fadeUp(tl, q(contact, '.form'), wave(1));
+    });
+
+    // rede de segurança: qualquer .reveal fora das seções registradas entra sozinho
+    gsap.utils.toArray('.reveal').forEach(function (el) {
+      for (var i = 0; i < roots.length; i++) if (roots[i].contains(el)) return;
+      section(el, el, 'top 90%', function (tl) { fadeUp(tl, el, 0); });
     });
   }
 
@@ -94,13 +147,17 @@
       reduce: '(prefers-reduced-motion: reduce)'
     }, function (ctx) {
       var motion = ctx.conditions.motion;
-      var y = function (px) { return motion ? px : 0; };  // reduce: só fade
-      var at = function (t) { return motion ? t : 0; };   // reduce: sem atrasos
-      heroIntro(motion, y, at);
-      scrollReveals(motion, y);
-      stationsReveal(motion);
-      stepsCharge(motion, y);
+      var M = {
+        ctx: ctx,
+        motion: motion,
+        y: function (px) { return motion ? px : 0; },  // reduce: só fade
+        at: function (t) { return motion ? t : 0; }    // reduce: sem atrasos
+      };
+      heroIntro(motion, M.y, M.at);
+      createSections(M);
     });
+    // fontes mudam a altura do texto: recalcula os pontos de disparo
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
     motionReady = true;
   }
   initMotion();
