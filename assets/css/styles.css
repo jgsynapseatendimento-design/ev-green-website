@@ -37,7 +37,7 @@
   /* layout */
   --container: 1200px;
   --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
-  --section: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --section: clamp(3.5rem, 2.25rem + 4vw, 5.5rem); /* ritmo compacto, como no mockup aprovado */
   --header-h: 72px;
 
   --r-sm: 10px;
@@ -123,13 +123,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .section-title em { font-style: normal; color: var(--cyan); }
 .section-title--sm { font-size: var(--fs-h2-sm); }
 .section-title--center { text-align: center; }
-
-/* linha de "carga": marcador curto ciano */
-.rule {
-  display: block; width: 56px; height: 2px; margin: 1.5rem 0;
-  background: linear-gradient(90deg, var(--cyan), var(--teal));
-  border-radius: 2px;
-}
 
 /* cabo com plugue — motivo tirado do próprio logotipo (linha que termina em plugue) */
 .cable {
@@ -231,8 +224,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1080px) {
   .menu-toggle { display: inline-block; z-index: 2; }
   .site-header .brand { position: relative; z-index: 2; }
-  /* backdrop-filter cria bloco de contenção p/ fixed: desliga com menu aberto */
-  .menu-open .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; border-bottom-color: transparent; }
+  .menu-open .site-header { background: transparent; border-bottom-color: transparent; }
   .nav {
     position: fixed; inset: 0; z-index: 1;
     flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 2rem;
@@ -278,15 +270,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: radial-gradient(80% 70% at 70% 20%, rgba(0, 229, 208, 0.06), transparent 70%);
   pointer-events: none;
 }
-.photo-slot__note {
-  position: relative;
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  margin: 0.85rem; padding: 0.35rem 0.75rem 0.35rem 0.6rem;
-  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.01em; line-height: 1.3; color: var(--grey);
-  border: 1px dashed rgba(170, 183, 196, 0.32); border-radius: var(--r-pill);
-  background: rgba(7, 17, 28, 0.6);
-}
-.photo-slot__note .icon { width: 1.05rem; height: 1.05rem; color: var(--teal); }
 /* moldura com cantos de enquadramento (visor de câmera) */
 .photo-slot--frame::after {
   content: ""; position: absolute; inset: clamp(1rem, 3vw, 2rem);
@@ -303,7 +286,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background-repeat: no-repeat;
   pointer-events: none;
 }
-.photo-slot--frame .photo-slot__note { margin: clamp(1.6rem, 4vw, 2.75rem); }
 .photo-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- hero ---------- */
@@ -322,17 +304,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     radial-gradient(40% 40% at 85% 10%, rgba(0, 175, 165, 0.18), transparent 70%),
     linear-gradient(180deg, #0A2236 0%, var(--petrol) 40%, var(--navy) 100%);
 }
-/* piso em perspectiva: lembra a baia de recarga enquanto a foto não chega */
-.hero__media::after {
-  content: ""; position: absolute; left: -50%; right: -50%; bottom: 0; height: 55%;
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 229, 208, 0.16) 0 1px, transparent 1px 90px),
-    repeating-linear-gradient(0deg, rgba(0, 229, 208, 0.10) 0 1px, transparent 1px 60px);
-  transform: perspective(500px) rotateX(62deg);
-  transform-origin: bottom;
-  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
-  mask-image: linear-gradient(to top, #000 10%, transparent 90%);
-}
 .hero__media picture { position: absolute; inset: 0; }
 /* foto da fachada: enquadra o letreiro e a entrada da baia */
 .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 40%; }
@@ -346,7 +317,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     mask-image: linear-gradient(180deg, #000 85%, transparent 100%);
   }
 }
-.hero:has(.hero__media img) .hero__media::after { display: none; }
 /* com foto: véu escuro só onde o texto pede leitura, sem apagar a fachada */
 .hero:has(.hero__media img) .hero__shade {
   background:
@@ -382,19 +352,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     radial-gradient(60% 50% at 50% 50%, rgba(7, 17, 28, 0.55), transparent 80%),
     linear-gradient(180deg, rgba(7, 17, 28, 0.55) 0%, rgba(7, 17, 28, 0.15) 35%, rgba(7, 17, 28, 0.85) 100%);
 }
-
-/* letreiro: a marca no lugar da fachada enquanto não há foto de capa */
-.hero__sign {
-  position: absolute; z-index: -1; left: 50%; top: calc(var(--header-h) + 1rem);
-  translate: -50% 0;
-  width: min(250px, 52vw);
-  opacity: 0.88;
-  pointer-events: none;
-}
-.hero__sign img { width: 100%; height: auto; }
-.hero:has(.hero__media img) .hero__sign { display: none; }
-/* no celular o logo do header já está à vista: evita duas marcas empilhadas */
-@media (max-height: 760px), (max-width: 600px) { .hero__sign { display: none; } }
 
 .hero__content { display: flex; flex-direction: column; align-items: center; padding-top: clamp(4rem, 12vh, 8rem); }
 @media (max-height: 760px), (max-width: 600px) { .hero__content { padding-top: 0; } }
@@ -449,7 +406,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: linear-gradient(90deg, var(--navy), var(--petrol));
   border-block: 1px solid var(--line);
 }
-.about__media { min-height: 460px; }
+.about__media { min-height: 400px; }
 .about__media .photo-slot { border: 0; border-right: 1px solid var(--line); }
 .about__body {
   align-self: center;
@@ -546,51 +503,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .app__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .app__device { display: flex; justify-content: center; position: relative; }
-.app__device::before {
-  content: ""; position: absolute; top: 52%; left: 50%;
-  width: min(440px, 95%); aspect-ratio: 1.6; translate: -50% -50%;
-  border: 1.5px solid rgba(0, 229, 208, 0.45); border-radius: 28px;
-  transform: skewX(-18deg);
-  box-shadow: 0 0 24px -6px rgba(0, 229, 208, 0.35), inset 0 0 24px -12px rgba(0, 229, 208, 0.4);
-}
-.app__device::after {
-  /* sombra de contato sob o aparelho */
-  content: ""; position: absolute; bottom: -6%; left: 50%; translate: -50% 0;
-  width: 55%; height: 36px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
-  z-index: -1;
-}
-.phone {
-  position: relative; width: min(260px, 64vw); aspect-ratio: 9 / 19.2;
-  padding: 10px; border-radius: 42px;
-  background: linear-gradient(145deg, #1D3149, #0A1522);
-  border: 1px solid rgba(170, 183, 196, 0.25);
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-  rotate: -6deg;
-}
-.phone::before {
-  content: ""; position: absolute; top: 20px; left: 50%; translate: -50% 0; z-index: 2;
-  width: 78px; height: 22px; border-radius: 12px; background: #03070C;
-}
-.phone::after {
-  /* reflexo do vidro */
-  content: ""; position: absolute; inset: 10px; border-radius: 32px; z-index: 1; pointer-events: none;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 33%);
-}
-.phone__btn { position: absolute; width: 3px; border-radius: 2px; background: #25384F; }
-.phone__btn--a { left: -3px; top: 22%; height: 34px; }
-.phone__btn--b { left: -3px; top: 31%; height: 54px; }
-.phone__btn--c { right: -3px; top: 27%; height: 72px; }
-.phone__screen {
-  position: relative; height: 100%; border-radius: 32px; overflow: hidden;
-  display: flex; align-items: flex-end; justify-content: center;
-  background:
-    repeating-linear-gradient(135deg, rgba(170, 183, 196, 0.05) 0 1px, transparent 1px 14px),
-    linear-gradient(180deg, #0E2134, #07111C);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6);
-}
-.phone__screen .photo-slot__note { margin-bottom: 2.25rem; }
-.phone__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .app__body > p { color: rgba(244, 247, 248, 0.82); max-width: 34em; margin-bottom: 2rem; }
 
@@ -611,10 +523,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .store-btn--sm .store-btn__icon { width: 18px; height: 18px; }
 
 /* ---------- benefícios ---------- */
-.benefits { background: var(--surface-2); border-block: 1px solid var(--line); padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem); }
+/* padding inclui espaço extra para a aba (divisor) não encostar nos benefícios */
+.benefits { background: var(--surface-2); border-block: 1px solid var(--line); padding-block: calc(clamp(2.75rem, 2rem + 3vw, 4.25rem) + 1.75rem); }
 .benefits__grid { display: grid; grid-template-columns: 1fr 2.6fr; gap: 2.5rem; align-items: center; }
 .benefits__intro .section-title { font-size: var(--fs-h2-sm); margin-bottom: 0; }
-.benefits__intro .rule { margin-bottom: 0; }
 .benefits__list { display: grid; grid-template-columns: repeat(4, 1fr); }
 .benefit {
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.9rem;
@@ -631,16 +543,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- galeria ---------- */
 .gallery { background: var(--navy); }
-.gallery__grid {
-  display: grid; gap: 1rem;
-  grid-template-columns: 1fr 1.35fr 1fr;
-}
+/* fotos reais (dez/2026): três cards iguais 5:4, na ordem do HTML; 1 coluna no celular */
+.gallery__grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
 .gallery__item {
-  height: clamp(200px, 18vw, 280px);
+  aspect-ratio: 5 / 4;
   border-radius: var(--r-md); overflow: hidden;
+  transition: transform .5s var(--ease);
 }
-.gallery__item .photo-slot { border-radius: inherit; }
-.gallery__item { transition: transform .5s var(--ease); }
 .gallery__open {
   display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: zoom-in; background: none;
 }
@@ -818,9 +727,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .benefits__list { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
   .benefit:nth-child(odd) { border-left: 0; }
 
-  .gallery__grid { grid-template-columns: 1fr 1fr; }
-  .gallery__item--wide { grid-column: 1 / -1; order: -1; }
-
   .contact { grid-template-columns: 1fr; }
 }
 
@@ -846,6 +752,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   :root { --header-h: 64px; }
   .brand__logo { width: 120px; }
   .stations__list { grid-template-columns: 1fr; }
+  .gallery__grid { grid-template-columns: 1fr; }
   .hero { padding-bottom: 5rem; }
   .hero__actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; }
   .site-footer__grid { grid-template-columns: 1fr; }
@@ -856,7 +763,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .benefits__list { grid-template-columns: 1fr; }
   .benefit { border-left: 0; flex-direction: row; text-align: left; padding: 0; }
   .benefit p { max-width: none; }
-  .gallery__grid { grid-template-columns: 1fr; }
   .btn { padding-inline: 1.2rem; }
 }
 
@@ -880,36 +786,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: rgba(7, 17, 28, 0.7); border: 1px solid rgba(244, 247, 248, 0.15);
 }
 
-/* app: ilustração gerada substitui o celular em CSS */
-.app__device::before, .app__device::after { content: none; }
+/* app: ilustração gerada (imagem ilustrativa, não é a tela real do app) */
 .app__img {
   width: 100%; height: auto; border-radius: var(--r-md);
   -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
           mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
 }
-.gallery__item--tagged { position: relative; }
 
-/* ritmo mais compacto, como no mockup aprovado */
-:root { --section: clamp(3.5rem, 2.25rem + 4vw, 5.5rem); }
 .about > * { min-width: 0; }
-@media (min-width: 861px) { .about__media { min-height: 400px; } }
 .about .section-title, .stations .section-title, .app .section-title {
   font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem); text-wrap: pretty;
 }
 .about .section-title { max-width: 15em; }
 .stations .section-title { max-width: 13em; }
 .app .section-title { max-width: 16em; }
-.benefits { padding-block: clamp(2.75rem, 2rem + 3vw, 4.25rem); }
-
-/* Galeria sem fotos: espaço reservado ocupa a altura do item */
-.gallery__item > .photo-slot { width: 100%; height: 100%; }
-
-/* Galeria com fotos reais (dez/2026): três cards iguais 5:4, na ordem do HTML */
-.gallery__grid { grid-template-columns: repeat(3, 1fr); }
-.gallery__item { height: auto; aspect-ratio: 5 / 4; }
-@media (max-width: 600px) {
-  .gallery__grid { grid-template-columns: 1fr; }
-}
 
 /* ---------- divisor em aba (desce no centro ao entrar, sobe ao sair): Como funciona e Benefícios ---------- */
 .steps, .benefits, .about { position: relative; }
@@ -921,8 +811,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .steps::before, .benefits::before, .about::before { top: -1px; }
 .steps::after, .benefits::after, .about::after { bottom: -1px; transform: scaleY(-1); }
 .steps > .container, .benefits > .container { position: relative; z-index: 1; }
-/* espaço extra para a aba não encostar nos benefícios */
-.benefits { padding-block: calc(clamp(2.75rem, 2rem + 3vw, 4.25rem) + 1.75rem); }
 @media (max-width: 700px) { .steps::before, .steps::after, .benefits::before, .benefits::after, .about::before, .about::after { width: 78%; } }
 /* no Sobre a aba fica por cima da foto */
 .about::before, .about::after { z-index: 2; }
