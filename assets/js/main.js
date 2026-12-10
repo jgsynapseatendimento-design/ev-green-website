@@ -75,9 +75,11 @@
   }
   function updateActive() {
     var mark = window.innerHeight * 0.35;
-    var current = sections[0];
+    // a seção que cruzou a marca por último (maior top <= 0), independente da ordem do menu
+    var current = sections[0], best = -Infinity;
     sections.forEach(function (s) {
-      if (s.getBoundingClientRect().top - mark <= 0) current = s;
+      var top = s.getBoundingClientRect().top - mark;
+      if (top <= 0 && top > best) { best = top; current = s; }
     });
     // fim da página: último item
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
@@ -103,7 +105,8 @@
         // escalona irmãos que entram juntos
         var siblings = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
         var idx = Array.prototype.indexOf.call(siblings, el);
-        if (idx > 0) el.style.transitionDelay = Math.min(idx, 5) * 70 + 'ms';
+        // o atraso vira variável CSS: só afeta a animação de entrada
+        if (idx > 0) el.style.setProperty('--reveal-delay', Math.min(idx, 5) * 70 + 'ms');
         el.classList.add('is-in');
         io.unobserve(el);
       });
