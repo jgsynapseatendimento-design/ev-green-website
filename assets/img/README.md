@@ -7,7 +7,7 @@ Fotos: só a logo e a foto da fachada (Hero) foram enviadas até agora. Ao receb
 | `logo-evgreen*.webp/png` | header, rodapé | ✅ já aplicado (raster). Ideal: receber SVG |
 | `hero-{800,1280,2000}.webp`, `hero-mobile.webp` | Hero (fachada) | ✅ já aplicado. Original em `assets/brand/` |
 | `sobre.webp` | Sobre (veículo conectado ao carregador) | 1200×900 |
-| `unidade-cidade-satelite.webp` | Card Cidade Satélite | 800×500 |
-| `unidade-sao-francisco.webp` | Card São Francisco / Centro | 800×500 |
+| `unidade-cidade-satelite-{400,535}.webp` | Card Cidade Satélite | ✅ do original (535 px, nativo). Ideal: foto original da câmera |
+| `unidade-sao-francisco-{400,614}.webp` | Card São Francisco | ✅ do original (614 px, nativo). Ideal: foto original da câmera |
 | `app-tela.webp` | Tela real do app no celular | 1170×2532 |
-| `galeria-N.webp` + `galeria-N-thumb.webp` | Galeria (ampliação já pronta) | 1600px / 800px |
+| `galeria-N-<largura>.webp` | Galeria (card e ampliação, mesmo arquivo) | ✅ do original (~500 px, nativo). Nunca ampliar; pedir originais maiores |

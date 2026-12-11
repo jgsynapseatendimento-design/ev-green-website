@@ -2,46 +2,74 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EV GREEN | Recarga para Veículos Elétricos em Boa Vista</title>
-  <meta name="description" content="EV GREEN: estações de recarga para veículos elétricos em Boa Vista, Roraima. Encontre uma estação, use o aplicativo e fale com a equipe pelo WhatsApp.">
-  <meta name="theme-color" content="#07111C">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EV GREEN | Recarga para Veículos Elétricos em Boa Vista, RR</title>
+  <meta name="description" content="EV GREEN: estações de recarga para veículos elétricos em Boa Vista, Roraima. Unidades Cidade Satélite e São Francisco, aplicativo e atendimento pelo WhatsApp.">
+  <meta name="theme-color" content="#050D17">
   <meta name="robots" content="index, follow">
+  <!-- TODO: <link rel="canonical"> quando o domínio for definido -->
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="EV GREEN">
-  <meta property="og:title" content="EV GREEN | Recarga para Veículos Elétricos em Boa Vista">
+  <meta property="og:title" content="EV GREEN | Recarga para Veículos Elétricos em Boa Vista, RR">
   <meta property="og:description" content="Estações de recarga para veículos elétricos em Boa Vista, Roraima.">
-  <!-- TODO: og:image (usar assets/img/hero-1280.webp com URL absoluta) e og:url quando o domínio for definido -->
+  <!-- TODO: og:image (assets/img/hero-1280.webp com URL absoluta) e og:url quando o domínio for definido -->
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero-video-poster-720p.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "Organization",
     "name": "EV GREEN",
-    "description": "Soluções de recarga para veículos elétricos.",
+    "description": "Estações de recarga para veículos elétricos em Boa Vista, Roraima.",
     "telephone": "+55 95 99138-6959",
     "email": "evgreen100925@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Boa Vista",
-      "addressRegion": "RR",
-      "addressCountry": "BR"
-    },
-    "sameAs": ["https://www.instagram.com/evgreenrr/"]
+    "areaServed": { "@type": "City", "name": "Boa Vista" },
+    "sameAs": ["https://www.instagram.com/evgreenrr/"],
+    "location": [
+      {
+        "@type": "AutomotiveBusiness",
+        "name": "EV GREEN Cidade Satélite",
+        "telephone": "+55 95 99138-6959",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Consolação de Matos, 289",
+          "addressLocality": "Boa Vista",
+          "addressRegion": "RR",
+          "postalCode": "69317-474",
+          "addressCountry": "BR"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 2.8414312, "longitude": -60.745278 }
+      },
+      {
+        "@type": "AutomotiveBusiness",
+        "name": "EV GREEN São Francisco",
+        "telephone": "+55 95 99138-6959",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "R. Valério Magalhães, 266",
+          "addressLocality": "Boa Vista",
+          "addressRegion": "RR",
+          "postalCode": "69305-150",
+          "addressCountry": "BR"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 2.8292774, "longitude": -60.6754099 }
+      }
+    ]
   }
   </script>
   <script>
     document.documentElement.classList.add('js');
-    /* rede de segurança: se o GSAP não carregar em 2,5s, mostra tudo sem animação */
+    /* rede de segurança: se o motion não iniciar em 2,5s, mostra tudo sem animação */
     window.__motionFallback = setTimeout(function () {
       document.documentElement.classList.add('motion-fallback');
     }, 2500);
@@ -51,366 +79,514 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- ========== HEADER ========== -->
-  <header class="site-header" id="topo" data-header>
-    <div class="container site-header__inner">
-      <!-- Logo oficial (fundo transparente a partir do arquivo enviado). TODO: trocar por SVG vetorial quando houver. -->
-      <a class="brand" href="#inicio" aria-label="EV GREEN — voltar ao início">
-        <img class="brand__logo" src="assets/img/logo-evgreen-320.webp" srcset="assets/img/logo-evgreen-320.webp 320w, assets/img/logo-evgreen-480.webp 480w, assets/img/logo-evgreen-640.webp 640w" sizes="(max-width: 600px) 120px, 140px" width="320" height="115" alt="EV GREEN">
+  <header class="header" data-header>
+    <div class="wrap header__inner">
+      <!-- Logo oficial (raster). TODO: trocar por SVG vetorial quando o cliente enviar. -->
+      <a class="brand" href="#inicio" aria-label="EV GREEN, voltar ao início">
+        <img class="brand__logo" src="assets/img/logo-evgreen-320.webp" srcset="assets/img/logo-evgreen-320.webp 320w, assets/img/logo-evgreen-480.webp 480w" sizes="132px" width="320" height="115" alt="EV GREEN">
       </a>
 
-      <nav class="nav" id="menu" aria-label="Navegação principal" data-nav>
-        <ul class="nav__list">
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav__list" role="list">
           <li><a class="nav__link" href="#inicio">Início</a></li>
           <li><a class="nav__link" href="#sobre">Sobre</a></li>
-          <li><a class="nav__link" href="#como-funciona">Como funciona</a></li>
           <li><a class="nav__link" href="#estacoes">Estações</a></li>
+          <li><a class="nav__link" href="#como-funciona">Como funciona</a></li>
           <li><a class="nav__link" href="#aplicativo">Aplicativo</a></li>
           <li><a class="nav__link" href="#galeria">Galeria</a></li>
           <li><a class="nav__link" href="#faq">FAQ</a></li>
           <li><a class="nav__link" href="#contato">Contato</a></li>
         </ul>
-        <a class="btn btn--primary btn--sm nav__cta" href="#estacoes">
-          <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-          Encontrar estação
-        </a>
       </nav>
 
-      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" data-menu-toggle>
-        <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <a class="pill pill--solid header__cta" href="https://wa.me/5595991386959" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        WhatsApp
+      </a>
+
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" data-menu-toggle>
+        <span class="burger__bars" aria-hidden="true"><span></span><span></span></span>
         <span class="sr-only" data-menu-label>Abrir menu</span>
       </button>
     </div>
   </header>
 
+  <!-- Menu de tela cheia (celular e tablet) -->
+  <div class="menu" id="menu" data-menu hidden>
+    <nav class="wrap menu__inner" aria-label="Menu">
+      <ol class="menu__list" role="list">
+        <li><a class="menu__link" href="#sobre"><span>01</span>Sobre</a></li>
+        <li><a class="menu__link" href="#estacoes"><span>02</span>Estações</a></li>
+        <li><a class="menu__link" href="#como-funciona"><span>03</span>Como funciona</a></li>
+        <li><a class="menu__link" href="#aplicativo"><span>04</span>Aplicativo</a></li>
+        <li><a class="menu__link" href="#galeria"><span>05</span>Galeria</a></li>
+        <li><a class="menu__link" href="#faq"><span>06</span>FAQ</a></li>
+        <li><a class="menu__link" href="#contato"><span>07</span>Contato</a></li>
+      </ol>
+      <div class="menu__foot">
+        <a class="pill pill--solid" href="https://wa.me/5595991386959" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Falar pelo WhatsApp
+        </a>
+        <p>Boa Vista, RR</p>
+      </div>
+    </nav>
+  </div>
+
   <main id="conteudo">
 
     <!-- ========== HERO ========== -->
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
       <div class="hero__media" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/img/hero-mobile.webp" width="780" height="864">
-          <img src="assets/img/hero-1280.webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1280.webp 1280w, assets/img/hero-2000.webp 2000w" sizes="100vw" alt="" width="2000" height="1130" fetchpriority="high" decoding="async">
-        </picture>
+        <!-- Vídeo de fundo (imagem ilustrativa gerada por IA, sem áudio). O main.js carrega e toca depois do
+             carregamento da página; com movimento reduzido, economia de dados ou autoplay bloqueado fica o pôster. -->
+        <video class="hero__video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/img/hero-video-poster-720p.webp" width="1280" height="722" data-hero-video>
+          <source data-src="assets/video/hero-loop-720p.mp4" type="video/mp4">
+        </video>
+        <div class="hero__shade"></div>
       </div>
-      <div class="hero__shade" aria-hidden="true"></div>
+      <span class="img-tag hero__tag">Imagem ilustrativa</span>
 
-      <div class="container hero__content">
+      <div class="wrap hero__content" data-hero-content>
+        <p class="eyebrow hero__eyebrow" data-hero-fade>Recarga para veículos elétricos em Boa Vista, RR</p>
         <h1 class="hero__title" id="hero-title">
-          <span class="hero__line">Sua recarga.</span>
-          <span class="hero__line">Seu caminho.</span>
-          <span class="hero__line hero__line--accent">Sua EV&nbsp;GREEN.</span>
+          <span class="sr-only">Energia em movimento.</span>
+          <span class="hero__word" aria-hidden="true" data-hero-word><span>E</span><span>N</span><span>E</span><span>R</span><span>G</span><span>I</span><span>A</span></span>
+          <span class="hero__sub" aria-hidden="true"><span class="mask"><span>Em <em>movimento.</em></span></span></span>
         </h1>
-        <span class="charge-bar" aria-hidden="true"><span></span></span>
-        <p class="hero__lead">Conheça a EV GREEN e descubra uma maneira mais prática de carregar seu veículo elétrico em Boa Vista.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="https://wa.me/5595991386959" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Falar pelo WhatsApp
-          </a>
-          <a class="btn btn--ghost" href="#estacoes">
-            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            Encontrar estação
-          </a>
+        <div class="hero__foot">
+          <p class="hero__lead" data-hero-lead>Estações de recarga para carros elétricos em Boa Vista, com duas unidades e atendimento pelo WhatsApp.</p>
+          <div class="hero__actions" data-hero-fade>
+            <a class="pill pill--solid" href="#estacoes">
+              Encontrar estação
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="pill" href="#sobre">
+              Conheça a EV GREEN
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
         </div>
       </div>
 
+      <div class="wrap hero__bar" aria-hidden="true">
+        <div class="hero__bar-in" data-hero-fade>
+          <span class="hero__place"><svg class="icon"><use href="#i-pin"/></svg>Boa Vista, RR</span>
+          <span class="hero__track"><span data-hero-progress></span></span>
+          <span class="hero__scroll">Role para explorar <svg class="icon"><use href="#i-down"/></svg></span>
+        </div>
+      </div>
     </section>
 
+    <div class="stage">
+
     <!-- ========== SOBRE ========== -->
-    <section class="about" id="sobre" aria-labelledby="sobre-title">
-      <div class="about__media reveal">
+    <section class="about section" id="sobre" aria-labelledby="sobre-title">
+      <div class="about__media" data-parallax>
         <!-- Imagem ilustrativa gerada por IA (não é foto da EV GREEN). TODO: trocar por foto real autorizada pelo cliente. -->
-        <div class="photo-slot photo-slot--fill photo-slot--frame">
-          <img src="assets/img/sobre-1200.webp" srcset="assets/img/sobre-800.webp 800w, assets/img/sobre-1200.webp 1200w, assets/img/sobre-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" alt="Veículo elétrico conectado a um carregador (imagem ilustrativa)" loading="lazy" decoding="async">
-          <span class="img-tag">Imagem ilustrativa</span>
-        </div>
+        <img src="assets/img/sobre-1200.webp" srcset="assets/img/sobre-800.webp 800w, assets/img/sobre-1200.webp 1200w, assets/img/sobre-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="1200" alt="Veículo elétrico conectado a um carregador (imagem ilustrativa)" loading="lazy" decoding="async">
+        <span class="img-tag">Imagem ilustrativa</span>
       </div>
-      <div class="about__body">
-        <h2 class="section-title reveal" id="sobre-title">Uma nova forma de viver a <em>mobilidade elétrica.</em></h2>
-        <p class="reveal">A EV GREEN atua com soluções de recarga para veículos elétricos, aproximando a mobilidade elétrica do dia a dia das pessoas.</p>
-        <span class="cable reveal" aria-hidden="true"><svg class="cable__plug"><use href="#i-plug-h"/></svg></span>
-        <p class="about__sub reveal">Conheça nossas estações e descubra como tornar sua experiência de recarga mais prática.</p>
+      <div class="wrap about__inner">
+        <div class="about__body">
+          <p class="eyebrow" data-reveal>Sobre a EV GREEN</p>
+          <h2 class="title" id="sobre-title" data-lines>
+            <span class="mask"><span>Recarga para</span></span>
+            <span class="mask"><span>quem dirige</span></span>
+            <span class="mask"><span class="accent">elétrico.</span></span>
+          </h2>
+          <p class="lead" data-reveal>A EV GREEN tem estações de recarga para veículos elétricos em Boa Vista. São duas unidades, uma na Cidade Satélite e outra no São Francisco. Você conecta o carro e acompanha a recarga pelo aplicativo.</p>
+          <a class="pill" href="#estacoes" data-reveal>
+            Conheça as estações
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- ========== ESTAÇÕES ========== -->
-    <section class="stations section" id="estacoes" aria-labelledby="estacoes-title">
-      <div class="container stations__grid">
-        <div class="stations__intro reveal">
-          <h2 class="section-title" id="estacoes-title">Encontre sua estação <em>EV GREEN.</em></h2>
-          <p>Conheça nossos pontos de recarga em Boa Vista.</p>
-          <a class="btn btn--ghost" href="https://wa.me/5595991386959?text=Ol%C3%A1!%20Gostaria%20de%20saber%20a%20localiza%C3%A7%C3%A3o%20das%20esta%C3%A7%C3%B5es%20EV%20GREEN." target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            Ver localização
-          </a>
+    <section class="stations section" id="estacoes" aria-labelledby="estacoes-title" data-stations>
+      <p class="ghost stations__ghost" aria-hidden="true" data-drift>Boa Vista</p>
+      <div class="wrap stations__grid">
+        <div class="stations__intro">
+          <p class="eyebrow" data-reveal>Estações</p>
+          <h2 class="title" id="estacoes-title" data-lines>
+            <span class="mask"><span>Encontre</span></span>
+            <span class="mask"><span class="accent">sua estação.</span></span>
+          </h2>
+          <p class="lead" data-reveal>Escolha a unidade mais próxima e comece sua recarga.</p>
+
+          <div class="stations__tabs" role="tablist" aria-label="Unidades EV GREEN" data-reveal>
+            <button class="station-tab" type="button" role="tab" id="tab-satelite" aria-controls="painel-satelite" aria-selected="true" data-station-tab>
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span>Cidade Satélite</span>
+              <svg class="icon station-tab__arrow" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+            </button>
+            <button class="station-tab" type="button" role="tab" id="tab-francisco" aria-controls="painel-francisco" aria-selected="false" tabindex="-1" data-station-tab>
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span>São Francisco</span>
+              <svg class="icon station-tab__arrow" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+            </button>
+          </div>
         </div>
 
-        <ul class="stations__list" role="list">
-          <li class="station" data-station="cidade-satelite">
-            <div class="station__photo photo-slot">
-              <img src="assets/img/unidade-cidade-satelite.webp" alt="Carro elétrico carregando na unidade EV GREEN Cidade Satélite" width="800" height="600" loading="lazy" decoding="async">
+        <div class="stations__panels">
+          <div class="station" id="painel-satelite" role="tabpanel" aria-labelledby="tab-satelite" data-station-panel>
+            <div class="station__photo">
+              <img src="assets/img/unidade-cidade-satelite-535.webp" srcset="assets/img/unidade-cidade-satelite-400.webp 400w, assets/img/unidade-cidade-satelite-535.webp 535w" sizes="(min-width: 1100px) 350px, (min-width: 700px) 56vw, calc(100vw - 40px)" alt="Carro elétrico carregando na unidade EV GREEN Cidade Satélite" width="535" height="573" style="--pos: 70% 50%" loading="lazy" decoding="async">
             </div>
-            <div class="station__body">
-              <h3 class="station__name">
-                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-                Cidade Satélite
-              </h3>
-              <p class="station__meta">Av. Consolação de Matos, 289 — Cidade Satélite<br>Boa Vista — RR, 69317-474</p>
-              <a class="station__link" href="https://www.google.com/maps/place/EV+GREEN+ESTACAO+DE+CARGA/@2.8414312,-60.8173758,13z/data=!4m10!1m2!2m1!1sEv+Green+Roraima!3m6!1s0x8d930556a910cce5:0x89c5c8557eb3044c!8m2!3d2.8414312!4d-60.745278!15sChBFdiBHcmVlbiBSb3JhaW1hkgEhZWxlY3RyaWNfdmVoaWNsZV9jaGFyZ2luZ19zdGF0aW9u4AEA!16s%2Fg%2F11p28y436w" target="_blank" rel="noopener">Ver no mapa</a>
+            <div class="station__card">
+              <div class="station__map" aria-hidden="true"><svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice"><use href="#map-lines"/></svg><span class="station__pin"></span></div>
+              <h3 class="station__name">Cidade Satélite</h3>
+              <address class="station__addr">Av. Consolação de Matos, 289<br>Cidade Satélite, Boa Vista (RR)<br>69317-474</address>
+              <a class="pill pill--sm" href="https://www.google.com/maps/place/EV+GREEN+ESTACAO+DE+CARGA/@2.8414312,-60.8173758,13z/data=!4m10!1m2!2m1!1sEv+Green+Roraima!3m6!1s0x8d930556a910cce5:0x89c5c8557eb3044c!8m2!3d2.8414312!4d-60.745278!15sChBFdiBHcmVlbiBSb3JhaW1hkgEhZWxlY3RyaWNfdmVoaWNsZV9jaGFyZ2luZ19zdGF0aW9u4AEA!16s%2Fg%2F11p28y436w" target="_blank" rel="noopener">
+                Ver no mapa
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
             </div>
-          </li>
-          <li class="station" data-station="sao-francisco">
-            <div class="station__photo photo-slot">
-              <img src="assets/img/unidade-sao-francisco.webp" alt="Carro elétrico carregando na unidade EV GREEN São Francisco" width="800" height="600" loading="lazy" decoding="async">
+          </div>
+
+          <div class="station" id="painel-francisco" role="tabpanel" aria-labelledby="tab-francisco" data-station-panel>
+            <div class="station__photo">
+              <img src="assets/img/unidade-sao-francisco-614.webp" srcset="assets/img/unidade-sao-francisco-400.webp 400w, assets/img/unidade-sao-francisco-614.webp 614w" sizes="(min-width: 1100px) 350px, (min-width: 700px) 56vw, calc(100vw - 40px)" alt="Carro elétrico carregando na unidade EV GREEN São Francisco" width="614" height="768" style="--pos: 50% 30%" loading="lazy" decoding="async">
             </div>
-            <div class="station__body">
-              <h3 class="station__name">
-                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-                São Francisco
-              </h3>
-              <p class="station__meta">R. Valério Magalhães, 266 — São Francisco<br>Boa Vista — RR, 69305-150</p>
-              <a class="station__link" href="https://www.google.com/maps/place/Esta%C3%A7%C3%A3o+de+recarga+da+EV+GREEN/@2.8292828,-60.6779848,17z/data=!3m1!4b1!4m6!3m5!1s0x8d9305006cd0fd27:0x49071481498062ef!8m2!3d2.8292774!4d-60.6754099!16s%2Fg%2F11_1tbjcg0" target="_blank" rel="noopener">Ver no mapa</a>
+            <div class="station__card">
+              <div class="station__map" aria-hidden="true"><svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice"><use href="#map-lines"/></svg><span class="station__pin"></span></div>
+              <h3 class="station__name">São Francisco</h3>
+              <address class="station__addr">R. Valério Magalhães, 266<br>São Francisco, Boa Vista (RR)<br>69305-150</address>
+              <a class="pill pill--sm" href="https://www.google.com/maps/place/Esta%C3%A7%C3%A3o+de+recarga+da+EV+GREEN/@2.8292828,-60.6779848,17z/data=!3m1!4b1!4m6!3m5!1s0x8d9305006cd0fd27:0x49071481498062ef!8m2!3d2.8292774!4d-60.6754099!16s%2Fg%2F11_1tbjcg0" target="_blank" rel="noopener">
+                Ver no mapa
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
             </div>
-          </li>
-        </ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ========== COMO FUNCIONA ========== -->
-    <section class="steps section" id="como-funciona" aria-labelledby="como-title">
-      <div class="container">
-        <h2 class="section-title section-title--center reveal" id="como-title">Carregar seu veículo pode ser <em>simples.</em></h2>
-        <ol class="steps__list" data-steps>
-          <li class="step">
-            <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
-            <h3 class="step__title"><span class="step__num">01.</span> Encontre uma estação.</h3>
-            <p>Localize uma estação EV GREEN.</p>
+    <section class="steps section" id="como-funciona" aria-labelledby="como-title" data-steps>
+      <div class="wrap steps__grid">
+        <div class="steps__intro">
+          <p class="eyebrow" data-reveal>Como funciona</p>
+          <h2 class="title title--md" id="como-title" data-lines>
+            <span class="mask"><span>Recarga em</span></span>
+            <span class="mask"><span class="outline">três passos.</span></span>
+          </h2>
+        </div>
+        <div class="steps__body">
+        <span class="steps__track" aria-hidden="true"><span data-steps-line></span></span>
+        <ol class="steps__list" role="list">
+          <li class="step" data-step>
+            <span class="step__num">01</span>
+            <h3 class="step__title">Encontre uma estação.</h3>
+            <p>Veja onde ficam as unidades EV GREEN em Boa Vista.</p>
           </li>
-          <li class="step">
-            <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-car"/></svg></span>
-            <h3 class="step__title"><span class="step__num">02.</span> Inicie sua recarga.</h3>
-            <p>Utilize o aplicativo para acessar os recursos de recarga disponíveis.</p>
+          <li class="step" data-step>
+            <span class="step__num">02</span>
+            <h3 class="step__title">Siga as orientações.</h3>
+            <p>Na estação, você encontra as instruções para conectar o seu veículo.</p>
           </li>
-          <li class="step">
-            <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
-            <h3 class="step__title"><span class="step__num">03.</span> Acompanhe sua experiência.</h3>
-            <p>Acompanhe as informações da recarga pelo aplicativo.</p>
+          <li class="step" data-step>
+            <span class="step__num">03</span>
+            <h3 class="step__title">Realize sua recarga.</h3>
+            <p>Acompanhe o andamento da recarga pelo aplicativo EV GREEN.</p>
           </li>
         </ol>
+        </div>
       </div>
     </section>
 
     <!-- ========== APLICATIVO ========== -->
-    <section class="app section" id="aplicativo" aria-labelledby="app-title">
-      <div class="container app__grid">
-        <div class="app__device reveal">
-          <!-- Imagem ilustrativa gerada por IA: não é a tela real do app. TODO: trocar por captura real do aplicativo EV GREEN. -->
-          <img class="app__img" src="assets/img/app-ilustracao-1200.webp" srcset="assets/img/app-ilustracao-800.webp 800w, assets/img/app-ilustracao-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
-          <span class="img-tag">Imagem ilustrativa</span>
-        </div>
+    <section class="app section" id="aplicativo" aria-labelledby="app-title" data-app>
+      <div class="app__beams" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="wrap app__grid">
         <div class="app__body">
-          <h2 class="section-title reveal" id="app-title">Tudo o que você precisa para acompanhar sua recarga.</h2>
-          <p class="reveal">Com o aplicativo EV GREEN, você pode acessar recursos relacionados às estações de recarga e acompanhar sua experiência de mobilidade elétrica.</p>
-          <div class="store-buttons reveal">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=br.com.evgreen.app" target="_blank" rel="noopener">
-              <svg class="store-btn__icon" aria-hidden="true"><use href="#i-play"/></svg>
+          <p class="eyebrow" data-reveal>Aplicativo</p>
+          <h2 class="title" id="app-title" data-lines>
+            <span class="mask"><span>O aplicativo</span></span>
+            <span class="mask"><span class="accent">EV GREEN.</span></span>
+          </h2>
+          <p class="lead" data-reveal>Instale antes de ir à estação. Pelo aplicativo você usa as funções de recarga e acompanha a sessão do começo ao fim.</p>
+          <div class="stores" data-reveal>
+            <a class="store" href="https://play.google.com/store/apps/details?id=br.com.evgreen.app" target="_blank" rel="noopener">
+              <svg class="store__icon" aria-hidden="true"><use href="#i-play"/></svg>
               <span><small>Disponível no</small> Google Play</span>
             </a>
-            <a class="store-btn" href="https://apps.apple.com/br/app/ev-green/id6805609885" target="_blank" rel="noopener">
-              <svg class="store-btn__icon" aria-hidden="true"><use href="#i-apple"/></svg>
+            <a class="store" href="https://apps.apple.com/br/app/ev-green/id6805609885" target="_blank" rel="noopener">
+              <svg class="store__icon" aria-hidden="true"><use href="#i-apple"/></svg>
               <span><small>Baixar na</small> App Store</span>
             </a>
           </div>
+        </div>
+        <div class="app__device" data-app-device>
+          <!-- Imagem ilustrativa gerada por IA: não é a tela real do app. TODO: trocar por captura real do aplicativo EV GREEN. -->
+          <img src="assets/img/app-ilustracao-1200.webp" srcset="assets/img/app-ilustracao-800.webp 800w, assets/img/app-ilustracao-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
+          <span class="img-tag">Imagem ilustrativa</span>
         </div>
       </div>
     </section>
 
     <!-- ========== BENEFÍCIOS ========== -->
     <section class="benefits section" aria-labelledby="beneficios-title">
-      <div class="container benefits__grid">
-        <div class="benefits__intro reveal">
-          <h2 class="section-title" id="beneficios-title">Mobilidade elétrica com mais <em>praticidade.</em></h2>
-          <span class="cable" aria-hidden="true"><svg class="cable__plug"><use href="#i-plug-h"/></svg></span>
+      <div class="wrap benefits__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Benefícios</p>
+          <h2 class="title" id="beneficios-title" data-lines>
+            <span class="mask"><span>Por que carregar</span></span>
+            <span class="mask"><span class="outline">na EV GREEN.</span></span>
+          </h2>
         </div>
-        <ul class="benefits__list" role="list">
-          <li class="benefit reveal"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><p>Facilidade para encontrar pontos de recarga.</p></li>
-          <li class="benefit reveal"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><p>Experiência conectada pelo aplicativo.</p></li>
-          <li class="benefit reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p>Acompanhamento da recarga.</p></li>
-          <li class="benefit reveal"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><p>Mais praticidade na rotina.</p></li>
+        <ul class="benefits__list" role="list" data-benefits>
+          <li class="benefit">
+            <svg class="benefit__icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <h3>Duas unidades na cidade</h3>
+            <p>Cidade Satélite e São Francisco, com rota pelo Google Maps.</p>
+          </li>
+          <li class="benefit">
+            <svg class="benefit__icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            <h3>Recarga pelo aplicativo</h3>
+            <p>Você vê o andamento da recarga no celular.</p>
+          </li>
+          <li class="benefit">
+            <svg class="benefit__icon" aria-hidden="true"><use href="#i-hand"/></svg>
+            <h3>Atendimento local</h3>
+            <p>A equipe fica em Boa Vista e responde pelo WhatsApp.</p>
+          </li>
+          <li class="benefit">
+            <svg class="benefit__icon" aria-hidden="true"><use href="#i-car"/></svg>
+            <h3>Ajuda com compatibilidade</h3>
+            <p>Mande o modelo do seu carro e a equipe confirma se ele é compatível.</p>
+          </li>
         </ul>
       </div>
     </section>
 
     <!-- ========== GALERIA ========== -->
     <section class="gallery section" id="galeria" aria-labelledby="galeria-title">
-      <div class="container">
-        <h2 class="section-title reveal" id="galeria-title">Conheça a <em>EV GREEN.</em></h2>
-        <!--
-          Para publicar uma foto: troque o <div class="photo-slot"> do item por
-          <button class="gallery__open" type="button" data-full="assets/img/galeria-1.webp">
-            <img src="assets/img/galeria-1-thumb.webp" alt="Descrição da foto" loading="lazy" decoding="async">
-          </button>
-          A ampliação (lightbox) já funciona para qualquer item com data-full.
-        -->
-        <ul class="gallery__grid" role="list" data-gallery>
-          <li class="gallery__item reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-1.webp" aria-label="Ampliar foto: Conector de recarga plugado em um carro elétrico"><img src="assets/img/galeria-1-thumb.webp" alt="Conector de recarga plugado em um carro elétrico" width="1000" height="800" loading="lazy" decoding="async"></button></li>
-          <li class="gallery__item reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-2.webp" aria-label="Ampliar foto: Carro elétrico na estação EV GREEN Eletroposto"><img src="assets/img/galeria-2-thumb.webp" alt="Carro elétrico na estação EV GREEN Eletroposto" width="1000" height="800" loading="lazy" decoding="async"></button></li>
-          <li class="gallery__item reveal"><button class="gallery__open" type="button" data-full="assets/img/galeria-3.webp" aria-label="Ampliar foto: Carregador de parede EV GREEN ao lado de um carro"><img src="assets/img/galeria-3-thumb.webp" alt="Carregador de parede EV GREEN ao lado de um carro" width="1000" height="800" loading="lazy" decoding="async"></button></li>
+      <div class="wrap gallery__grid">
+        <div class="gallery__intro">
+          <p class="eyebrow" data-reveal>Galeria</p>
+          <h2 class="title" id="galeria-title" data-lines>
+            <span class="mask"><span>EV GREEN</span></span>
+            <span class="mask"><span class="accent">em Boa Vista.</span></span>
+          </h2>
+          <p class="lead" data-reveal>Fotos das nossas estações.</p>
+        </div>
+        <!-- Para adicionar uma foto: copie um <li> e troque data-full, src e alt. A ampliação já funciona. -->
+        <ul class="shots" role="list" data-gallery>
+          <li class="shot is-open">
+            <button class="shot__open" type="button" data-full="assets/img/galeria-2-499.webp" aria-label="Ampliar foto: Carro elétrico na estação EV GREEN Eletroposto">
+              <img src="assets/img/galeria-2-499.webp" alt="Carro elétrico na estação EV GREEN Eletroposto" width="499" height="488" style="--pos: 50% 40%" loading="lazy" decoding="async">
+              <span class="shot__label"><span>01</span>Eletroposto</span>
+            </button>
+          </li>
+          <li class="shot shot--retrato">
+            <button class="shot__open" type="button" data-full="assets/img/galeria-1-499.webp" aria-label="Ampliar foto: Conector de recarga plugado em um carro elétrico">
+              <img src="assets/img/galeria-1-499.webp" alt="Conector de recarga plugado em um carro elétrico" width="499" height="669" style="--pos: 60% 75%" loading="lazy" decoding="async">
+              <span class="shot__label"><span>02</span>Conector</span>
+            </button>
+          </li>
+          <li class="shot">
+            <button class="shot__open" type="button" data-full="assets/img/galeria-3-498.webp" aria-label="Ampliar foto: Carregador de parede EV GREEN ao lado de um carro">
+              <img src="assets/img/galeria-3-498.webp" alt="Carregador de parede EV GREEN ao lado de um carro" width="498" height="683" style="--pos: 75% 40%" loading="lazy" decoding="async">
+              <span class="shot__label"><span>03</span>Carregador</span>
+            </button>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- ========== FAQ + CONTATO ========== -->
-    <div class="support section">
-      <div class="container support__grid">
-
-        <section class="faq" id="faq" aria-labelledby="faq-title">
-          <h2 class="section-title section-title--sm reveal" id="faq-title">Dúvidas <em>frequentes.</em></h2>
-          <div class="faq__list" data-faq>
-            <details class="faq__item">
-              <summary>Onde ficam as estações EV GREEN?</summary>
-              <div class="faq__answer"><p>Temos duas unidades em Boa Vista: <strong>Cidade Satélite</strong> (Av. Consolação de Matos, 289) e <strong>São Francisco</strong> (R. Valério Magalhães, 266). Na seção <a href="#estacoes">Estações</a>, toque em “Ver no mapa” para abrir a rota no Google Maps.</p></div>
-            </details>
-            <details class="faq__item">
-              <summary>Meu carro é compatível com os carregadores?</summary>
-              <!-- TODO: quando o cliente informar os tipos de conector e a potência, responder aqui diretamente -->
-              <div class="faq__answer"><p>Depende do conector do seu veículo. Antes de ir pela primeira vez, mande o modelo do carro no <a href="https://wa.me/5595991386959?text=Ol%C3%A1!%20Meu%20carro%20%C3%A9%20um%20___.%20Ele%20%C3%A9%20compat%C3%ADvel%20com%20os%20carregadores%20da%20EV%20GREEN%3F" target="_blank" rel="noopener">WhatsApp</a> e a equipe confirma para você.</p></div>
-            </details>
-            <details class="faq__item">
-              <summary>Preciso usar o aplicativo para carregar?</summary>
-              <!-- TODO: confirmar com o cliente se o app é obrigatório para iniciar a recarga -->
-              <div class="faq__answer"><p>O aplicativo EV GREEN é por onde você acessa os recursos de recarga e acompanha a sessão. Vale instalar antes de chegar à estação: <a href="https://play.google.com/store/apps/details?id=br.com.evgreen.app" target="_blank" rel="noopener">Google Play</a> ou <a href="https://apps.apple.com/br/app/ev-green/id6805609885" target="_blank" rel="noopener">App Store</a>.</p></div>
-            </details>
-            <details class="faq__item">
-              <summary>Quanto tempo leva uma recarga?</summary>
-              <div class="faq__answer"><p>Varia de carro para carro: depende do tamanho da bateria, de quanta carga ela tem quando você chega e da potência que o veículo aceita. Durante a recarga, você acompanha o andamento pelo aplicativo.</p></div>
-            </details>
-            <details class="faq__item">
-              <summary>Quanto custa e qual o horário de funcionamento?</summary>
-              <!-- TODO: publicar preços e horários quando o cliente confirmar se devem ser divulgados -->
-              <div class="faq__answer"><p>Valores, formas de pagamento e horários de cada unidade são informados pela equipe. Fale com a gente pelo <a href="https://wa.me/5595991386959?text=Ol%C3%A1!%20Gostaria%20de%20saber%20valores%20e%20hor%C3%A1rios%20das%20esta%C3%A7%C3%B5es%20EV%20GREEN." target="_blank" rel="noopener">WhatsApp</a> antes de ir.</p></div>
-            </details>
-            <details class="faq__item">
-              <summary>Tive um problema durante a recarga. O que faço?</summary>
-              <div class="faq__answer"><p>Chame a equipe pelo WhatsApp <a href="https://wa.me/5595991386959" target="_blank" rel="noopener">(95) 99138-6959</a>, informando a unidade e o que aconteceu. Se possível, envie uma foto da tela do aplicativo ou do carregador.</p></div>
-            </details>
-            <details class="faq__item">
-              <summary>A EV GREEN atende frotas ou empresas?</summary>
-              <!-- TODO: confirmar com o cliente se atende frotas/empresas; remover a pergunta se não atender -->
-              <div class="faq__answer"><p>Se você tem uma frota ou quer levar a recarga para o seu negócio, conte o que precisa pelo <a href="https://wa.me/5595991386959?text=Ol%C3%A1!%20Tenho%20interesse%20em%20recarga%20para%20empresa%20%2F%20frota." target="_blank" rel="noopener">WhatsApp</a> ou pelo e-mail <a href="mailto:evgreen100925@gmail.com">evgreen100925@gmail.com</a> e a equipe avalia o seu caso.</p></div>
-            </details>
-          </div>
-        </section>
-
-        <section class="contact panel" id="contato" aria-labelledby="contato-title">
-          <div class="contact__info reveal">
-            <h2 class="section-title section-title--sm" id="contato-title">Vamos conversar?</h2>
-            <p>Precisa de ajuda ou deseja saber mais sobre a EV GREEN? Entre em contato com nossa equipe.</p>
-            <ul class="contact__channels" role="list">
-              <li><a href="https://wa.me/5595991386959" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>(95) 99138-6959</a></li>
-              <li><a href="mailto:evgreen100925@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>evgreen100925@gmail.com</a></li>
-              <li><a href="https://www.instagram.com/evgreenrr/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>@evgreenrr</a></li>
-            </ul>
-          </div>
-
-          <form class="form reveal" id="form-contato" novalidate data-contact-form>
-            <div class="field">
-              <label for="f-nome">Nome</label>
-              <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-nome">
-              <p class="field__error" id="e-nome" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="f-tel">Telefone / WhatsApp</label>
-              <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(95) 90000-0000" required maxlength="16" aria-describedby="e-tel">
-              <p class="field__error" id="e-tel" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="f-veiculo">Tipo de veículo <span class="field__opt">(opcional)</span></label>
-              <div class="select">
-                <select id="f-veiculo" name="veiculo">
-                  <option value="">Selecione</option>
-                  <option>Carro elétrico</option>
-                  <option>Carro híbrido plug-in</option>
-                  <option>Moto ou scooter elétrica</option>
-                  <option>Ainda não tenho veículo elétrico</option>
-                  <option>Outro</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="f-msg">Mensagem</label>
-              <textarea id="f-msg" name="mensagem" rows="4" required maxlength="800" aria-describedby="e-msg"></textarea>
-              <p class="field__error" id="e-msg" aria-live="polite"></p>
-            </div>
-            <button class="btn btn--primary btn--block" type="submit">
-              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
-              Enviar mensagem
-            </button>
-            <p class="form__note" data-form-status aria-live="polite">A mensagem abre no WhatsApp da EV GREEN. Você confere e envia por lá.</p>
-          </form>
-        </section>
-
+    <!-- ========== FAQ ========== -->
+    <section class="faq section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <div class="faq__intro">
+          <p class="eyebrow" data-reveal>Perguntas frequentes</p>
+          <h2 class="title title--md" id="faq-title" data-lines>
+            <span class="mask"><span>Dúvidas antes</span></span>
+            <span class="mask"><span class="accent">de carregar.</span></span>
+          </h2>
+        </div>
+        <div class="faq__list" data-faq>
+          <details class="qa">
+            <summary>Onde ficam as estações EV GREEN?<span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__answer"><p>Temos duas unidades em Boa Vista: <strong>Cidade Satélite</strong> (Av. Consolação de Matos, 289) e <strong>São Francisco</strong> (R. Valério Magalhães, 266). Na seção <a href="#estacoes">Estações</a>, toque em “Ver no mapa” para abrir a rota no Google Maps.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Meu carro é compatível com os carregadores?<span class="qa__icon" aria-hidden="true"></span></summary>
+            <!-- TODO: quando o cliente informar os tipos de conector e a potência, responder aqui diretamente -->
+            <div class="qa__answer"><p>Depende do conector do seu veículo. Antes de ir pela primeira vez, mande o modelo do carro no <a href="https://wa.me/5595991386959?text=Ol%C3%A1!%20Meu%20carro%20%C3%A9%20um%20___.%20Ele%20%C3%A9%20compat%C3%ADvel%20com%20os%20carregadores%20da%20EV%20GREEN%3F" target="_blank" rel="noopener">WhatsApp</a> e a equipe confirma para você.</p></div>
+          </details>
+          <details class="qa">
+            <summary>O aplicativo da EV GREEN está disponível?<span class="qa__icon" aria-hidden="true"></span></summary>
+            <!-- TODO: confirmar com o cliente se o app é obrigatório para iniciar a recarga -->
+            <div class="qa__answer"><p>Sim. É pelo aplicativo EV GREEN que você usa as funções de recarga e acompanha a sessão. Vale instalar antes de chegar à estação: <a href="https://play.google.com/store/apps/details?id=br.com.evgreen.app" target="_blank" rel="noopener">Google Play</a> ou <a href="https://apps.apple.com/br/app/ev-green/id6805609885" target="_blank" rel="noopener">App Store</a>.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Quanto tempo leva uma recarga?<span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__answer"><p>Varia de carro para carro: depende do tamanho da bateria, de quanta carga ela tem quando você chega e da potência que o veículo aceita. Durante a recarga, o aplicativo mostra o andamento.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Quanto custa e qual o horário de funcionamento?<span class="qa__icon" aria-hidden="true"></span></summary>
+            <!-- TODO: publicar preços e horários quando o cliente confirmar se devem ser divulgados -->
+            <div class="qa__answer"><p>A equipe informa valores, formas de pagamento e horários de cada unidade. Fale com a gente pelo <a href="https://wa.me/5595991386959?text=Ol%C3%A1!%20Gostaria%20de%20saber%20valores%20e%20hor%C3%A1rios%20das%20esta%C3%A7%C3%B5es%20EV%20GREEN." target="_blank" rel="noopener">WhatsApp</a> antes de ir.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Tive um problema durante a recarga. O que faço?<span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__answer"><p>Chame a equipe pelo WhatsApp <a href="https://wa.me/5595991386959" target="_blank" rel="noopener">(95) 99138-6959</a> e diga a unidade e o que aconteceu. Se possível, envie uma foto da tela do aplicativo ou do carregador.</p></div>
+          </details>
+          <details class="qa">
+            <summary>A EV GREEN atende frotas ou empresas?<span class="qa__icon" aria-hidden="true"></span></summary>
+            <!-- TODO: confirmar com o cliente se atende frotas/empresas; remover a pergunta se não atender -->
+            <div class="qa__answer"><p>Se você tem uma frota ou quer levar a recarga para o seu negócio, conte o que precisa pelo <a href="https://wa.me/5595991386959?text=Ol%C3%A1!%20Tenho%20interesse%20em%20recarga%20para%20empresa%20%2F%20frota." target="_blank" rel="noopener">WhatsApp</a> ou pelo e-mail <a href="mailto:evgreen100925@gmail.com">evgreen100925@gmail.com</a> e a equipe avalia o seu caso.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Como entrar em contato?<span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__answer"><p>Pelo WhatsApp <a href="https://wa.me/5595991386959" target="_blank" rel="noopener">(95) 99138-6959</a>, pelo e-mail <a href="mailto:evgreen100925@gmail.com">evgreen100925@gmail.com</a> ou pelo Instagram <a href="https://www.instagram.com/evgreenrr/" target="_blank" rel="noopener">@evgreenrr</a>. Se preferir, use o <a href="#contato">formulário</a> abaixo.</p></div>
+          </details>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- ========== CONTATO ========== -->
+    <section class="contact section" id="contato" aria-labelledby="contato-title">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="wrap contact__grid">
+        <div class="contact__body">
+          <p class="eyebrow" data-reveal>Contato</p>
+          <h2 class="title title--md" id="contato-title" data-lines>
+            <span class="mask"><span>Fale com a</span></span>
+            <span class="mask"><span class="accent">EV GREEN.</span></span>
+          </h2>
+          <p class="lead" data-reveal>Tire dúvidas sobre as estações, o aplicativo ou a compatibilidade do seu carro. A equipe responde pelo WhatsApp.</p>
+          <a class="pill pill--solid pill--lg" href="https://wa.me/5595991386959" target="_blank" rel="noopener" data-reveal>
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Falar pelo WhatsApp
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <ul class="channels" role="list" data-reveal>
+            <li><a href="https://wa.me/5595991386959" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>(95) 99138-6959</a></li>
+            <li><a href="https://www.instagram.com/evgreenrr/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>@evgreenrr</a></li>
+            <li><a href="mailto:evgreen100925@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>evgreen100925@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="form-contato" novalidate data-contact-form data-reveal>
+          <p class="form__title">Ou escreva sua mensagem aqui</p>
+          <div class="field">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-nome">
+            <p class="field__error" id="e-nome" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-tel">Telefone / WhatsApp</label>
+            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(95) 90000-0000" required maxlength="16" aria-describedby="e-tel">
+            <p class="field__error" id="e-tel" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-veiculo">Tipo de veículo <span class="field__opt">(opcional)</span></label>
+            <div class="select">
+              <select id="f-veiculo" name="veiculo">
+                <option value="">Selecione</option>
+                <option>Carro elétrico</option>
+                <option>Carro híbrido plug-in</option>
+                <option>Moto ou scooter elétrica</option>
+                <option>Ainda não tenho veículo elétrico</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Mensagem</label>
+            <textarea id="f-msg" name="mensagem" rows="4" required maxlength="800" aria-describedby="e-msg"></textarea>
+            <p class="field__error" id="e-msg" aria-live="polite"></p>
+          </div>
+          <button class="pill pill--solid pill--block" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+            Enviar pelo WhatsApp
+          </button>
+          <p class="form__note" data-form-status aria-live="polite">A mensagem abre no WhatsApp da EV GREEN. Você confere e envia por lá.</p>
+        </form>
+      </div>
+    </section>
+
+    </div><!-- /.stage -->
   </main>
 
   <!-- ========== FOOTER ========== -->
-  <footer class="site-footer">
-    <div class="container site-footer__grid">
-      <div class="site-footer__brand">
-        <a class="brand brand--footer" href="#inicio" aria-label="EV GREEN — voltar ao início">
-          <img class="brand__logo" src="assets/img/logo-evgreen-320.webp" srcset="assets/img/logo-evgreen-320.webp 320w, assets/img/logo-evgreen-480.webp 480w, assets/img/logo-evgreen-640.webp 640w" sizes="180px" width="320" height="115" alt="EV GREEN" loading="lazy" decoding="async">
-        </a>
-        <p>Soluções de recarga para veículos elétricos.</p>
-        <p class="site-footer__place">Boa Vista — Roraima, Brasil</p>
+  <footer class="footer">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>Energia em movimento</span><i></i><span>Boa Vista, RR</span><i></i><span>Recarga para veículos elétricos</span><i></i>
+        <span>Energia em movimento</span><i></i><span>Boa Vista, RR</span><i></i><span>Recarga para veículos elétricos</span><i></i>
       </div>
-      <nav class="site-footer__nav" aria-label="Rodapé">
+    </div>
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#inicio" aria-label="EV GREEN, voltar ao início">
+          <img class="brand__logo" src="assets/img/logo-evgreen-320.webp" srcset="assets/img/logo-evgreen-320.webp 320w, assets/img/logo-evgreen-480.webp 480w" sizes="160px" width="320" height="115" alt="EV GREEN" loading="lazy" decoding="async">
+        </a>
+        <p>Estações de recarga para veículos elétricos em Boa Vista.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Rodapé">
         <ul role="list">
           <li><a href="#inicio">Início</a></li>
           <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#estacoes">Estações</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#aplicativo">Aplicativo</a></li>
           <li><a href="#galeria">Galeria</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
-      <div class="site-footer__links">
-        <a class="social" href="https://wa.me/5595991386959" target="_blank" rel="noopener" aria-label="WhatsApp da EV GREEN"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
-        <a class="social" href="https://www.instagram.com/evgreenrr/" target="_blank" rel="noopener" aria-label="Instagram da EV GREEN"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-        <a class="store-btn store-btn--sm" href="https://play.google.com/store/apps/details?id=br.com.evgreen.app" target="_blank" rel="noopener"><svg class="store-btn__icon" aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></a>
-        <a class="store-btn store-btn--sm" href="https://apps.apple.com/br/app/ev-green/id6805609885" target="_blank" rel="noopener"><svg class="store-btn__icon" aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a>
+      <div class="footer__side">
+        <p class="footer__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Boa Vista, RR</p>
+        <div class="footer__social">
+          <a class="social" href="https://wa.me/5595991386959" target="_blank" rel="noopener" aria-label="WhatsApp da EV GREEN"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+          <a class="social" href="https://www.instagram.com/evgreenrr/" target="_blank" rel="noopener" aria-label="Instagram da EV GREEN"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a class="social" href="mailto:evgreen100925@gmail.com" aria-label="E-mail da EV GREEN"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
       </div>
     </div>
-    <div class="container site-footer__bottom">
+    <div class="wrap footer__bottom">
       <p>© <span data-year>2026</span> EV GREEN. Todos os direitos reservados.</p>
+      <a href="#inicio" class="footer__top">Voltar ao topo <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
     </div>
   </footer>
 
-  <!-- Lightbox da galeria (usado quando houver fotos) -->
+  <!-- Botão fixo de WhatsApp (aparece depois do hero) -->
+  <a class="float-cta" href="https://wa.me/5595991386959" target="_blank" rel="noopener" data-float-cta aria-label="Falar com a EV GREEN pelo WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+    <span>Falar pelo WhatsApp</span>
+  </a>
+
+  <!-- Ampliação da galeria -->
   <dialog class="lightbox" data-lightbox aria-label="Foto ampliada">
-    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Fechar">×</button>
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     <img class="lightbox__img" alt="" data-lightbox-img>
   </dialog>
 
   <!-- Ícones -->
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <symbol id="i-plug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/></symbol>
-    <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 16.5H4a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .6-1.4L5.5 9l1.6-3.2A1.5 1.5 0 0 1 8.4 5h7.2a1.5 1.5 0 0 1 1.3.8L18.5 9l1.9 1.9a2 2 0 0 1 .6 1.4v3.2a1 1 0 0 1-1 1h-1M9 16.5h6M5.5 9h13"/><circle cx="7" cy="16.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <!-- plugue horizontal: ecoa o cabo do logotipo -->
-    <symbol id="i-plug-h" viewBox="0 0 24 16"><path fill="currentColor" d="M10 3h6a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-6zM3 5h7v2H3zM3 9h7v2H3zM20 7h4v2h-4z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 12.5 2.7 2.7L16.5 9"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10.5 18.5h3"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v15M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.4 0-7-3.2-7-7.5C5 8 12 3 12 3s7 5 7 10.5c0 4.3-2.6 7.5-7 7.5zM12 21v-9"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3-3M2 12l5-5 4 1 2-1 4 4M2 12l7 7 1.5-1.5M17 11l5-1M2 12l1 1M22 10l-5-5-3 1"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 16.5H4a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .6-1.4L5.5 9l1.6-3.2A1.5 1.5 0 0 1 8.4 5h7.2a1.5 1.5 0 0 1 1.3.8L18.5 9l1.9 1.9a2 2 0 0 1 .6 1.4v3.2a1 1 0 0 1-1 1h-1M9 16.5h6M5.5 9h13"/><circle cx="7" cy="16.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="16.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.5 18.5h3"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.5 6 8.5 7 8.5-7"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 2.8c-.3.3-.5.8-.5 1.4v15.6c0 .6.2 1.1.5 1.4l9-9.2-9-9.2zm10.4 7.8 2.6-2.7L6.6 1.8c-.4-.2-.8-.3-1.1-.2l9.4 9zm0 2.8-9.4 9c.3.1.7 0 1.1-.2l10.9-6.1-2.6-2.7zm5.9-3.3-2.2-1.2-2.8 2.9 2.8 2.9 2.2-1.2c1-.6 1-2.8 0-3.4z"/></symbol>
     <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6a4.5 4.5 0 0 0-3.5-1.9c-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8a4.7 4.7 0 0 0-4 2.4c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4a10 10 0 0 0 1.3-2.8 4.3 4.3 0 0 1-2.6-4zM14 5.4a4.4 4.4 0 0 0 1-3.2 4.5 4.5 0 0 0-2.9 1.5 4.2 4.2 0 0 0-1 3.1 3.7 3.7 0 0 0 2.9-1.4z"/></symbol>
+    <!-- traçado decorativo de "mapa" (não é o mapa real; o link abre o Google Maps) -->
+    <symbol id="map-lines" viewBox="0 0 200 140"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="3" d="M-10 96C40 80 70 92 104 70S170 30 214 38"/><path stroke-width="1.6" d="M30-10 52 150M118-10 96 150M-10 30 210 52M-10 120 210 104M160-10 176 150"/><path stroke-width=".8" d="M74-10 70 150M140-10 132 150M-10 70 210 82M-10 10 210 18"/></g></symbol>
   </svg>
 
   <!-- GSAP 3.15 hospedado no próprio site (sem CDN em tempo de execução) -->
