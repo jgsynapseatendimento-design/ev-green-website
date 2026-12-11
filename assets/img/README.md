@@ -11,3 +11,15 @@ Fotos: só a logo e a foto da fachada (Hero) foram enviadas até agora. Ao receb
 | `unidade-sao-francisco-{400,614}.webp` | Card São Francisco | ✅ do original (614 px, nativo). Ideal: foto original da câmera |
 | `app-tela.webp` | Tela real do app no celular | 1170×2532 |
 | `galeria-N-<largura>.webp` | Galeria (card e ampliação, mesmo arquivo) | ✅ do original (~500 px, nativo). Nunca ampliar; pedir originais maiores |
+
+## Variantes geradas (dez/2026, site anterior; no redesign só og-evgreen.jpg e os favicons estão em uso)
+
+Usadas via `srcset` para não baixar imagem maior que o necessário. Ao trocar uma foto, regenere também a variante menor.
+
+| Arquivo | Origem |
+|---|---|
+| `unidade-*-480.webp` | redução de `unidade-*.webp` |
+| `galeria-N-thumb-500.webp` | redução de `galeria-N-thumb.webp` |
+| `hero-1600.webp` | `../brand/hero-fachada-original.webp` |
+| `og-evgreen.jpg` (1200×630) | recorte de `../brand/hero-fachada-original.webp` (imagem de compartilhamento) |
+| `favicon-{48,96,192}.png`, `/favicon.ico` | `icon-512.png` |

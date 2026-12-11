@@ -6,63 +6,98 @@
   <title>EV GREEN | Recarga para Veículos Elétricos em Boa Vista, RR</title>
   <meta name="description" content="EV GREEN: estações de recarga para veículos elétricos em Boa Vista, Roraima. Unidades Cidade Satélite e São Francisco, aplicativo e atendimento pelo WhatsApp.">
   <meta name="theme-color" content="#050D17">
-  <meta name="robots" content="index, follow">
-  <!-- TODO: <link rel="canonical"> quando o domínio for definido -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="format-detection" content="telephone=no">
+  <!-- URL pública atual (Vercel). TODO: ao definir o domínio próprio, trocar em canonical, og:url, og:image, JSON-LD, robots.txt e sitemap.xml (buscar "ev-green-two") -->
+  <link rel="canonical" href="https://ev-green-two.vercel.app/">
 
-  <!-- Open Graph -->
+  <!-- Open Graph / redes sociais (WhatsApp, Instagram, Facebook usam estes dados ao compartilhar o link) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="EV GREEN">
+  <meta property="og:url" content="https://ev-green-two.vercel.app/">
   <meta property="og:title" content="EV GREEN | Recarga para Veículos Elétricos em Boa Vista, RR">
-  <meta property="og:description" content="Estações de recarga para veículos elétricos em Boa Vista, Roraima.">
-  <!-- TODO: og:image (assets/img/hero-1280.webp com URL absoluta) e og:url quando o domínio for definido -->
+  <meta property="og:description" content="Estações de recarga para veículos elétricos em Boa Vista, Roraima. Unidades Cidade Satélite e São Francisco.">
+  <meta property="og:image" content="https://ev-green-two.vercel.app/assets/img/og-evgreen.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fachada do eletroposto EV GREEN em Boa Vista">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero-video-poster-720p.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css">
 
+  <!-- Dados estruturados: só dados confirmados (sem horários, preços ou potência, ainda pendentes) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "EV GREEN",
-    "description": "Estações de recarga para veículos elétricos em Boa Vista, Roraima.",
-    "telephone": "+55 95 99138-6959",
-    "email": "evgreen100925@gmail.com",
-    "areaServed": { "@type": "City", "name": "Boa Vista" },
-    "sameAs": ["https://www.instagram.com/evgreenrr/"],
-    "location": [
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ev-green-two.vercel.app/#organizacao",
+        "name": "EV GREEN",
+        "url": "https://ev-green-two.vercel.app/",
+        "logo": "https://ev-green-two.vercel.app/assets/img/icon-512.png",
+        "image": "https://ev-green-two.vercel.app/assets/img/og-evgreen.jpg",
+        "description": "Estações de recarga para veículos elétricos em Boa Vista, Roraima.",
+        "email": "evgreen100925@gmail.com",
+        "telephone": "+55-95-99138-6959",
+        "areaServed": { "@type": "City", "name": "Boa Vista" },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+55-95-99138-6959",
+          "email": "evgreen100925@gmail.com",
+          "availableLanguage": "pt-BR"
+        },
+        "sameAs": ["https://www.instagram.com/evgreenrr/"]
+      },
       {
         "@type": "AutomotiveBusiness",
+        "@id": "https://ev-green-two.vercel.app/#unidade-cidade-satelite",
         "name": "EV GREEN Cidade Satélite",
-        "telephone": "+55 95 99138-6959",
+        "description": "Estação de recarga para veículos elétricos.",
+        "url": "https://ev-green-two.vercel.app/#estacoes",
+        "image": "https://ev-green-two.vercel.app/assets/img/unidade-cidade-satelite-535.webp",
+        "telephone": "+55-95-99138-6959",
+        "parentOrganization": { "@id": "https://ev-green-two.vercel.app/#organizacao" },
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Av. Consolação de Matos, 289",
+          "streetAddress": "Av. Consolação de Matos, 289, Cidade Satélite",
           "addressLocality": "Boa Vista",
           "addressRegion": "RR",
           "postalCode": "69317-474",
           "addressCountry": "BR"
         },
-        "geo": { "@type": "GeoCoordinates", "latitude": 2.8414312, "longitude": -60.745278 }
+        "geo": { "@type": "GeoCoordinates", "latitude": 2.8414312, "longitude": -60.745278 },
+        "hasMap": "https://www.google.com/maps/place/EV+GREEN+ESTACAO+DE+CARGA/@2.8414312,-60.8173758,13z/data=!4m10!1m2!2m1!1sEv+Green+Roraima!3m6!1s0x8d930556a910cce5:0x89c5c8557eb3044c!8m2!3d2.8414312!4d-60.745278!15sChBFdiBHcmVlbiBSb3JhaW1hkgEhZWxlY3RyaWNfdmVoaWNsZV9jaGFyZ2luZ19zdGF0aW9u4AEA!16s%2Fg%2F11p28y436w"
       },
       {
         "@type": "AutomotiveBusiness",
+        "@id": "https://ev-green-two.vercel.app/#unidade-sao-francisco",
         "name": "EV GREEN São Francisco",
-        "telephone": "+55 95 99138-6959",
+        "description": "Estação de recarga para veículos elétricos.",
+        "url": "https://ev-green-two.vercel.app/#estacoes",
+        "image": "https://ev-green-two.vercel.app/assets/img/unidade-sao-francisco-614.webp",
+        "telephone": "+55-95-99138-6959",
+        "parentOrganization": { "@id": "https://ev-green-two.vercel.app/#organizacao" },
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "R. Valério Magalhães, 266",
+          "streetAddress": "R. Valério Magalhães, 266, São Francisco",
           "addressLocality": "Boa Vista",
           "addressRegion": "RR",
           "postalCode": "69305-150",
           "addressCountry": "BR"
         },
-        "geo": { "@type": "GeoCoordinates", "latitude": 2.8292774, "longitude": -60.6754099 }
+        "geo": { "@type": "GeoCoordinates", "latitude": 2.8292774, "longitude": -60.6754099 },
+        "hasMap": "https://www.google.com/maps/place/Esta%C3%A7%C3%A3o+de+recarga+da+EV+GREEN/@2.8292828,-60.6779848,17z/data=!3m1!4b1!4m6!3m5!1s0x8d9305006cd0fd27:0x49071481498062ef!8m2!3d2.8292774!4d-60.6754099!16s%2Fg%2F11_1tbjcg0"
       }
     ]
   }
@@ -240,7 +275,7 @@
               <h3 class="station__name">Cidade Satélite</h3>
               <address class="station__addr">Av. Consolação de Matos, 289<br>Cidade Satélite, Boa Vista (RR)<br>69317-474</address>
               <a class="pill pill--sm" href="https://www.google.com/maps/place/EV+GREEN+ESTACAO+DE+CARGA/@2.8414312,-60.8173758,13z/data=!4m10!1m2!2m1!1sEv+Green+Roraima!3m6!1s0x8d930556a910cce5:0x89c5c8557eb3044c!8m2!3d2.8414312!4d-60.745278!15sChBFdiBHcmVlbiBSb3JhaW1hkgEhZWxlY3RyaWNfdmVoaWNsZV9jaGFyZ2luZ19zdGF0aW9u4AEA!16s%2Fg%2F11p28y436w" target="_blank" rel="noopener">
-                Ver no mapa
+                Ver no mapa<span class="sr-only"> da unidade Cidade Satélite</span>
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
               </a>
             </div>
@@ -255,7 +290,7 @@
               <h3 class="station__name">São Francisco</h3>
               <address class="station__addr">R. Valério Magalhães, 266<br>São Francisco, Boa Vista (RR)<br>69305-150</address>
               <a class="pill pill--sm" href="https://www.google.com/maps/place/Esta%C3%A7%C3%A3o+de+recarga+da+EV+GREEN/@2.8292828,-60.6779848,17z/data=!3m1!4b1!4m6!3m5!1s0x8d9305006cd0fd27:0x49071481498062ef!8m2!3d2.8292774!4d-60.6754099!16s%2Fg%2F11_1tbjcg0" target="_blank" rel="noopener">
-                Ver no mapa
+                Ver no mapa<span class="sr-only"> da unidade São Francisco</span>
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
               </a>
             </div>
