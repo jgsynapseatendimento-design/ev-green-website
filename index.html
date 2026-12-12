@@ -111,6 +111,10 @@
   </script>
   <script>
     document.documentElement.classList.add('js');
+    /* tela de carregamento só na 1ª entrada da sessão: depois que ela termina uma vez (marca no
+       sessionStorage), atualizar a página ou voltar a ela na mesma aba não a mostra de novo.
+       Decidido aqui, antes da 1ª pintura, para ela nem aparecer (sem flash). Sem storage: mostra sempre. */
+    try { if (sessionStorage.getItem('evgreen-preloader') === 'visto') document.documentElement.classList.add('pl-skip'); } catch (e) {}
     /* rede de segurança: se o motion não iniciar em 2,5s, mostra tudo sem animação */
     window.__motionFallback = setTimeout(function () {
       document.documentElement.classList.add('motion-fallback');
@@ -122,6 +126,7 @@
     .preloader { display: none; }
     .js .preloader { display: block; position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: auto; }
     .preloader.is-gone { pointer-events: none; }
+    .pl-skip .preloader { display: none; }
     /* o painel inteiro é o que desce na saída; a borda de cima dele é uma onda com um filete de luz */
     .preloader__panel {
       position: absolute; inset: 0; display: grid; place-items: center;
@@ -239,6 +244,12 @@
     (function () {
       var pl = document.getElementById('preloader');
       if (!pl || !document.documentElement.classList.contains('js')) return;
+      // já visto nesta sessão: sai do DOM na hora e a hero entra sozinha (o main.js não espera a tela)
+      if (document.documentElement.classList.contains('pl-skip')) {
+        pl.parentNode.removeChild(pl);
+        window.__preloaderDone = true;
+        return;
+      }
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var path = pl.querySelector('[data-pl-path]'), spark = pl.querySelector('[data-pl-spark]');
       var rects = [].slice.call(pl.querySelectorAll('[data-pl-letter]')), glyphs = [].slice.call(pl.querySelectorAll('[data-pl-glyph]'));
@@ -306,6 +317,7 @@
       };
       var leave = function () {
         leaving = true;
+        try { sessionStorage.setItem('evgreen-preloader', 'visto'); } catch (e) {}
         window.removeEventListener('wheel', stopScroll);
         window.removeEventListener('touchmove', stopScroll);
         window.__preloaderDone = true;
