@@ -82,38 +82,83 @@
   var toggleLabel = $('[data-menu-label]');
   var menuTl = null;
 
-  function setMenu(open) {
+  // painel flutuante: a página por trás fica travada (overflow no html + inert) e nada no menu arrasta,
+  // só a lista rola por dentro quando não cabe (celular deitado)
+  var menuParts = menu ? {
+    scrim: $('.menu__scrim', menu), bar: $('.menu__bar', menu), panel: $('.menu__panel', menu),
+    rows: $$('.menu__list > li, .menu__foot', menu)
+  } : null;
+  var inertEls = [];
+  function setInert(on) {
+    if (on) {
+      inertEls = Array.prototype.filter.call(document.body.children, function (el) {
+        return el !== menu && !el.inert && !/^(SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName);
+      });
+      inertEls.forEach(function (el) { el.inert = true; });
+    } else {
+      inertEls.forEach(function (el) { el.inert = false; });
+      inertEls = [];
+    }
+  }
+  function menuClosed() {
+    menu.hidden = true;
+    if (window.gsap) gsap.set([menu, menuParts.scrim, menuParts.bar, menuParts.panel].concat(menuParts.rows), { clearProps: 'transform,opacity' });
+  }
+
+  function setMenu(open, returnFocus) {
     if (open === menuOpen || !menu) return;
     menuOpen = open;
     toggle.setAttribute('aria-expanded', String(open));
     toggleLabel.textContent = open ? 'Fechar menu' : 'Abrir menu';
-    document.body.classList.toggle('menu-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
     header.classList.remove('is-hidden');
     if (menuTl) menuTl.kill();
+    var p = menuParts;
 
     if (open) {
+      if (window.gsap) gsap.set([menu, p.scrim, p.bar, p.panel].concat(p.rows), { clearProps: 'transform,opacity' });
       menu.hidden = false;
+      p.panel.scrollTop = 0;
+      setInert(true);
       if (canAnimate()) {
         menuTl = gsap.timeline()
-          .fromTo(menu, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: 'out' })
-          .fromTo($$('.menu__link', menu), { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'out', stagger: 0.04, clearProps: 'transform,opacity,visibility' }, 0.05)
-          .fromTo($('.menu__foot', menu), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: 'out', clearProps: 'opacity,visibility' }, 0.3);
+          .fromTo(p.scrim, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'out' }, 0)
+          .fromTo(p.bar, { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'out' }, 0)
+          .fromTo(p.panel, { y: -10, scale: 0.96, opacity: 0, transformOrigin: '50% 0%' }, { y: 0, scale: 1, opacity: 1, duration: 0.46, ease: 'out' }, 0.05)
+          .fromTo(p.rows, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: 'out', stagger: 0.03 }, 0.12)
+          .set([p.scrim, p.bar, p.panel].concat(p.rows), { clearProps: 'transform,opacity' });
+      } else if (motionReady) {
+        menuTl = gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'out', clearProps: 'opacity' });
       }
       var first = $('.menu__link', menu);
-      if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 60);
+      if (first) setTimeout(function () { if (menuOpen) first.focus({ preventScroll: true }); }, 60);
     } else {
+      setInert(false);
       if (canAnimate()) {
-        menuTl = gsap.to(menu, { autoAlpha: 0, duration: 0.2, ease: 'out', onComplete: function () { menu.hidden = true; gsap.set(menu, { clearProps: 'opacity,visibility' }); } });
+        menuTl = gsap.timeline({ onComplete: menuClosed })
+          .to(p.scrim, { opacity: 0, duration: 0.22, ease: 'out' }, 0)
+          .to([p.bar, p.panel], { y: -8, scale: 0.98, opacity: 0, duration: 0.18, ease: 'out', transformOrigin: '50% 0%' }, 0);
+      } else if (motionReady) {
+        menuTl = gsap.to(menu, { opacity: 0, duration: 0.15, ease: 'out', onComplete: menuClosed });
       } else {
-        menu.hidden = true;
+        menuClosed();
       }
+      if (returnFocus) toggle.focus({ preventScroll: true });
     }
   }
   if (menu && toggle) {
     toggle.addEventListener('click', function () { setMenu(!menuOpen); });
-    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+      else if (e.target.closest('[data-menu-close]')) setMenu(false, true);
+    });
+    // nenhum arraste move a tela: só a lista rola, e só quando ela é maior que o painel
+    menu.addEventListener('touchmove', function (e) {
+      var panel = e.target.closest('.menu__panel');
+      if (!panel || panel.scrollHeight <= panel.clientHeight + 1) e.preventDefault();
+    }, { passive: false });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && menuOpen) { setMenu(false); toggle.focus(); }
+      if (e.key === 'Escape' && menuOpen) setMenu(false, true);
     });
     window.matchMedia('(min-width: 1100px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
@@ -122,6 +167,7 @@
      LINK ATIVO NO MENU (a seção que cruzou a marca por último)
      ========================================================= */
   var navLinks = $$('.nav__link');
+  var menuLinks = $$('.menu__link');
   var navTargets = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   function updateActive() {
     var mark = vhC * 0.35;
@@ -134,6 +180,13 @@
     });
     navLinks.forEach(function (a, i) {
       var on = i === current;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    // a mesma seção fica destacada no menu do celular
+    var activeHref = current >= 0 ? navLinks[current].getAttribute('href') : null;
+    menuLinks.forEach(function (a) {
+      var on = a.getAttribute('href') === activeHref;
       a.classList.toggle('is-active', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
