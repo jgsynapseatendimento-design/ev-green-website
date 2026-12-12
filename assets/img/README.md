@@ -12,7 +12,7 @@ Fotos: só a logo e a foto da fachada (Hero) foram enviadas até agora. Ao receb
 | `app-tela.webp` | Tela real do app no celular | 1170×2532 |
 | `galeria-N-<largura>.webp` | Galeria (card e ampliação, mesmo arquivo) | ✅ do original (~500 px, nativo). Nunca ampliar; pedir originais maiores |
 
-## Variantes geradas (dez/2026, site anterior; no redesign só og-evgreen.jpg e os favicons estão em uso)
+## Variantes geradas (dez/2026, site anterior; no redesign só os favicons estão em uso; a imagem de compartilhamento agora é og-evgreen-hero.jpg)
 
 Usadas via `srcset` para não baixar imagem maior que o necessário. Ao trocar uma foto, regenere também a variante menor.
 
@@ -21,5 +21,6 @@ Usadas via `srcset` para não baixar imagem maior que o necessário. Ao trocar u
 | `unidade-*-480.webp` | redução de `unidade-*.webp` |
 | `galeria-N-thumb-500.webp` | redução de `galeria-N-thumb.webp` |
 | `hero-1600.webp` | `../brand/hero-fachada-original.webp` |
-| `og-evgreen.jpg` (1200×630) | recorte de `../brand/hero-fachada-original.webp` (imagem de compartilhamento) |
+| `og-evgreen.jpg` (1200×630) | recorte de `../brand/hero-fachada-original.webp` (antiga imagem de compartilhamento, sem uso desde dez/2026) |
+| `og-evgreen-hero.jpg` (1200×630) | `../brand/hero-camadas/cena-completa-canva-1680.png` (cena da hero atual), corte de 20 px no topo e 42 px embaixo para 1,905:1, redução Lanczos, JPEG q2 (FFmpeg). Imagem de compartilhamento (og:image, twitter:image, JSON-LD) |
 | `favicon-{48,96,192}.png`, `/favicon.ico` | `icon-512.png` |
