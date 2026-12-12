@@ -1,7 +1,7 @@
 /* =========================================================
    EV GREEN — redesign (dez/2026)
    Tema escuro, azul profundo + ciano elétrico.
-   Mobile first. Motion em assets/js/main.js (GSAP) e hero-gl.js (WebGL).
+   Mobile first. Motion em assets/js/main.js (GSAP).
    ========================================================= */
 
 @font-face {
@@ -11,6 +11,26 @@
   font-stretch: 62% 125%;
   font-style: normal;
   font-display: swap;
+}
+/* Mesmo arquivo (um download só), mas sem troca visível: o título do hero espera a Archivo
+   (até ~3 s) em vez de aparecer na fonte do sistema e mudar de largura. */
+@font-face {
+  font-family: "Archivo Display";
+  src: url("../fonts/archivo-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: block;
+}
+/* Reserva com as métricas da Archivo (medidas: largura 98,6% da Arial, ascendente 88, descendente 21):
+   enquanto a Archivo carrega, o texto ocupa quase o mesmo espaço e não "pula" na troca. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
+  size-adjust: 98.6%;
+  ascent-override: 89%;
+  descent-override: 21%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -31,7 +51,7 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Archivo", "Archivo Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --pad: clamp(20px, 5vw, 64px);
   --header-h: 72px;
   --section-y: clamp(88px, 12vw, 168px);
@@ -116,12 +136,6 @@ address { font-style: normal; }
   -webkit-text-stroke: 1px rgba(46, 211, 242, 0.16);
 }
 
-.img-tag {
-  position: absolute; left: 14px; bottom: 14px; z-index: 2;
-  font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
-  padding: 5px 10px; border-radius: 999px;
-  background: rgba(5, 13, 23, 0.72); color: var(--muted); border: 1px solid var(--line);
-}
 
 /* ---------- botões ---------- */
 .pill {
@@ -234,41 +248,79 @@ body.menu-open { overflow: hidden; }
   position: sticky; top: 0; z-index: 0;
   height: 100vh; height: 100svh; min-height: 600px;
   display: flex; flex-direction: column; justify-content: flex-end;
-  overflow: hidden; isolation: isolate;
+  overflow: hidden; isolation: isolate; background: var(--bg);
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
-.hero__media { position: absolute; inset: 0; z-index: -1; background: var(--bg-2); }
-/* vídeo de fundo: a cena já é noturna, sem filtro; o pôster é o 1º quadro do vídeo */
-.hero__video {
-  display: block; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 50%;
+/* ---- Cena em camadas ----
+   Ordem (de trás para a frente): cenário → véus de leitura → título "ENERGIA" → bomba e carro →
+   escurecimento do piso → sobrinha, subtítulo, texto, botões e barra (z-index 2, sempre legíveis).
+   As três imagens têm o mesmo quadro (1680×944) e preenchem a caixa da cena, então nunca se desalinham. */
+.hero__scene { position: absolute; inset: 0; pointer-events: none; transform-origin: 52% 55%; }
+.hero__scene--front { z-index: 1; }
+.hero__layer {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 54% 50%; /* sem JS: foto comum, bomba no centro */
 }
-/* gradientes só para a leitura do texto */
-.hero__shade { position: absolute; inset: 0; }
+/* Com JS (main.js, composeHero): a caixa da cena é o quadro 1680×944 inteiro, escalado e posicionado
+   a partir do título. Onde a caixa não alcança a borda do hero, ela se dissolve no fundo (--fl/--fr/--ft/--fb). */
+.hero--fit .hero__scene { inset: auto; left: var(--sx); top: var(--sy); width: var(--sw); height: var(--sh); }
+/* camadas que se movem ficam em camadas próprias da GPU desde o início: sem repintar a cena a cada
+   quadro e sem "promover/rebaixar" a camada no fim de cada animação */
+.hero__scene { will-change: transform; }
+.hero__obj { position: absolute; inset: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .hero__obj, [data-hero-bg] { will-change: transform; }
+}
+/* bordas da cena que não chegam à borda da tela (ultrawide, topo no retrato): véu na cor do fundo,
+   só quando o main.js liga (hero--edges). Antes era mask-image, que repintava a cena a cada quadro. */
+.hero__edges { display: none; position: absolute; inset: -1px; pointer-events: none; }
+.hero--edges .hero__edges {
+  display: block;
+  background:
+    linear-gradient(90deg, var(--bg) 0, rgba(5, 13, 23, 0) var(--fl)),
+    linear-gradient(270deg, var(--bg) 0, rgba(5, 13, 23, 0) var(--fr)),
+    linear-gradient(180deg, var(--bg) 0, rgba(5, 13, 23, 0) var(--ft)),
+    linear-gradient(0deg, var(--bg) 0, rgba(5, 13, 23, 0) var(--fb));
+}
+.hero--fit .hero__layer { object-fit: fill; }
+/* véus de leitura (atrás do título): topo, sob o menu */
+.hero__shade { position: absolute; inset: 0; pointer-events: none; }
 .hero__shade::after {
   content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(5, 13, 23, 0.65) 0%, rgba(5, 13, 23, 0) 20%),
-    linear-gradient(0deg, var(--bg) 0%, rgba(5, 13, 23, 0.9) 22%, rgba(5, 13, 23, 0.35) 52%, rgba(5, 13, 23, 0) 70%);
+  background: linear-gradient(180deg, rgba(5, 13, 23, 0.65) 0%, rgba(5, 13, 23, 0) 20%);
 }
-.hero__tag { left: auto; right: var(--pad); top: calc(var(--header-h) + 8px); bottom: auto; }
+/* piso: escurece de baixo para cima POR CIMA da bomba e do carro, para a base deles afundar no
+   mesmo escuro do chão e o texto de baixo ter contraste */
+.hero__floor {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  /* só o terço de baixo: nunca passa por cima do título */
+  background: linear-gradient(0deg, var(--bg) 0%, rgba(5, 13, 23, 0.55) 12%, rgba(5, 13, 23, 0) 30%);
+}
 
 .hero__content { position: relative; container-type: inline-size; }
+/* tudo que não é "ENERGIA" fica na frente da bomba (o título fica atrás dela) */
+.hero__eyebrow, .hero__sub, .hero__foot { position: relative; z-index: 2; }
+/* transição hero → Sobre (main.js): a sobrinha some por --o (só nela), porque a entrada do hero já
+   anima a opacidade dela; título, subtítulo e texto recebem a opacidade direto */
+.hero__eyebrow { opacity: var(--o, 1); }
 .hero__eyebrow { margin-bottom: 14px; }
-.hero__title { font-weight: 850; text-transform: uppercase; }
+.hero__title { font-family: "Archivo Display", "Archivo Fallback", system-ui, sans-serif; font-weight: 850; text-transform: uppercase; }
+/* A palavra ocupa exatamente a largura do conteúdo: o desenho das letras (não a caixa) começa
+   e termina nas margens, com a mesma folga dos dois lados. --fit = largura de "ENERGIA" em em
+   (medida na Archivo 900/125%, entre o traço do E e a ponta do A); --lsb = recuo do E. */
 .hero__word {
-  display: flex; overflow: hidden;
-  font-size: calc((100vw - 2 * var(--pad)) / 6);
-  font-size: calc(100cqw / 5.9); /* a palavra ocupa a largura do conteúdo */
+  --fit: 5.752; --lsb: 0.067em;
+  display: flex;
+  font-size: calc((100vw - 2 * var(--pad)) / var(--fit));
+  font-size: calc(100cqw / var(--fit));
   font-weight: 900; font-stretch: 125%;
   line-height: 0.8; letter-spacing: -0.035em;
-  padding-top: 0.04em; margin-left: -0.04em;
+  padding-top: 0.04em; margin-left: calc(var(--lsb) * -1);
+  /* máscara só embaixo (as letras sobem de dentro dela); dos lados não corta nada */
+  clip-path: inset(-0.2em -0.5em 0 -0.5em);
 }
-.hero__word > span {
-  display: inline-block;
-  background: linear-gradient(180deg, #ffffff 25%, #d2e4f4 100%); /* opaco: o vídeo não aparece através das letras */
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+/* cor sólida: o recorte de fundo no texto (background-clip) deixava as letras translúcidas no Safari */
+.hero__word > span { display: inline-block; color: #f2f6fa; }
 .hero__sub {
   display: block; margin-top: 0.3em;
   font-size: clamp(1.5rem, 4.2vw, 3.6rem); font-weight: 300; font-stretch: 112%;
@@ -280,7 +332,7 @@ body.menu-open { overflow: hidden; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .hero__bar {
-  position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); z-index: 2;
   font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
 }
 .hero__bar-in { display: flex; align-items: center; gap: 18px; }
@@ -300,51 +352,83 @@ body.menu-open { overflow: hidden; }
   .hero__scroll { display: none; }
   .hero__actions .pill { flex: 1 1 auto; }
 }
+@media (orientation: landscape) and (max-width: 899px) {
+  .hero__eyebrow { max-width: 24em; }
+  .hero__foot { max-width: 21rem; }
+  .hero__sub { font-size: 1.5rem; }
+  .hero__actions { flex-direction: column; align-items: flex-start; }
+}
 /* Composição sobre o vídeo (mesma da referência hero-animacao): carregador no centro, carro à direita.
    Desktop/paisagem: "ENERGIA" no terço de cima, apoio numa coluna à esquerda; carro e piso livres. */
 @media (min-width: 900px) and (orientation: landscape) {
   .hero { justify-content: flex-start; padding-top: calc(var(--header-h) + clamp(12px, 5vh, 64px)); }
   .hero__foot { max-width: 34rem; }
+  /* coluna da esquerda estreita, como na referência aprovada: a bomba fica à direita dela */
+  .hero__sub { font-size: clamp(1.5rem, 2.9vw, 2.75rem); }
+  .hero__actions { flex-direction: column; align-items: flex-start; }
   .hero__shade::after {
     background:
       linear-gradient(180deg, rgba(5, 13, 23, 0.6) 0%, rgba(5, 13, 23, 0) 18%),
-      linear-gradient(90deg, rgba(5, 13, 23, 0.8) 0%, rgba(5, 13, 23, 0.5) 28%, rgba(5, 13, 23, 0) 52%),
-      linear-gradient(0deg, var(--bg) 0%, rgba(5, 13, 23, 0.55) 12%, rgba(5, 13, 23, 0) 30%);
+      linear-gradient(90deg, rgba(5, 13, 23, 0.8) 0%, rgba(5, 13, 23, 0.5) 28%, rgba(5, 13, 23, 0) 52%);
   }
+  .hero__floor { background: linear-gradient(0deg, var(--bg) 0%, rgba(5, 13, 23, 0.55) 12%, rgba(5, 13, 23, 0) 30%); }
 }
-/* Retrato: o vídeo ocupa a faixa de cima quase em escala natural, sem ampliar demais;
-   enquadramento puxado para a direita (carro + lateral acesa do carregador). */
-@media (orientation: portrait) and (max-width: 899px) {
-  .hero__media { bottom: auto; height: 64%; }
-  .hero__video { object-position: 100% 50%; }
-  .hero__shade::after {
-    background:
-      linear-gradient(180deg, rgba(5, 13, 23, 0.6) 0%, rgba(5, 13, 23, 0) 22%),
-      linear-gradient(0deg, var(--bg) 0%, rgba(5, 13, 23, 0.7) 22%, rgba(5, 13, 23, 0) 55%);
-  }
+/* Retrato: o vídeo ocupa a faixa de cima. A altura é limitada pela largura (no máximo 110vw), para
+   mostrar mais da cena com menos ampliação (a origem tem só 478 px de altura): o carregador inteiro
+   (corpo, cabos e base, ~36% a 67% da largura da cena) e a frente do carro. Com 66% no eixo x, o
+   carregador fica inteiro em todas as proporções de 320 a 899 px. */
+/* Retrato (celular e tablet em pé), com JS: cena e texto formam um bloco só. O main.js põe o título
+   sobre a cabeça da bomba (como no desktop) e começa o subtítulo no pé dela (--subgap); o piso
+   escurece por cima da parte de baixo da bomba, atrás do texto (--fa → --fz). */
+.hero--fit.hero--stack { justify-content: flex-start; }
+.hero--fit:not(.hero--stack) .hero__content { margin-top: var(--cshift, 0px); }
+.hero--fit.hero--stack .hero__content { margin-top: var(--ct); }
+.hero--fit.hero--stack .hero__sub { margin-top: calc(0.3em + var(--subgap, 0px)); }
+.hero--fit.hero--stack .hero__floor {
+  background: linear-gradient(180deg, rgba(5, 13, 23, 0) var(--fa), rgba(5, 13, 23, 0.82) calc(var(--fa) + (var(--fz) - var(--fa)) * 0.5), var(--bg) var(--fz));
 }
-@media (orientation: portrait) and (max-width: 599px) {
-  .hero__video { object-position: 90% 50%; }
-}
+
+/* Transição hero → Sobre (main.js, ligada à rolagem): o véu escurece o vídeo enquanto a página
+   cobre o hero. Em repouso é invisível. */
+.hero__dim { position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; }
 
 /* tudo depois do hero passa por cima dele */
 .stage { position: relative; z-index: 1; background: var(--bg); }
-.stage::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 1px; z-index: 2;
-  background: linear-gradient(90deg, transparent, rgba(46, 211, 242, 0.6), transparent);
+/* Borda de cima da página: "pulso de energia". Fica logo acima da página (bottom: 100%) e é da
+   mesma cor dela, então a página parece ter o topo em onda. O main.js redesenha a onda conforme a
+   rolagem (cresce e se desfaz), corre um feixe de luz por ela e acende um brilho ciano que sobe
+   para dentro do hero. Em repouso (e com reduced motion) é uma linha reta ciano, como antes. */
+.stage__edge {
+  position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); z-index: 2;
+  height: clamp(84px, 16vh, 200px); pointer-events: none;
+}
+.stage__edge svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stage__edge-fill { fill: var(--bg); }
+.stage__edge-line, .stage__edge-halo, .stage__edge-bolt { fill: none; vector-effect: non-scaling-stroke; }
+.stage__edge-line { stroke: url(#edge-line); stroke-width: 1px; opacity: 0.6; }
+.stage__edge-halo, .stage__edge-bolt { stroke-linecap: round; stroke-dasharray: 0.16 1.4; stroke-dashoffset: 0.25; opacity: 0; }
+.stage__edge-halo { stroke: #2ed3f2; stroke-width: 4px; }
+.stage__edge-bolt { stroke: #c9f6ff; stroke-width: 2px; }
+.stage__glow {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 260%; opacity: 0;
+  background: radial-gradient(46% 50% at 60% 100%, rgba(46, 211, 242, 0.32), rgba(46, 211, 242, 0.1) 45%, rgba(46, 211, 242, 0) 74%);
+  will-change: opacity;
 }
 
 /* ---------- SOBRE ---------- */
 .about { overflow: hidden; padding-top: 0; }
 .about__media { position: relative; aspect-ratio: 4 / 3; max-height: 62vh; overflow: hidden; }
-.about__media img { width: 100%; height: 118%; object-fit: cover; margin-top: -9%; }
+.about__media img { width: 100%; height: 118%; object-fit: cover; object-position: var(--pos, 50% 50%); margin-top: -9%; }
+/* celular/tablet: sem parallax, a foto ocupa só a caixa e o enquadramento vem de --pos (no <img>) */
+@media (max-width: 899px) { .about__media img { height: 100%; margin-top: 0; } }
 .about__media::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(0deg, var(--bg) 0%, rgba(5, 13, 23, 0) 45%);
+  background:
+    linear-gradient(180deg, var(--bg) 0%, rgba(5, 13, 23, 0) 18%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(5, 13, 23, 0) 45%);
 }
 .about__inner { position: relative; margin-top: -60px; }
 .about__body { max-width: 720px; }
-.about__media .img-tag { left: auto; right: 14px; top: calc(var(--header-h) + 8px); bottom: auto; }
 .about__body .pill { margin-top: 34px; }
 
 @media (min-width: 900px) {
@@ -356,7 +440,6 @@ body.menu-open { overflow: hidden; }
       linear-gradient(0deg, var(--bg) 0%, rgba(5, 13, 23, 0) 25%),
       linear-gradient(180deg, var(--bg) 0%, rgba(5, 13, 23, 0) 22%);
   }
-  .about__media .img-tag { top: auto; right: var(--pad); bottom: 28px; }
   .about__inner { margin-top: 0; }
 }
 
@@ -456,6 +539,44 @@ html:not(.js) .step__num, .motion-fallback .step__num { color: var(--cyan); }
 
 /* ---------- APLICATIVO ---------- */
 .app { overflow: hidden; background: radial-gradient(70% 60% at 75% 50%, rgba(20, 155, 208, 0.16), transparent 70%), var(--bg-2); }
+/* Degraus geométricos: borda de baixo de Estações (a de cima fica livre para o letreiro "BOA VISTA")
+   e as duas bordas do Aplicativo (cada borda: 22,5% de linha reta,
+   55% de recorte quadrado no centro, 22,5% de linha reta; profundidade discreta, 18 a 32 px). Todos entram na própria seção: o da borda de
+   cima desce, o da borda de baixo sobe. O recorte é pintado com o fundo da seção vizinha (--bg), então
+   parece o próprio fundo recortado; o contorno usa a cor de divisória do site (--line).
+   Cada borda é um único pseudo-elemento com camadas de fundo (contorno por cima, recorte por baixo).
+   O centro fica entre 176 px (celular) e 1264 px (telas muito largas). */
+.stations, .app {
+  --step-side: clamp(calc(50% - 632px), 22.5%, calc(50% - 88px)); --step-h: clamp(18px, 2.2vw, 32px);
+  --step-mid: calc(100% - 2 * var(--step-side));
+}
+.stations::after, .app::before, .app::after {
+  content: ""; position: absolute; left: 0; right: 0; height: var(--step-h); pointer-events: none;
+  background-repeat: no-repeat;
+}
+/* borda de cima: linha nos lados, recorte descendo no centro */
+.app::before {
+  top: 0;
+  background-image:
+    linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)),
+    linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)),
+    linear-gradient(var(--line), var(--line)), linear-gradient(var(--bg), var(--bg));
+  background-size: var(--step-side) 1px, var(--step-side) 1px, 1px 100%, 1px 100%, var(--step-mid) 1px, var(--step-mid) 100%;
+  background-position: left 0 top 0, right 0 top 0, left var(--step-side) top 0, right var(--step-side) top 0, center bottom, center top;
+}
+/* borda de baixo: linha nos lados, recorte subindo no centro */
+.stations::after, .app::after {
+  bottom: 0;
+  background-image:
+    linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)),
+    linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)),
+    linear-gradient(var(--line), var(--line)), linear-gradient(var(--bg), var(--bg));
+  background-size: var(--step-side) 1px, var(--step-side) 1px, 1px 100%, 1px 100%, var(--step-mid) 1px, var(--step-mid) 100%;
+  background-position: left 0 bottom 0, right 0 bottom 0, left var(--step-side) bottom 0, right var(--step-side) bottom 0, center top, center bottom;
+}
+/* a divisória entre Aplicativo e Benefícios agora é desenhada pela borda de baixo do Aplicativo
+   (mesma linha, mesmo lugar); a do Benefícios passaria reta por baixo do recorte */
+.app + .benefits { border-top: 0; }
 .app__beams { position: absolute; inset: 0; pointer-events: none; }
 .app__beams span {
   position: absolute; height: 1px; width: 70%;
@@ -481,7 +602,7 @@ html:not(.js) .step__num, .motion-fallback .step__num { color: var(--cyan); }
 @media (hover: hover) and (pointer: fine) { .store:hover { border-color: var(--cyan); background: rgba(46, 211, 242, 0.08); } }
 
 .app__device { position: relative; border-radius: var(--radius); overflow: hidden; }
-.app__device img { width: 100%; }
+.app__device img { width: 100%; scale: 1.15; transform-origin: 51.5% 47%; } /* aproxima o celular (centro da tela dele) sem mudar a caixa */
 .app__device::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
 @media (min-width: 900px) {
   .app__grid { grid-template-columns: 1fr 1.1fr; gap: 64px; }
@@ -717,6 +838,9 @@ html:not(.js) .step__num, .motion-fallback .step__num { color: var(--cyan); }
 .js:not(.motion-ready):not(.motion-fallback) [data-lines] .mask > span,
 .js:not(.motion-ready):not(.motion-fallback) .hero__sub .mask > span,
 .js:not(.motion-ready):not(.motion-fallback) .hero__word > span { transform: translateY(105%); }
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.motion-ready):not(.motion-fallback) .hero__scene { transform: scale(1.06); }
+}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

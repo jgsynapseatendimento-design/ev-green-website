@@ -1,5 +1,6 @@
 /* EV GREEN — interações e motion do site.
-   GSAP 3.15 + ScrollTrigger + CustomEase hospedados em assets/js/vendor/; vídeo do hero controlado aqui, sem GSAP.
+   GSAP 3.15 + ScrollTrigger + CustomEase hospedados em assets/js/vendor/. A tela de carregamento (preloader) é um
+   script próprio dentro do index.html; a hero é uma composição de imagens em camadas, posicionada por um script no index.html.
    Princípios (Emil Kowalski): ease-out forte nas entradas, nunca ease-in; interação de UI em 150–300ms;
    revelações maiores em ~0,8–1,1s; movimento ligado à rolagem só onde dá profundidade;
    nada bloqueia o clique; reduced motion = só fade, sem deslocamento, sem atraso. */
@@ -24,55 +25,32 @@
      ========================================================= */
   var header = $('[data-header]');
   var hero = $('[data-hero]');
+
+  /* A composição da hero (camadas posicionadas a partir do título) roda num script dentro do index.html,
+     logo depois da hero: antes da primeira pintura, para não haver deslocamento de layout (CLS). */
   var floatCta = $('[data-float-cta]');
   var contact = $('#contato');
   var lastY = window.scrollY;
   var menuOpen = false;
 
-  /* =========================================================
-     HERO: vídeo de fundo em loop
-     Toca sozinho ao abrir a página (sem ligação com a rolagem). Só é baixado depois do
-     carregamento, e nunca com movimento reduzido ou economia de dados: nesses casos, ou se
-     o navegador bloquear o autoplay, fica o pôster (1º quadro do vídeo, sem salto).
-     Pausa quando a página cobre o hero e quando a aba fica oculta.
-     ========================================================= */
-  var heroVideo = $('[data-hero-video]');
-  var heroCovered = false;
-  var syncHeroVideo = function () {};
-  if (heroVideo) {
-    var saveData = !!(navigator.connection && navigator.connection.saveData);
-    var videoReady = false, videoLoaded = false;
-    heroVideo.muted = true; // exigido para autoplay (iOS inclusive)
-    syncHeroVideo = function () {
-      var want = videoReady && !reduceMotion.matches && !saveData && !heroCovered && !document.hidden;
-      if (want) {
-        if (!videoLoaded) {
-          videoLoaded = true;
-          var source = heroVideo.querySelector('source[data-src]');
-          source.src = source.getAttribute('data-src');
-          heroVideo.autoplay = true;
-          heroVideo.load();
-        }
-        var p = heroVideo.play();
-        if (p && p.catch) p.catch(function () {}); // autoplay bloqueado: o pôster continua
-      } else if (!heroVideo.paused) {
-        heroVideo.pause();
-      }
-    };
-    var startHeroVideo = function () { videoReady = true; syncHeroVideo(); };
-    // depois do load: não disputa banda com o pôster (LCP), fontes e scripts
-    if (document.readyState === 'complete') startHeroVideo();
-    else window.addEventListener('load', startHeroVideo, { once: true });
-    document.addEventListener('visibilitychange', syncHeroVideo);
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncHeroVideo);
+  /* posições da página guardadas: o handler de rolagem só lê scrollY (não força layout).
+     Medidas de novo quando o tamanho da página muda (ResizeObserver), no load e nos refresh do ScrollTrigger. */
+  var heroHc = hero ? hero.offsetHeight : 600, contactTop = Infinity, contactBottom = -Infinity, navTops = [];
+  var vhC = window.innerHeight, scrollYC = window.scrollY;
+  function measurePage() {
+    var sy = window.scrollY;
+    vhC = window.innerHeight; scrollYC = sy;
+    heroHc = hero ? hero.offsetHeight : 600;
+    if (contact) { var c = contact.getBoundingClientRect(); contactTop = c.top + sy; contactBottom = c.bottom + sy; }
+    navTops = (typeof navTargets !== 'undefined' ? navTargets : []).map(function (s) {
+      return !s ? null : s === hero ? 0 : s.getBoundingClientRect().top + sy;
+    });
   }
-
+  // scrollY e innerHeight forçam layout se lidos depois que alguma animação escreveu estilo no mesmo
+  // quadro: a posição vem do evento de rolagem (lida antes das escritas) e a altura da janela fica guardada
   function onScroll() {
-    var y = window.scrollY;
-    var heroH = hero ? hero.offsetHeight : 600;
-    // a seção seguinte cobre o hero (sticky) por inteiro: pausa o vídeo
-    var covered = y >= heroH - 1;
-    if (covered !== heroCovered) { heroCovered = covered; syncHeroVideo(); }
+    var y = scrollYC;
+    var heroH = heroHc;
     header.classList.toggle('is-scrolled', y > 40);
     var dy = y - lastY;
     if (Math.abs(dy) > 6) {
@@ -84,13 +62,13 @@
     if (y < heroH * 0.5) header.classList.remove('is-hidden');
 
     if (floatCta && contact) {
-      var c = contact.getBoundingClientRect();
-      var nearContact = c.top < window.innerHeight * 0.85 && c.bottom > 0;
+      var nearContact = contactTop - y < vhC * 0.85 && contactBottom - y > 0;
       floatCta.classList.toggle('is-visible', y > heroH * 0.6 && !nearContact);
     }
   }
   var ticking = false;
   window.addEventListener('scroll', function () {
+    scrollYC = window.scrollY;
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () { onScroll(); updateActive(); ticking = false; });
@@ -146,12 +124,12 @@
   var navLinks = $$('.nav__link');
   var navTargets = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   function updateActive() {
-    var mark = window.innerHeight * 0.35;
+    var mark = vhC * 0.35;
     var current = -1, best = -Infinity;
     navTargets.forEach(function (s, i) {
       if (!s) return;
       // o hero é sticky (top sempre 0 na tela): usa a posição dele na página
-      var top = (s === hero ? -window.scrollY : s.getBoundingClientRect().top) - mark;
+      var top = (navTops[i] == null ? Infinity : navTops[i] - scrollYC) - mark;
       if (top <= 0 && top > best) { best = top; current = i; }
     });
     navLinks.forEach(function (a, i) {
@@ -160,8 +138,17 @@
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
   }
+  measurePage();
   onScroll();
   updateActive();
+  (function () {
+    var pend = 0;
+    var remeasure = function () { cancelAnimationFrame(pend); pend = requestAnimationFrame(function () { measurePage(); onScroll(); updateActive(); }); };
+    if (window.ResizeObserver) new ResizeObserver(remeasure).observe(document.body);
+    window.addEventListener('resize', remeasure);
+    window.addEventListener('load', remeasure);
+    if (window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', remeasure);
+  })();
 
   // #inicio é o hero, que é sticky (está sempre "na tela"): a âncora nativa não rola. Volta ao topo pela página.
   document.addEventListener('click', function (e) {
@@ -296,19 +283,32 @@
     var summary = $('summary', d);
     var body = $('.qa__answer', d);
     if (!summary || !body) return;
-    var anim = null;
+    var anim = null, closing = false;
     summary.addEventListener('click', function (e) {
       if (reduceMotion.matches || !body.animate) return;
       e.preventDefault();
-      if (anim) anim.cancel();
-      var opening = !d.open;
+      // interrompível: parte da altura e da opacidade atuais, não do zero
+      var fromH = anim ? body.getBoundingClientRect().height : null;
+      var fromO = anim ? parseFloat(getComputedStyle(body).opacity) : null;
+      if (anim) { anim.onfinish = null; anim.cancel(); anim = null; }
+      var opening = closing || !d.open;
+      closing = !opening;
       if (opening) d.open = true;
       var full = body.scrollHeight;
-      anim = body.animate(
-        [{ height: (opening ? 0 : full) + 'px', opacity: opening ? 0 : 1 }, { height: (opening ? full : 0) + 'px', opacity: opening ? 1 : 0 }],
-        { duration: opening ? 280 : 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+      if (fromH === null) { fromH = opening ? 0 : full; fromO = opening ? 0 : 1; }
+      var a = body.animate(
+        [{ height: fromH + 'px', opacity: fromO }, { height: (opening ? full : 0) + 'px', opacity: opening ? 1 : 0 }],
+        // fill: segura o último quadro até o <details> fechar (sem isso a resposta voltava à altura
+        // cheia por um quadro antes de sumir: o "piscar")
+        { duration: opening ? 280 : 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' }
       );
-      anim.onfinish = function () { if (!opening) d.open = false; anim = null; };
+      anim = a;
+      a.onfinish = function () {
+        if (!opening) d.open = false;
+        closing = false;
+        a.cancel(); // libera a altura (volta a ser automática)
+        if (anim === a) anim = null;
+      };
     });
   });
 
@@ -405,78 +405,114 @@
     CustomEase.create('inOut', '0.77, 0, 0.175, 1');   // movimento que atravessa a tela
     ScrollTrigger.config({ ignoreMobileResize: true });
 
+    /* Corrida com a rede de segurança: se o script do <head> já pôs motion-fallback (rede lenta),
+       o conteúdo já está na tela. Nada que o visitante já viu pode sumir e reaparecer animado:
+       só anima o que ainda está abaixo da tela (o visitante nunca o viu). */
+    var lateStart = document.documentElement.classList.contains('motion-fallback');
+    var unseen = function (el) { return !lateStart || el.getBoundingClientRect().top > window.innerHeight; };
+
+    /* Transições CSS em transform/opacity atrasam cada quadro do tween (o elemento "anda aos
+       saltos"). Durante a entrada, desliga a transição do elemento; o clearProps devolve a do CSS. */
+    var calm = function (els) {
+      (Array.isArray(els) ? els : [els]).forEach(function (el) {
+        if (el && /(^|,\s*)(all|transform|opacity)\b/.test(getComputedStyle(el).transitionProperty)) el.style.transition = 'none';
+      });
+      return els;
+    };
+    var CLEAR = 'transform,opacity,visibility,transition';
+
+    // distâncias menores no celular (o mesmo gesto, proporcional à tela); decidido uma vez,
+    // para não refazer as entradas já vistas quando o celular gira
+    var small = window.matchMedia('(max-width: 599px)').matches;
+
+    // a entrada do hero só começa com as três camadas decodificadas (cada uma tem 1680×944): senão a
+    // decodificação cai no meio dos primeiros quadros da animação e ela engasga
+    var whenHeroReady = function (cb) {
+      var done = false, fire = function () { if (!done) { done = true; cb(); } };
+      var waits = [];
+      if (document.fonts && document.fonts.load) waits.push(document.fonts.load('900 expanded 100px "Archivo Display"'));
+      $$('.hero__layer').forEach(function (img) { if (img.decode) waits.push(img.decode().catch(function () {})); });
+      var pre = document.getElementById('preloader') && !window.__preloaderDone;
+      if (pre) waits.push(new Promise(function (r) { window.addEventListener('ev:preloader-done', r, { once: true }); }));
+      if (window.Promise && waits.length) Promise.all(waits).then(function () { requestAnimationFrame(fire); }, fire);
+      else fire();
+      // garantia: conta a partir da saída da tela de carregamento, quando houver
+      if (pre) window.addEventListener('ev:preloader-done', function () { setTimeout(fire, 1800); }, { once: true });
+      else setTimeout(fire, 1800);
+    };
+    // o mouse só começa a mover as camadas quando as letras já entraram (não soma trabalho na entrada)
+    var heroIntroDone = function () {
+      if (!hero || hero.__introDone) return;
+      hero.__introDone = true;
+      hero.dispatchEvent(new CustomEvent('hero:intro'));
+    };
 
     var mm = gsap.matchMedia();
     mm.add({ motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)' }, function (ctx) {
       var motion = ctx.conditions.motion;
-      var D = function (s) { return motion ? s : 0.4; };          // reduce: fades curtos
-      var Y = function (px) { return motion ? px : 0; };           // reduce: sem deslocamento
-      var AT = function (t) { return motion ? t : 0; };            // reduce: sem atraso
+      var D = function (s) { return motion ? s : 0.4; };                              // reduce: fades curtos
+      var Y = function (px) { return motion ? Math.round(px * (small ? 0.7 : 1)) : 0; }; // reduce: sem deslocamento
+      var AT = function (t) { return motion ? t : 0; };                               // reduce: sem atraso
 
       /* ---------- HERO: entrada ---------- */
       var letters = $$('[data-hero-word] > span');
       var sub = $$('.hero__sub .mask > span');
       var fades = $$('[data-hero-fade]');
-      var intro = gsap.timeline({ defaults: { ease: 'out' } });
-      if (motion) {
-        intro.fromTo(letters, { y: 0, yPercent: 105 }, { y: 0, yPercent: 0, duration: 1.1, stagger: 0.05, clearProps: 'transform' }, 0.1)
-             .fromTo(sub, { y: 0, yPercent: 105 }, { y: 0, yPercent: 0, duration: 0.9, clearProps: 'transform' }, 0.45);
-      } else {
-        intro.fromTo(letters.concat(sub), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, clearProps: 'opacity,visibility' }, 0);
-      }
-      // o texto de apoio fica visível desde o 1º quadro (é o LCP no celular): só desliza
-      if (motion) intro.fromTo('[data-hero-lead]', { y: 14 }, { y: 0, duration: 0.9, clearProps: 'transform' }, 0.55);
-      intro.fromTo(fades, { autoAlpha: 0, y: Y(16) }, { autoAlpha: 1, y: 0, duration: D(0.8), stagger: AT(0.08), clearProps: 'transform,opacity,visibility' }, AT(0.6));
+      if (!lateStart) {
+        var intro = gsap.timeline({ defaults: { ease: 'out' }, paused: true });
+        if (motion) {
+          intro.fromTo(letters, { y: 0, yPercent: 105 }, { y: 0, yPercent: 0, duration: 1.1, stagger: 0.05, clearProps: 'transform' }, 0.1)
+               .fromTo(sub, { y: 0, yPercent: 105 }, { y: 0, yPercent: 0, duration: 0.9, clearProps: 'transform' }, 0.45);
+        } else {
+          intro.fromTo(letters.concat(sub), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, clearProps: 'opacity,visibility' }, 0);
+        }
+        // o texto de apoio fica visível desde o 1º quadro (é o LCP no celular): só desliza
+        if (motion) intro.fromTo('[data-hero-lead]', { y: 14 }, { y: 0, duration: 0.9, clearProps: 'transform' }, 0.55);
+        intro.fromTo(calm(fades), { autoAlpha: 0, y: Y(16) }, { autoAlpha: 1, y: 0, duration: D(0.8), stagger: AT(0.08), clearProps: CLEAR }, AT(0.6));
+        if (motion) {
+          // os dois planos da cena com a mesma escala e a mesma origem: a bomba nunca sai do lugar
+          intro.fromTo('.hero__scene', { scale: 1.06 }, { scale: 1, duration: 2.2, ease: 'out' }, 0)
+               .fromTo('[data-hero-car]', { xPercent: 1.6 }, { xPercent: 0, duration: 1.8, ease: 'out' }, 0.1);
+        }
+        intro.call(heroIntroDone, null, motion ? 1.25 : 0.4);
+        whenHeroReady(function () { intro.play(); });
+      } else heroIntroDone();
 
+      /* Entradas das seções: só opacidade (nunca autoAlpha/visibility). Conteúdo ainda não revelado continua
+         acessível: recebe foco pelo teclado (o navegador rola até ele e a entrada dispara) e é lido por leitores de tela. */
       /* ---------- textos: uma timeline por seção, na ordem do DOM ----------
          sobrinha → linhas do título (sobem de dentro da máscara) → texto → botões.
          Um gatilho por seção (e não por elemento) para não medir o layout dezenas de vezes. */
       $$('.stage > section').forEach(function (sec) {
-        var items = $$('[data-lines], [data-reveal]', sec);
+        var items = $$('[data-lines], [data-reveal]', sec).filter(unseen);
         if (!items.length) return;
         var tl = gsap.timeline({ defaults: { ease: 'out' }, scrollTrigger: { trigger: items[0], start: 'top 85%', once: true } });
         var t = 0;
         items.forEach(function (el) {
           if (el.hasAttribute('data-lines')) {
             // y: 0 explícito: o translateY(105%) do CSS inicial não pode virar um "y" extra
-            tl.fromTo($$('.mask > span', el), motion ? { y: 0, yPercent: 105 } : { autoAlpha: 0 }, {
-              y: 0, yPercent: 0, autoAlpha: 1, duration: D(1), stagger: AT(0.09), clearProps: 'transform,opacity,visibility'
+            tl.fromTo($$('.mask > span', el), motion ? { y: 0, yPercent: 105 } : { opacity: 0 }, {
+              y: 0, yPercent: 0, opacity: 1, duration: D(1), stagger: AT(0.09), clearProps: 'transform,opacity,visibility'
             }, AT(t));
             t += 0.3;
           } else {
-            tl.fromTo(el, { autoAlpha: 0, y: Y(24) }, { autoAlpha: 1, y: 0, duration: D(0.8), clearProps: 'transform,opacity,visibility' }, AT(t));
+            tl.fromTo(calm(el), { opacity: 0, y: Y(24) }, { opacity: 1, y: 0, duration: D(0.8), clearProps: CLEAR }, AT(t));
             t += 0.08;
           }
         });
       });
 
-      /* ---------- profundidade: parallax nas fotos e palavras que deslizam ---------- */
-      if (motion) {
-        $$('[data-parallax]').forEach(function (box) {
-          gsap.fromTo($('img', box), { yPercent: -7 }, {
-            yPercent: 7, ease: 'none',
-            scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true }
-          });
-        });
-        $$('[data-drift]').forEach(function (word) {
-          gsap.fromTo(word, { xPercent: 4 }, {
-            xPercent: -22, ease: 'none',
-            scrollTrigger: { trigger: word.parentNode, start: 'top bottom', end: 'bottom top', scrub: true }
-          });
-        });
-      }
-
       /* ---------- estações: a unidade ativa entra com a foto revelada ---------- */
       var stations = $('[data-stations]');
-      if (stations) {
+      if (stations && unseen($('.stations__panels', stations))) {
         var first = $('.station.is-active', stations) || $('.station', stations);
         var stl = gsap.timeline({ defaults: { ease: 'out' }, scrollTrigger: { trigger: $('.stations__panels', stations), start: 'top 80%', once: true } });
         if (motion) {
           stl.fromTo($('.station__photo', first), { clipPath: 'inset(100% 0% 0% 0% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.1, ease: 'inOut', clearProps: 'clipPath' }, 0)
              .fromTo($('.station__photo img', first), { scale: 1.2 }, { scale: 1, duration: 1.4, clearProps: 'transform' }, 0)
-             .fromTo($('.station__card', first), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, clearProps: 'transform,opacity,visibility' }, 0.25);
+             .fromTo($('.station__card', first), { opacity: 0, y: Y(30) }, { opacity: 1, y: 0, duration: 0.9, clearProps: 'transform,opacity,visibility' }, 0.25);
         } else {
-          stl.fromTo([$('.station__photo', first), $('.station__card', first)], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, clearProps: 'opacity,visibility' }, 0);
+          stl.fromTo([$('.station__photo', first), $('.station__card', first)], { opacity: 0 }, { opacity: 1, duration: 0.4, clearProps: 'opacity,visibility' }, 0);
         }
       }
 
@@ -487,8 +523,8 @@
         var line = $('[data-steps-line]', stepsRoot);
         var body = $('.steps__body', stepsRoot);
         var vertical = function () { return window.innerWidth < 900; };
-        gsap.fromTo(stepEls, { autoAlpha: 0, y: Y(30) }, {
-          autoAlpha: 1, y: 0, duration: D(0.8), ease: 'out', stagger: AT(0.1), clearProps: 'transform,opacity,visibility',
+        if (unseen(body)) gsap.fromTo(stepEls, { opacity: 0, y: Y(30) }, {
+          opacity: 1, y: 0, duration: D(0.8), ease: 'out', stagger: AT(0.1), clearProps: 'transform,opacity,visibility',
           scrollTrigger: { trigger: body, start: 'top 85%', once: true }
         });
         var light = function (p) {
@@ -516,13 +552,11 @@
       if (app) {
         var device = $('[data-app-device]', app);
         var beams = $$('.app__beams span', app);
-        if (motion) {
-          gsap.fromTo(device, { y: 80, rotation: -3 }, {
-            y: -40, rotation: 1.5, ease: 'none',
-            scrollTrigger: { trigger: app, start: 'top bottom', end: 'bottom top', scrub: true }
-          });
-          gsap.fromTo(device, { clipPath: 'inset(12% 12% 12% 12% round 28px)', autoAlpha: 0 }, {
-            clipPath: 'inset(0% 0% 0% 0% round 18px)', autoAlpha: 1, duration: 1.2, ease: 'out', clearProps: 'clipPath,opacity,visibility',
+        if (!unseen(device)) {
+          // já na tela (rede lenta): fica como está
+        } else if (motion) {
+          gsap.fromTo(device, { clipPath: 'inset(12% 12% 12% 12% round 28px)', opacity: 0 }, {
+            clipPath: 'inset(0% 0% 0% 0% round 18px)', opacity: 1, duration: 1.2, ease: 'out', clearProps: 'clipPath,opacity,visibility',
             scrollTrigger: { trigger: device, start: 'top 85%', once: true }
           });
           gsap.fromTo(beams, { scaleX: 0 }, {
@@ -530,24 +564,24 @@
             scrollTrigger: { trigger: app, start: 'top 70%', once: true }
           });
         } else {
-          gsap.fromTo(device, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, clearProps: 'opacity,visibility', scrollTrigger: { trigger: device, start: 'top 85%', once: true } });
+          gsap.fromTo(device, { opacity: 0 }, { opacity: 1, duration: 0.4, clearProps: 'opacity,visibility', scrollTrigger: { trigger: device, start: 'top 85%', once: true } });
         }
       }
 
       /* ---------- benefícios ---------- */
       var benefits = $('[data-benefits]');
-      if (benefits) {
+      if (benefits && unseen(benefits)) {
         var items = $$('.benefit', benefits);
         var btl = gsap.timeline({ defaults: { ease: 'out' }, scrollTrigger: { trigger: benefits, start: 'top 85%', once: true } });
-        btl.fromTo(items, { autoAlpha: 0, y: Y(30) }, { autoAlpha: 1, y: 0, duration: D(0.8), stagger: AT(0.08), clearProps: 'transform,opacity,visibility' }, 0);
+        btl.fromTo(items, { opacity: 0, y: Y(30) }, { opacity: 1, y: 0, duration: D(0.8), stagger: AT(0.08), clearProps: 'transform,opacity,visibility' }, 0);
         if (motion) btl.fromTo($$('.benefit__icon', benefits), { scale: 0.6, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform' }, 0.1);
       }
 
       /* ---------- galeria: cards revelados em onda ---------- */
-      if (gallery) {
+      if (gallery && unseen(gallery)) {
         var cards = $$('.shot__open', gallery);
-        gsap.fromTo(cards, motion ? { clipPath: 'inset(100% 0% 0% 0% round 18px)' } : { autoAlpha: 0 }, {
-          clipPath: 'inset(0% 0% 0% 0% round 18px)', autoAlpha: 1, duration: D(1.1), ease: motion ? 'inOut' : 'out', stagger: AT(0.1),
+        gsap.fromTo(cards, motion ? { clipPath: 'inset(100% 0% 0% 0% round 18px)' } : { opacity: 0 }, {
+          clipPath: 'inset(0% 0% 0% 0% round 18px)', opacity: 1, duration: D(1.1), ease: motion ? 'inOut' : 'out', stagger: AT(0.1),
           clearProps: 'clipPath,opacity,visibility',
           scrollTrigger: { trigger: gallery, start: 'top 85%', once: true }
         });
@@ -555,16 +589,178 @@
 
       /* ---------- FAQ ---------- */
       var faqItems = $$('[data-faq] .qa');
-      if (faqItems.length) {
-        gsap.fromTo(faqItems, { autoAlpha: 0, y: Y(18) }, {
-          autoAlpha: 1, y: 0, duration: D(0.7), ease: 'out', stagger: AT(0.05), clearProps: 'transform,opacity,visibility',
+      if (faqItems.length && unseen($('[data-faq]'))) {
+        gsap.fromTo(faqItems, { opacity: 0, y: Y(18) }, {
+          opacity: 1, y: 0, duration: D(0.7), ease: 'out', stagger: AT(0.05), clearProps: 'transform,opacity,visibility',
           scrollTrigger: { trigger: $('[data-faq]'), start: 'top 88%', once: true }
         });
       }
 
-      return function () {
-      };
     });
+
+    /* ---------- profundidade ligada à rolagem: só com mouse e tela larga ----------
+       No toque (celular/tablet) a rolagem roda fora do JavaScript e o transform chega um quadro
+       atrasado: o parallax treme. Lá as fotos ficam paradas e o aparelho do app só faz a entrada.
+       Contexto separado: girar o celular ou redimensionar não refaz as entradas já vistas. */
+    mm.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px)', function () {
+      $$('[data-parallax]').forEach(function (box) {
+        gsap.fromTo($('img', box), { yPercent: -7 }, {
+          yPercent: 7, ease: 'none',
+          scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+      });
+      $$('[data-drift]').forEach(function (word) {
+        gsap.fromTo(word, { xPercent: 4 }, {
+          xPercent: -22, ease: 'none',
+          scrollTrigger: { trigger: word.parentNode, start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+      });
+      var device = $('[data-app-device]');
+      if (device) {
+        gsap.fromTo(device, { y: 80, rotation: -3 }, {
+          y: -40, rotation: 1.5, ease: 'none',
+          scrollTrigger: { trigger: $('[data-app]'), start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+      }
+    });
+
+    /* ---------- transição hero → Sobre, ligada à rolagem ----------
+       Progresso 0 → 1 = a borda de cima da página (.stage) vai do pé ao topo da tela, cobrindo o
+       hero (sticky). Não prende a rolagem: é só o mapeamento da posição. O hero fica parado na tela
+       nesse trecho, então mudar transform/opacity dele não treme, nem no toque.
+       - Mouse, tela larga, sem reduced motion: vídeo 1 → 1,06 e escurece até 60%; textos sobem 4%
+         e somem até 60% do percurso; a linha ciano cresce de 30% a 100% e acende.
+       - Toque ou reduced motion: só opacidade (textos somem, vídeo escurece, a linha acende).
+       Elementos animados aqui (vídeo, .hero__content, .hero__bar, véu, linha) não têm transição CSS
+       nem são tocados pela entrada do hero (que anima os filhos deles). */
+    var stageEl = $('.stage'), heroContent = $('.hero__content'), heroBar = $('.hero__bar');
+    var dim = $('[data-hero-dim]'), edge = $('[data-stage-edge]');
+    var sceneBack = $('.hero__scene--back'), sceneFront = $('.hero__scene--front');
+    var heroEyebrow = $('.hero__eyebrow'), heroFade = $$('[data-hero-word], .hero__sub, .hero__foot');
+
+    /* "Pulso de energia": a borda de cima da página vira uma onda (cubic Bézier num viewBox de
+       1440×200, esticado na largura) cuja altura segue sen(π·p) — nasce reta no pé da tela, cresce
+       enquanto sobe e volta a ser reta quando chega ao topo. A onda desliza um pouco para o lado
+       (orgânica), um feixe de luz percorre a curva da esquerda para a direita e um brilho ciano sobe
+       da borda para dentro do hero. Só atributos do SVG e opacidade: nada de layout. */
+    var drawEdge = (function () {
+      if (!edge) return function () {};
+      var fill = $('.stage__edge-fill', edge), line = $('.stage__edge-line', edge);
+      var halo = $('.stage__edge-halo', edge), bolt = $('.stage__edge-bolt', edge), glow = $('.stage__glow', edge);
+      var last = -1;
+      var Y = function (f, A) { return (200 - f * A).toFixed(1); };
+      return function (p) {
+        p = Math.min(1, Math.max(0, Math.round(p * 2000) / 2000));
+        if (p === last) return;
+        last = p;
+        var A = 165 * Math.pow(Math.sin(Math.PI * p), 0.85), sh = Math.round(700 * p) / 10;
+        var c = 'M0,' + Y(0.66, A) +
+          ' C' + (250 + sh) + ',' + Y(1, A) + ' ' + (520 + sh) + ',' + Y(0.86, A) + ' ' + (760 + sh) + ',' + Y(0.4, A) +
+          ' C' + (990 + sh) + ',' + Y(-0.04, A) + ' ' + (1230 + sh) + ',' + Y(0.12, A) + ' 1440,' + Y(0.4, A);
+        fill.setAttribute('d', c + ' L1440,203 L0,203 Z');
+        line.setAttribute('d', c); halo.setAttribute('d', c); bolt.setAttribute('d', c);
+        var run = Math.min(1, p / 0.8);                                  // o feixe corre até 80% do percurso
+        var off = (0.25 - 1.5 * run).toFixed(4);
+        var on = p < 0.06 ? p / 0.06 : p > 0.7 ? Math.max(0, (0.8 - p) / 0.1) : 1;
+        halo.style.strokeDashoffset = off; bolt.style.strokeDashoffset = off;
+        bolt.style.opacity = on.toFixed(3); halo.style.opacity = (on * 0.28).toFixed(3);
+        line.style.opacity = (0.6 + 0.4 * Math.sin(Math.PI * p)).toFixed(3);
+        glow.style.opacity = Math.pow(Math.sin(Math.PI * Math.min(1, p * 1.15)), 1.3).toFixed(3);
+      };
+    })();
+
+    if (stageEl && hero && heroContent && dim) {
+      mm.add({
+        cinema: '(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px)',
+        reduce: '(prefers-reduced-motion: reduce)',
+        any: 'all'
+      }, function (ctx) {
+        var cinema = ctx.conditions.cinema, reduce = ctx.conditions.reduce;
+        var tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: stageEl, start: 'top bottom', end: 'top top',
+            // roda do mouse anda aos degraus (~100 px): um pouco de suavização; no toque a
+            // rolagem já é contínua, então acompanha o dedo sem atraso
+            scrub: cinema ? 0.25 : true,
+            invalidateOnRefresh: true
+          }
+        });
+        // os textos somem cada um na própria camada (opacidade no bloco inteiro jogaria subtítulo, texto
+        // e botões para trás da bomba e do piso). Nada de variável no .hero: ela é herdada pelos ~65
+        // elementos do hero e recalculava o estilo de todos a cada quadro de rolagem.
+        tl.fromTo(dim, { opacity: 0 }, { opacity: 0.6, duration: 1 }, 0)
+          .fromTo(heroFade, { opacity: 1 }, { opacity: 0, duration: 0.6 }, 0);
+        if (heroEyebrow) tl.fromTo(heroEyebrow, { '--o': 1 }, { '--o': 0, duration: 0.6 }, 0);
+        if (edge && !reduce) {
+          var wave = { p: 0 };
+          tl.fromTo(wave, { p: 0 }, { p: 1, duration: 1, onUpdate: function () { drawEdge(wave.p); } }, 0);
+        }
+        if (heroBar) tl.fromTo(heroBar, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.25 }, 0); // fica no pé: some antes de ser coberta
+        if (cinema) {
+          // profundidade: o primeiro plano sobe mais rápido que o cenário enquanto a página cobre o hero
+          // (o conteúdo não recebe transform: isso o tiraria da frente da bomba)
+          var hh = function (k) { return function () { return k * hero.offsetHeight; }; };
+          if (sceneBack) tl.fromTo(sceneBack, { y: 0 }, { y: hh(-0.03), duration: 1 }, 0);
+          if (sceneFront) tl.fromTo(sceneFront, { y: 0 }, { y: hh(-0.08), duration: 1 }, 0);
+          if (heroBar) tl.fromTo(heroBar, { y: 0 }, { y: hh(-0.04), duration: 0.25 }, 0);
+        }
+      });
+
+      /* Movimento do hero no desktop (aprovado): as camadas andam no sentido oposto ao do mouse, em
+         profundidades diferentes (cenário 6×4 px, bomba 16×8, carro 22×10; o título fica parado).
+         - Cada camada do mouse é um elemento só dela (.hero__obj / foto do cenário): o transform dela
+           nunca disputa com a entrada (escala da cena, carro) nem com a rolagem (y da cena).
+         - pointermove só guarda o alvo (sem medir nada); um único laço no ticker do GSAP (o mesmo
+           requestAnimationFrame de todas as animações) interpola e escreve os três transforms.
+         - Interpolação exponencial por tempo (τ = 140 ms): suave e igual em 60 ou 120 Hz.
+         - O laço para sozinho quando as camadas chegam ao alvo e quando a página cobre o hero.
+         - Só com mouse, tela larga e sem reduced motion; começa depois que as letras entram. */
+      mm.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px)', function () {
+        var layers = $$('[data-hero-obj]', hero).map(function (el) {
+          var a = el.getAttribute('data-hero-obj').split(',');
+          return { el: el, ax: +a[0], ay: +a[1], lx: null, ly: null };
+        });
+        if (!layers.length) return;
+        var W = hero.clientWidth, H = hero.clientHeight;
+        var tx = 0, ty = 0, cx = 0, cy = 0, running = false, armed = false;
+        var measure = function () { W = hero.clientWidth || 1; H = hero.clientHeight || 1; };
+        var write = function () {
+          for (var i = 0; i < layers.length; i++) {
+            var l = layers[i], x = Math.round(-cx * l.ax * 100) / 100, y = Math.round(-cy * l.ay * 100) / 100;
+            if (x !== l.lx || y !== l.ly) { l.lx = x; l.ly = y; l.el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; }
+          }
+        };
+        var tick = function (time, dt) {
+          var k = 1 - Math.exp(-Math.min(dt, 64) / 140);
+          cx += (tx - cx) * k; cy += (ty - cy) * k;
+          if (Math.abs(tx - cx) < 0.0008 && Math.abs(ty - cy) < 0.0008) { cx = tx; cy = ty; stop(); }
+          write();
+        };
+        var start = function () { if (!running) { running = true; gsap.ticker.add(tick); } };
+        var stop = function () { if (running) { running = false; gsap.ticker.remove(tick); } };
+        var move = function (e) {
+          if (!armed || window.scrollY > H) return;        // hero coberto pela página: nada a fazer
+          tx = Math.max(-1, Math.min(1, e.clientX / W * 2 - 1));
+          ty = Math.max(-1, Math.min(1, e.clientY / H * 2 - 1));
+          start();
+        };
+        var leave = function () { tx = 0; ty = 0; start(); };
+        var arm = function () { armed = true; };
+        if (hero.__introDone) arm(); else hero.addEventListener('hero:intro', arm, { once: true });
+        hero.addEventListener('pointermove', move, { passive: true });
+        hero.addEventListener('pointerleave', leave);
+        window.addEventListener('resize', measure);
+        return function () {
+          stop();
+          hero.removeEventListener('pointermove', move);
+          hero.removeEventListener('pointerleave', leave);
+          hero.removeEventListener('hero:intro', arm);
+          window.removeEventListener('resize', measure);
+          layers.forEach(function (l) { l.el.style.transform = ''; });
+        };
+      });
+    }
 
     // tudo pronto: os estados iniciais agora vêm do GSAP; a classe tira os do CSS
     motionReady = true;
@@ -575,6 +771,7 @@
   if (hasGsap) {
     try { initMotion(); }
     catch (err) {
+      if (window.console && console.error) console.error('[motion]', err);
       document.documentElement.classList.add('motion-fallback');
       clearTimeout(window.__motionFallback);
     }

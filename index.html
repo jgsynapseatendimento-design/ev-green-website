@@ -31,7 +31,9 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/hero-video-poster-720p.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/logo-evgreen-cabo.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/logo-evgreen-letras.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-fundo-1680.webp" imagesrcset="assets/img/hero-fundo-960.webp 960w, assets/img/hero-fundo-1680.webp 1680w" imagesizes="(orientation: portrait) 160vw, max(100vw, 178vh)" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <!-- Dados estruturados: só dados confirmados (sem horários, preços ou potência, ainda pendentes) -->
@@ -109,8 +111,220 @@
       document.documentElement.classList.add('motion-fallback');
     }, 2500);
   </script>
+
+  <!-- Tela de carregamento: estilo aqui no <head> para aparecer já no 1º quadro (sem flash). Só com JS (.js). -->
+  <style>
+    .preloader { display: none; }
+    .js .preloader { display: block; position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: auto; }
+    .preloader.is-gone { pointer-events: none; }
+    /* o painel inteiro é o que desce na saída; a borda de cima dele é uma onda com um filete de luz */
+    .preloader__panel {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: radial-gradient(120% 90% at 50% 46%, #0a1628 0%, #060e1b 48%, #03070e 100%);
+      transform: translate3d(0, 0, 0); will-change: transform;
+    }
+    .preloader.is-leaving .preloader__panel { transform: translate3d(0, calc(100% + var(--pl-edge)), 0); transition: transform 1.25s cubic-bezier(0.76, 0, 0.24, 1); }
+    .preloader { --pl-edge: clamp(90px, 16vh, 190px); }
+    .preloader__edge { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--pl-edge); overflow: visible; pointer-events: none; }
+    .preloader__edge svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .preloader__edge-fill { fill: #060e1b; }
+    .preloader__edge-line { fill: none; stroke: #2fd6f6; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+    .preloader__edge-halo { fill: none; stroke: #2fd6f6; stroke-width: 14px; opacity: 0.22; vector-effect: non-scaling-stroke; }
+    .preloader__edge-glow { position: absolute; left: 0; right: 0; bottom: 30%; height: 220%; background: radial-gradient(55% 60% at 50% 100%, rgba(46, 211, 242, 0.3), rgba(46, 211, 242, 0) 70%); opacity: 0; transition: opacity 0.5s; }
+    .preloader.is-leaving .preloader__edge-glow { opacity: 1; }
+    .preloader__corner { position: absolute; width: max(40vw, 300px); height: auto; pointer-events: none; }
+    .preloader__corner svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .preloader__corner--tl { top: 0; left: 0; }
+    .preloader__corner--br { right: 0; bottom: 0; transform: rotate(180deg); }
+    .preloader__band { fill: none; stroke: #1681d8; stroke-width: 54; opacity: 0.3; filter: blur(18px); }
+    .preloader__band--wide { stroke-width: 110; opacity: 0.16; filter: blur(30px); }
+    .preloader__ray { fill: none; stroke: #2fd6f6; stroke-width: 2.5; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(47, 214, 246, 0.9)); }
+    .preloader__ray--faint { stroke: #1d8fe0; stroke-width: 1.5; opacity: 0.55; }
+    .preloader__logo { position: relative; display: block; width: min(52vw, 820px); height: auto; overflow: visible; }
+    /* brilho de "carregado": acende quando a logo fica completa */
+    .preloader__done { position: absolute; left: 50%; top: 50%; width: min(70vw, 1100px); aspect-ratio: 3 / 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, rgba(46, 211, 242, 0.2), rgba(46, 211, 242, 0) 70%); opacity: 0; pointer-events: none; }
+    .preloader.is-complete .preloader__done { animation: pl-done 1.1s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+    @keyframes pl-done { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0.45; } }
+    @media (orientation: portrait) {
+      .preloader__logo { width: min(80vw, 560px); }
+      .preloader__corner { width: max(70vw, 260px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .preloader.is-leaving .preloader__panel { transform: none; transition: none; }
+      .preloader.is-leaving { opacity: 0; transition: opacity 0.3s; }
+      .preloader.is-complete .preloader__done { animation: none; opacity: 0.45; }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Tela de carregamento: a logo oficial se forma (o cabo é desenhado a partir do plugue e as letras
+       aparecem uma a uma) e a tela desce revelando a hero. A logo é a imagem oficial separada em duas
+       camadas (cabo / raio + letras, sem sobreposição); a animação só revela os pixels dela. -->
+  <div class="preloader" id="preloader" role="status" aria-label="Carregando EV GREEN">
+    <div class="preloader__panel" data-pl-panel>
+      <div class="preloader__edge" aria-hidden="true">
+        <span class="preloader__edge-glow"></span>
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+          <path class="preloader__edge-fill" d="M0,150 C260,60 520,40 760,110 C1000,180 1220,150 1440,70 L1440,203 L0,203 Z"/>
+          <path class="preloader__edge-halo" d="M0,150 C260,60 520,40 760,110 C1000,180 1220,150 1440,70"/>
+          <path class="preloader__edge-line" d="M0,150 C260,60 520,40 760,110 C1000,180 1220,150 1440,70"/>
+        </svg>
+      </div>
+      <div class="preloader__corner preloader__corner--tl" aria-hidden="true">
+        <svg viewBox="0 0 600 420" focusable="false">
+          <path class="preloader__band" d="M-20,200 C140,170 300,100 410,-20"/>
+          <path class="preloader__band preloader__band--wide" d="M-20,300 C190,250 420,130 600,-20"/>
+          <path class="preloader__ray" d="M-10,186 C140,156 292,94 396,-10"/>
+          <path class="preloader__ray preloader__ray--faint" d="M-10,268 C170,222 390,122 566,-10"/>
+        </svg>
+      </div>
+      <div class="preloader__corner preloader__corner--br" aria-hidden="true">
+        <svg viewBox="0 0 600 420" focusable="false">
+          <path class="preloader__band" d="M-20,200 C140,170 300,100 410,-20"/>
+          <path class="preloader__band preloader__band--wide" d="M-20,300 C190,250 420,130 600,-20"/>
+          <path class="preloader__ray" d="M-10,186 C140,156 292,94 396,-10"/>
+          <path class="preloader__ray preloader__ray--faint" d="M-10,268 C170,222 390,122 566,-10"/>
+        </svg>
+      </div>
+      <span class="preloader__done" aria-hidden="true"></span>
+      <svg class="preloader__logo" viewBox="0 0 1274 458" role="img" aria-label="EV GREEN" data-pl-logo>
+        <defs>
+          <mask id="pl-cable" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1394" height="578">
+            <path d="M22,380 L1215,380 L1215,60 L122,60 L122,240 L140,240" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" data-pl-path/>
+          </mask>
+          <clipPath id="pl-c0"><rect x="160" y="336" width="150" height="0" data-pl-letter="0"/></clipPath>
+          <clipPath id="pl-c1"><rect x="310" y="336" width="102" height="0" data-pl-letter="1"/></clipPath>
+          <clipPath id="pl-c2"><rect x="412" y="336" width="138" height="0" data-pl-letter="2"/></clipPath>
+          <clipPath id="pl-c3"><rect x="550" y="336" width="140" height="0" data-pl-letter="3"/></clipPath>
+          <clipPath id="pl-c4"><rect x="690" y="336" width="107" height="0" data-pl-letter="4"/></clipPath>
+          <clipPath id="pl-c5"><rect x="797" y="336" width="86" height="0" data-pl-letter="5"/></clipPath>
+          <clipPath id="pl-c6"><rect x="883" y="336" width="90" height="0" data-pl-letter="6"/></clipPath>
+          <clipPath id="pl-c7"><rect x="973" y="336" width="139" height="0" data-pl-letter="7"/></clipPath>
+          <radialGradient id="pl-spark">
+            <stop offset="0" stop-color="#f4feff" stop-opacity="1"/>
+            <stop offset="0.3" stop-color="#7cecff" stop-opacity="0.75"/>
+            <stop offset="1" stop-color="#2fd6f6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <image href="assets/img/logo-evgreen-cabo.webp" width="1274" height="458" mask="url(#pl-cable)"/>
+        <image href="assets/img/logo-evgreen-letras.webp" width="1274" height="458" clip-path="url(#pl-c0)" data-pl-glyph="0" opacity="0"/>
+        <image href="assets/img/logo-evgreen-letras.webp" width="1274" height="458" clip-path="url(#pl-c1)" data-pl-glyph="1" opacity="0"/>
+        <image href="assets/img/logo-evgreen-letras.webp" width="1274" height="458" clip-path="url(#pl-c2)" data-pl-glyph="2" opacity="0"/>
+        <image href="assets/img/logo-evgreen-letras.webp" width="1274" height="458" clip-path="url(#pl-c3)" data-pl-glyph="3" opacity="0"/>
+        <image href="assets/img/logo-evgreen-letras.webp" width="1274" height="458" clip-path="url(#pl-c4)" data-pl-glyph="4" opacity="0"/>
+        <image href="assets/img/logo-evgreen-letras.webp" width="1274" height="458" clip-path="url(#pl-c5)" data-pl-glyph="5" opacity="0"/>
+        <image href="assets/img/logo-evgreen-letras.webp" width="1274" height="458" clip-path="url(#pl-c6)" data-pl-glyph="6" opacity="0"/>
+        <image href="assets/img/logo-evgreen-letras.webp" width="1274" height="458" clip-path="url(#pl-c7)" data-pl-glyph="7" opacity="0"/>
+        <circle r="44" fill="url(#pl-spark)" cx="22" cy="380" opacity="0" data-pl-spark/>
+      </svg>
+    </div>
+  </div>
+  <script>
+    /* Formação da logo + saída. Roda antes de qualquer outro script (não depende do GSAP).
+       - Formação (~1,8 s, começa quando as duas camadas da logo estão decodificadas): o cabo é revelado
+         por uma máscara que percorre o caminho dele a partir do plugue, com uma faísca de energia na
+         frente; o raio e as letras sobem de dentro de um recorte, um a um, terminando junto com o cabo.
+       - Logo completa: acende um brilho suave e fica parada pelo menos 0,45 s.
+       - Saída: só quando a página está pronta de verdade (scripts executados, fonte do título e as três
+         camadas da hero decodificadas) e com pelo menos 2,5 s desde o início da navegação. A tela desce
+         (a borda de cima dela é uma onda com um filete de luz), revelando a hero; a entrada da hero
+         começa junto (evento ev:preloader-done). Limite de segurança de 12 s se algo travar.
+       - Movimento reduzido: logo já completa, saída com fade curto. */
+    (function () {
+      var pl = document.getElementById('preloader');
+      if (!pl || !document.documentElement.classList.contains('js')) return;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var path = pl.querySelector('[data-pl-path]'), spark = pl.querySelector('[data-pl-spark]');
+      var rects = [].slice.call(pl.querySelectorAll('[data-pl-letter]')), glyphs = [].slice.call(pl.querySelectorAll('[data-pl-glyph]'));
+      var Y0 = 100, Y1 = 336, MIN = 2500, HOLD = 450;
+      var steps = { dom: false, font: false, images: false }, formed = false, formedAt = 0, leaving = false;
+      var stopScroll = function (e) { e.preventDefault(); };
+      window.addEventListener('wheel', stopScroll, { passive: false });
+      window.addEventListener('touchmove', stopScroll, { passive: false });
+
+      var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };   // inOut
+      var out = function (t) { return 1 - Math.pow(1 - t, 3); };
+      var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+      var total = path.getTotalLength ? path.getTotalLength() : 0;
+      var draw = function (k) {   // k: 0..1 da formação inteira (1,8 s)
+        var c = ease(clamp(k / 0.95));
+        path.setAttribute('stroke-dashoffset', (1 - c).toFixed(4));
+        if (total) {
+          var pt = path.getPointAtLength(total * c);
+          spark.setAttribute('cx', pt.x.toFixed(1)); spark.setAttribute('cy', pt.y.toFixed(1));
+          spark.setAttribute('opacity', (c <= 0 || c >= 1 ? 0 : Math.min(1, c * 8, (1 - c) * 10)).toFixed(3));
+        }
+        for (var i = 0; i < rects.length; i++) {
+          var st = i === 0 ? 0.14 : 0.28 + (i - 1) * 0.065;                 // raio primeiro, depois as letras
+          var t = out(clamp((k - st) / 0.28));
+          var h = (Y1 - Y0) * t;
+          rects[i].setAttribute('y', (Y1 - h).toFixed(1)); rects[i].setAttribute('height', h.toFixed(1));
+          glyphs[i].setAttribute('opacity', Math.min(1, t * 1.6).toFixed(3));
+        }
+      };
+      var complete = function () {
+        if (formed) return;
+        formed = true; formedAt = performance.now();
+        draw(1);
+        pl.classList.add('is-complete');
+        check();
+        setTimeout(check, HOLD + 20);
+      };
+      var start = function () {
+        if (reduce) return complete();
+        var t0 = 0, DUR = 1800;
+        var frame = function (t) {
+          if (!t0) t0 = t;
+          var k = (t - t0) / DUR;
+          if (k >= 1) return complete();
+          draw(k);
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      };
+      // começa a formação quando as duas camadas da logo estão prontas (preload no <head>)
+      var layers = ['assets/img/logo-evgreen-cabo.webp', 'assets/img/logo-evgreen-letras.webp'].map(function (src) {
+        var im = new Image(); im.src = src;
+        return im.decode ? im.decode().catch(function () {}) : new Promise(function (r) { im.onload = im.onerror = r; });
+      });
+      var begun = false, begin = function () { if (!begun) { begun = true; start(); } };
+      Promise.all(layers).then(begin, begin);
+      setTimeout(begin, 1500);
+
+      var check = function () {
+        if (leaving || !formed) return;
+        var now = performance.now();
+        if (!(steps.dom && steps.font && steps.images)) return;
+        if (now < MIN || now - formedAt < HOLD) { setTimeout(check, Math.max(MIN - now, HOLD - (now - formedAt), 16)); return; }
+        leave();
+      };
+      var leave = function () {
+        leaving = true;
+        window.removeEventListener('wheel', stopScroll);
+        window.removeEventListener('touchmove', stopScroll);
+        window.__preloaderDone = true;
+        window.dispatchEvent(new CustomEvent('ev:preloader-done'));   // a entrada da hero começa junto
+        pl.classList.add('is-leaving', 'is-gone');
+        var remove = function () { if (pl.parentNode) pl.parentNode.removeChild(pl); };
+        var target = reduce ? pl : pl.querySelector('[data-pl-panel]');
+        target.addEventListener('transitionend', function (e) { if (e.target === target) remove(); });
+        setTimeout(remove, 1600);
+      };
+      var ready = function () {
+        steps.dom = true; check();
+        var fontP = document.fonts && document.fonts.load ? document.fonts.load('900 expanded 100px "Archivo Display"') : Promise.resolve();
+        fontP.then(function () { steps.font = true; check(); }, function () { steps.font = true; check(); });
+        var imgs = [].slice.call(document.querySelectorAll('.hero__layer'));
+        Promise.all(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : Promise.resolve(); }))
+          .then(function () { steps.images = true; check(); });
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });
+      else ready();
+      // limite de segurança (não é tempo mínimo): se algo travar, a página aparece mesmo assim
+      setTimeout(function () { steps.dom = steps.font = steps.images = true; if (!formed) complete(); check(); }, 12000);
+    })();
+  </script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- ========== HEADER ========== -->
@@ -172,15 +386,14 @@
 
     <!-- ========== HERO ========== -->
     <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
-      <div class="hero__media" aria-hidden="true">
-        <!-- Vídeo de fundo (imagem ilustrativa gerada por IA, sem áudio). O main.js carrega e toca depois do
-             carregamento da página; com movimento reduzido, economia de dados ou autoplay bloqueado fica o pôster. -->
-        <video class="hero__video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/img/hero-video-poster-720p.webp" width="1280" height="722" data-hero-video>
-          <source data-src="assets/video/hero-loop-720p.mp4" type="video/mp4">
-        </video>
-        <div class="hero__shade"></div>
+      <!-- Cena em camadas (gerada no Canva a partir da referência aprovada, 1680×944 nativo).
+           Fundo: o cenário sem bomba e sem carro. Na frente do título: bomba e carro recortados.
+           As três imagens têm o mesmo quadro de 1680×944; o main.js posiciona o quadro a partir do título
+           (hero--fit). Sem JS, cobrem o hero como uma foto comum. -->
+      <div class="hero__scene hero__scene--back" aria-hidden="true">
+        <img class="hero__layer" src="assets/img/hero-fundo-1680.webp" srcset="assets/img/hero-fundo-960.webp 960w, assets/img/hero-fundo-1680.webp 1680w" sizes="(orientation: portrait) 160vw, max(100vw, 178vh)" width="1680" height="944" alt="" fetchpriority="high" data-hero-bg data-hero-obj="6,4">
       </div>
-      <span class="img-tag hero__tag">Imagem ilustrativa</span>
+      <div class="hero__shade" aria-hidden="true"></div>
 
       <div class="wrap hero__content" data-hero-content>
         <p class="eyebrow hero__eyebrow" data-hero-fade>Recarga para veículos elétricos em Boa Vista, RR</p>
@@ -194,33 +407,155 @@
           <div class="hero__actions" data-hero-fade>
             <a class="pill pill--solid" href="#estacoes">
               Encontrar estação
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
             <a class="pill" href="#sobre">
               Conheça a EV GREEN
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
           </div>
         </div>
       </div>
 
+      <!-- primeiro plano: na frente do título; não recebe cliques -->
+      <div class="hero__scene hero__scene--front" aria-hidden="true">
+        <div class="hero__obj" data-hero-obj="16,8"><img class="hero__layer" src="assets/img/hero-bomba-1680.webp" srcset="assets/img/hero-bomba-960.webp 960w, assets/img/hero-bomba-1680.webp 1680w" sizes="(orientation: portrait) 160vw, max(100vw, 178vh)" width="1680" height="944" alt="" fetchpriority="high" data-hero-pump></div>
+        <div class="hero__obj" data-hero-obj="22,10"><img class="hero__layer" src="assets/img/hero-carro-1680.webp" srcset="assets/img/hero-carro-960.webp 960w, assets/img/hero-carro-1680.webp 1680w" sizes="(orientation: portrait) 160vw, max(100vw, 178vh)" width="1680" height="944" alt="" data-hero-car></div>
+        <div class="hero__edges"></div>
+      </div>
+      <div class="hero__floor" aria-hidden="true"></div>
+      <div class="hero__dim" aria-hidden="true" data-hero-dim></div>
+
       <div class="wrap hero__bar" aria-hidden="true">
         <div class="hero__bar-in" data-hero-fade>
           <span class="hero__place"><svg class="icon"><use href="#i-pin"/></svg>Boa Vista, RR</span>
           <span class="hero__track"><span data-hero-progress></span></span>
-          <span class="hero__scroll">Role para explorar <svg class="icon"><use href="#i-down"/></svg></span>
         </div>
       </div>
     </section>
+    <script>
+    /* ---------- Hero: composição em camadas (roda aqui, antes da 1ª pintura: sem CLS) ----------
+       Uma regra só, para qualquer tela: a cena (quadro de 1680×944 com cenário, bomba e carro em camadas)
+       é escalada pela largura do título e posicionada por ele.
+       - Escala: a de "cobrir" o hero, limitada para o corpo da bomba (236 px no quadro) cobrir no máximo
+         ~1,6 letra de ENERGIA e para não ampliar além de 1,2× (a imagem tem 1680 px).
+       - Horizontal: o corpo da bomba centrado no "R" (meio do título); se a cena cobre a largura, ela só
+         desliza dentro do limite; se não cobre (ultrawide), as bordas se dissolvem no fundo.
+       - Vertical: o título cruza a cabeça da bomba (17% da altura dela, como na referência), em todas as
+         telas. No retrato o subtítulo, o texto e os botões começam no pé da bomba (--subgap).
+       Escala e posição são funções contínuas da tela: não há salto entre larguras. */
+    (function () {
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var hero = $('[data-hero]');
+      var back = hero && $('.hero__scene--back', hero), front = hero && $('.hero__scene--front', hero);
+      var content = hero && $('.hero__content', hero), word = hero && $('[data-hero-word]', hero);
+      var headerEl = $('[data-header]');
+      if (!back || !front || !content || !word) return function () {};
+      var IW = 1680, IH = 944, PCX = 862, PTOP = 137, PH = 748, PBODY = 236, LETTERS = 7;
+      var portrait = window.matchMedia('(orientation: portrait)');
+      var px = function (v) { return (Math.round(v * 10) / 10) + 'px'; };
+      var sub = $('.hero__sub', hero), lastGap = 0, lastShift = 0;
+      function layout() {
+        var W = hero.clientWidth, H = hero.clientHeight;
+        if (!W || !H) return;
+        var stack = portrait.matches;
+        var hdr = headerEl ? headerEl.offsetHeight : 72;
+        var tW = word.offsetWidth, tH = word.offsetHeight;
+        var tCx = content.offsetLeft + word.offsetLeft + tW / 2;
+        var f = 0.17;                                  // o título cruza a cabeça da bomba (referência aprovada)
+        var cover = Math.max(W / IW, H / IH) * 1.012;  // 0,6% de sobra em cada borda (movimento do mouse)
+        var cap = Math.min(1.2, tW * 1.6 / (LETTERS * PBODY));
+        var s = Math.min(cover, cap), Y, gap = 0, fa = 0, fz = 0;
+        if (stack) {
+          // retrato: sobrinha → título (na cabeça da bomba) → corpo da bomba → subtítulo, texto e botões
+          // a partir do pé dela. Sobra de altura vai metade para cima e metade para baixo; se faltar, o texto
+          // sobe por cima da parte de baixo da bomba (que o piso escurece).
+          var padB = parseFloat(getComputedStyle(hero).paddingBottom) || 0;
+          var topMin = hdr + 10;
+          var aboveC = word.offsetTop + tH / 2;
+          var subTop0 = sub ? sub.offsetTop - lastGap : word.offsetTop + tH;   // posição natural do subtítulo
+          var baseGap = subTop0 - (word.offsetTop + tH);                       // margem natural título → subtítulo
+          var belowSub = content.offsetHeight - lastGap - subTop0;
+          var pumpUp = f * PH * s, pumpDown = (1 - f) * PH * s, tuck = 0.06 * PH * s;
+          var up = Math.max(aboveC, pumpUp);
+          var free = H - padB - topMin - up - (pumpDown - tuck) - belowSub;
+          Y = topMin + up + Math.max(0, free) * 0.5;
+          var subTop = free >= 0 ? Y + pumpDown - tuck : Math.max(Y + tH / 2 + baseGap, H - padB - belowSub);
+          gap = Math.max(0, subTop - (Y + tH / 2) - baseGap);
+          fa = Math.max(Y + tH / 2, subTop - 0.32 * PH * s);
+          fz = subTop + Math.max(24, 0.06 * PH * s);
+        } else {
+          // paisagem: o texto fica onde o CSS põe; se a cena não cobre a altura (telas muito altas, onde
+          // ela pararia de crescer para não ampliar a imagem), cena e texto descem juntos até o meio
+          var top0 = content.offsetTop - lastShift;
+          var padB2 = parseFloat(getComputedStyle(hero).paddingBottom) || 0;
+          var shift = 0;
+          if (IH * s < H) shift = Math.max(0, Math.min((H - IH * s) * 0.5, H - padB2 - top0 - content.offsetHeight));
+          Y = top0 + shift + word.offsetTop + tH / 2;
+          hero.style.setProperty('--cshift', px(shift));
+          lastShift = shift;
+        }
+        var sw = IW * s, sh = IH * s, fl = 0, fr = 0, ft = 0, fb = 0;
+        var sx = tCx + 0.024 * tW - PCX * s;
+        if (sw >= W) sx = Math.min(0, Math.max(W - sw, sx));
+        else { if (sx > 0) fl = 0.12 * sw; if (sx + sw < W) fr = 0.12 * sw; }
+        var sy = Y - (PTOP + f * PH) * s;
+        if (sh >= H) sy = Math.min(0, Math.max(H - sh, sy));
+        else {
+          sy = Math.max(sy, hdr + 10 - PTOP * s); // a bomba nunca entra embaixo do menu
+          if (sy > 0) ft = 0.1 * sh;
+          if (sy + sh < H) fb = 0.12 * sh;
+        }
+        var st = hero.style;
+        st.setProperty('--sx', px(sx)); st.setProperty('--sy', px(sy));
+        st.setProperty('--sw', px(sw)); st.setProperty('--sh', px(sh));
+        st.setProperty('--fl', px(fl)); st.setProperty('--fr', px(fr));
+        st.setProperty('--ft', px(ft)); st.setProperty('--fb', px(fb));
+        if (stack) {
+          st.setProperty('--ct', px(Y - aboveC));
+          st.setProperty('--subgap', px(gap));
+          st.setProperty('--fa', px(fa)); st.setProperty('--fz', px(fz));
+        }
+        lastGap = stack ? gap : 0;
+        hero.classList.toggle('hero--stack', stack);
+        hero.classList.toggle('hero--edges', !!(fl || fr || ft || fb));
+        hero.classList.add('hero--fit');
+      }
+      var raf = 0;
+      var queue = function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); };
+      layout();
+      if (window.ResizeObserver) { var ro = new ResizeObserver(queue); ro.observe(hero); ro.observe(content); }
+      else window.addEventListener('resize', queue);
+      if (portrait.addEventListener) portrait.addEventListener('change', queue);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+      return layout;
+    })();
+    </script>
 
     <div class="stage">
+      <!-- borda de cima da página: uma onda que cresce e se desfaz com a rolagem, com um feixe de luz
+           ciano correndo por ela (main.js). Em repouso é uma linha reta, igual à anterior. -->
+      <div class="stage__edge" aria-hidden="true" data-stage-edge>
+        <span class="stage__glow"></span>
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="edge-line" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#2ed3f2" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="#2ed3f2" stop-opacity="1"/>
+              <stop offset="1" stop-color="#2ed3f2" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="stage__edge-fill" d="M0,200 L1440,200 L1440,203 L0,203 Z"/>
+          <path class="stage__edge-line" d="M0,200 L1440,200"/>
+          <path class="stage__edge-halo" pathLength="1" d="M0,200 L1440,200"/>
+          <path class="stage__edge-bolt" pathLength="1" d="M0,200 L1440,200"/>
+        </svg>
+      </div>
 
     <!-- ========== SOBRE ========== -->
     <section class="about section" id="sobre" aria-labelledby="sobre-title">
       <div class="about__media" data-parallax>
-        <!-- Imagem ilustrativa gerada por IA (não é foto da EV GREEN). TODO: trocar por foto real autorizada pelo cliente. -->
-        <img src="assets/img/sobre-1200.webp" srcset="assets/img/sobre-800.webp 800w, assets/img/sobre-1200.webp 1200w, assets/img/sobre-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="1200" alt="Veículo elétrico conectado a um carregador (imagem ilustrativa)" loading="lazy" decoding="async">
-        <span class="img-tag">Imagem ilustrativa</span>
+        <!-- Foto real da unidade EV GREEN Eletroposto (EV1), a mesma que era o item 01 da galeria
+             (original: assets/brand/galeria-2-original.png; arquivo nativo, sem ampliação). -->
+        <img src="assets/img/galeria-2-499.webp" width="499" height="488" alt="Carro elétrico na estação EV GREEN Eletroposto" style="--pos: 50% 15%" loading="lazy" decoding="async">
       </div>
       <div class="wrap about__inner">
         <div class="about__body">
@@ -233,7 +568,6 @@
           <p class="lead" data-reveal>A EV GREEN tem estações de recarga para veículos elétricos em Boa Vista. São duas unidades, uma na Cidade Satélite e outra no São Francisco. Você conecta o carro e acompanha a recarga pelo aplicativo.</p>
           <a class="pill" href="#estacoes" data-reveal>
             Conheça as estações
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
       </div>
@@ -355,9 +689,9 @@
           </div>
         </div>
         <div class="app__device" data-app-device>
-          <!-- Imagem ilustrativa gerada por IA: não é a tela real do app. TODO: trocar por captura real do aplicativo EV GREEN. -->
-          <img src="assets/img/app-ilustracao-1200.webp" srcset="assets/img/app-ilustracao-800.webp 800w, assets/img/app-ilustracao-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="900" alt="" loading="lazy" decoding="async">
-          <span class="img-tag">Imagem ilustrativa</span>
+          <!-- O mesmo celular da ilustração, com a captura real do aplicativo EV GREEN na tela
+               (assets/brand/app-tela-original.webp), encaixada na perspectiva da tela original. -->
+          <img src="assets/img/app-tela-1200.webp" srcset="assets/img/app-tela-800.webp 800w, assets/img/app-tela-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="900" alt="Aplicativo EV GREEN aberto no celular, com o mapa das estações em Boa Vista" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -411,9 +745,9 @@
         <!-- Para adicionar uma foto: copie um <li> e troque data-full, src e alt. A ampliação já funciona. -->
         <ul class="shots" role="list" data-gallery>
           <li class="shot is-open">
-            <button class="shot__open" type="button" data-full="assets/img/galeria-2-499.webp" aria-label="Ampliar foto: Carro elétrico na estação EV GREEN Eletroposto">
-              <img src="assets/img/galeria-2-499.webp" alt="Carro elétrico na estação EV GREEN Eletroposto" width="499" height="488" style="--pos: 50% 40%" loading="lazy" decoding="async">
-              <span class="shot__label"><span>01</span>Eletroposto</span>
+            <button class="shot__open" type="button" data-full="assets/img/galeria-posto-2-504.webp" aria-label="Ampliar foto: Carregador EV GREEN Eletroposto da segunda unidade, com tela e QR codes">
+              <img src="assets/img/galeria-posto-2-504.webp" alt="Carregador EV GREEN Eletroposto da segunda unidade, com tela e QR codes" width="504" height="698" style="--pos: 50% 34%" loading="lazy" decoding="async">
+              <span class="shot__label"><span>01</span>Segunda unidade</span>
             </button>
           </li>
           <li class="shot shot--retrato">
@@ -497,7 +831,6 @@
           <a class="pill pill--solid pill--lg" href="https://wa.me/5595991386959" target="_blank" rel="noopener" data-reveal>
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Falar pelo WhatsApp
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
           <ul class="channels" role="list" data-reveal>
             <li><a href="https://wa.me/5595991386959" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>(95) 99138-6959</a></li>
