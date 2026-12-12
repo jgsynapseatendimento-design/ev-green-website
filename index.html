@@ -38,7 +38,10 @@
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/logo-evgreen-cabo.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/img/logo-evgreen-letras.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/hero-fundo-1680.webp" imagesrcset="assets/img/hero-fundo-960.webp 960w, assets/img/hero-fundo-1680.webp 1680w" imagesizes="(orientation: portrait) 160vw, max(100vw, 178vh)" fetchpriority="high">
+  <!-- cenário da hero: um preload por aparelho (celular e tablet = tela de toque; o resto = PC/Mac, como antes) -->
+  <link rel="preload" as="image" href="assets/img/hero-fundo-1680.webp" imagesrcset="assets/img/hero-fundo-960.webp 960w, assets/img/hero-fundo-1680.webp 1680w" imagesizes="(orientation: portrait) 160vw, max(100vw, 178vh)" media="(hover: hover), (pointer: fine), (pointer: none)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-cel-fundo-941.webp" imagesrcset="assets/img/hero-cel-fundo-640.webp 640w, assets/img/hero-cel-fundo-941.webp 941w" imagesizes="100vw" media="(hover: none) and (pointer: coarse) and (max-width: 599px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-tab-fundo-1448.webp" imagesrcset="assets/img/hero-tab-fundo-1024.webp 1024w, assets/img/hero-tab-fundo-1448.webp 1448w" imagesizes="(orientation: portrait) 134vh, 100vw" media="(hover: none) and (pointer: coarse) and (min-width: 600px)" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <!-- Dados estruturados: só dados confirmados (sem horários, preços ou potência, ainda pendentes) -->
@@ -421,7 +424,11 @@
            As três imagens têm o mesmo quadro de 1680×944; o main.js posiciona o quadro a partir do título
            (hero--fit). Sem JS, cobrem o hero como uma foto comum. -->
       <div class="hero__scene hero__scene--back" aria-hidden="true">
-        <img class="hero__layer" src="assets/img/hero-fundo-1680.webp" srcset="assets/img/hero-fundo-960.webp 960w, assets/img/hero-fundo-1680.webp 1680w" sizes="(orientation: portrait) 160vw, max(100vw, 178vh)" width="1680" height="944" alt="" fetchpriority="high" data-hero-bg data-hero-obj="6,4">
+        <picture>
+          <source media="(hover: none) and (pointer: coarse) and (max-width: 599px)" srcset="assets/img/hero-cel-fundo-640.webp 640w, assets/img/hero-cel-fundo-941.webp 941w" sizes="100vw" width="941" height="1672">
+          <source media="(hover: none) and (pointer: coarse)" srcset="assets/img/hero-tab-fundo-1024.webp 1024w, assets/img/hero-tab-fundo-1448.webp 1448w" sizes="(orientation: portrait) 134vh, 100vw" width="1448" height="1086">
+          <img class="hero__layer" src="assets/img/hero-fundo-1680.webp" srcset="assets/img/hero-fundo-960.webp 960w, assets/img/hero-fundo-1680.webp 1680w" sizes="(orientation: portrait) 160vw, max(100vw, 178vh)" width="1680" height="944" alt="" fetchpriority="high" data-hero-bg data-hero-obj="6,4">
+        </picture>
       </div>
       <div class="hero__shade" aria-hidden="true"></div>
 
@@ -447,8 +454,14 @@
 
       <!-- primeiro plano: na frente do título; não recebe cliques -->
       <div class="hero__scene hero__scene--front" aria-hidden="true">
-        <div class="hero__obj" data-hero-obj="16,8"><img class="hero__layer" src="assets/img/hero-bomba-1680.webp" srcset="assets/img/hero-bomba-960.webp 960w, assets/img/hero-bomba-1680.webp 1680w" sizes="(orientation: portrait) 160vw, max(100vw, 178vh)" width="1680" height="944" alt="" fetchpriority="high" data-hero-pump></div>
-        <div class="hero__obj" data-hero-obj="22,10"><img class="hero__layer" src="assets/img/hero-carro-1680.webp" srcset="assets/img/hero-carro-960.webp 960w, assets/img/hero-carro-1680.webp 1680w" sizes="(orientation: portrait) 160vw, max(100vw, 178vh)" width="1680" height="944" alt="" data-hero-car></div>
+        <div class="hero__obj" data-hero-obj="16,8"><picture>
+          <source media="(hover: none) and (pointer: coarse) and (max-width: 599px)" srcset="assets/img/hero-cel-bomba-640.webp 640w, assets/img/hero-cel-bomba-941.webp 941w" sizes="100vw" width="941" height="1672">
+          <source media="(hover: none) and (pointer: coarse)" srcset="assets/img/hero-tab-bomba-1024.webp 1024w, assets/img/hero-tab-bomba-1448.webp 1448w" sizes="(orientation: portrait) 134vh, 100vw" width="1448" height="1086">
+          <img class="hero__layer" src="assets/img/hero-bomba-1680.webp" srcset="assets/img/hero-bomba-960.webp 960w, assets/img/hero-bomba-1680.webp 1680w" sizes="(orientation: portrait) 160vw, max(100vw, 178vh)" width="1680" height="944" alt="" fetchpriority="high" data-hero-pump></picture></div>
+        <div class="hero__obj" data-hero-obj="22,10"><picture>
+          <source media="(hover: none) and (pointer: coarse) and (max-width: 599px)" srcset="assets/img/hero-cel-carro-640.webp 640w, assets/img/hero-cel-carro-941.webp 941w" sizes="100vw" width="941" height="1672">
+          <source media="(hover: none) and (pointer: coarse)" srcset="assets/img/hero-tab-carro-1024.webp 1024w, assets/img/hero-tab-carro-1448.webp 1448w" sizes="(orientation: portrait) 134vh, 100vw" width="1448" height="1086">
+          <img class="hero__layer" src="assets/img/hero-carro-1680.webp" srcset="assets/img/hero-carro-960.webp 960w, assets/img/hero-carro-1680.webp 1680w" sizes="(orientation: portrait) 160vw, max(100vw, 178vh)" width="1680" height="944" alt="" data-hero-car></picture></div>
         <div class="hero__edges"></div>
       </div>
       <div class="hero__floor" aria-hidden="true"></div>
@@ -479,20 +492,40 @@
       var content = hero && $('.hero__content', hero), word = hero && $('[data-hero-word]', hero);
       var headerEl = $('[data-header]');
       if (!back || !front || !content || !word) return function () {};
-      var IW = 1680, IH = 944, PCX = 862, PTOP = 137, PH = 748, PBODY = 236, LETTERS = 7;
+      var LETTERS = 7;
+      /* Um conjunto de camadas por aparelho (o <picture> escolhe o arquivo com as mesmas media queries):
+         quadro (IW×IH), centro do corpo da bomba (PCX), topo e altura dela (PTOP, PH), largura do corpo
+         (PBODY), onde o título cruza a bomba (F, fração da altura dela), quantas letras o corpo cobre no
+         máximo (COV) e o ajuste horizontal da bomba sob o título (DX, fração da largura do título).
+         PC/Mac: valores de sempre. Celular e tablet: medidos nas camadas e nas referências aprovadas
+         (Celular-hero-ev-green / Tablet-hero-ev-green). */
+      /* COVP: o mesmo COV no retrato. FLOOR: no retrato, até onde o piso molhado da imagem continua
+         visível atrás do texto (fração da altura da bomba abaixo do subtítulo; 0 = regra de sempre). */
+      var SETS = {
+        desk: { IW: 1680, IH: 944, PCX: 862, PTOP: 137, PH: 748, PBODY: 236, F: 0.17, COV: 1.6, COVP: 1.6, DX: 0.024, FLOOR: 0 },
+        cel:  { IW: 941, IH: 1672, PCX: 476, PTOP: 666, PH: 625, PBODY: 188, F: 0.046, COV: 1.57, COVP: 1.57, DX: -0.004, FLOOR: 0.55 },
+        tab:  { IW: 1448, IH: 1086, PCX: 743, PTOP: 221, PH: 643, PBODY: 204, F: 0.19, COV: 1.21, COVP: 1.5, DX: 0.002, FLOOR: 0.55 }
+      };
+      var mqCel = window.matchMedia('(hover: none) and (pointer: coarse) and (max-width: 599px)');
+      var mqTab = window.matchMedia('(hover: none) and (pointer: coarse)');
+      var IW, IH, PCX, PTOP, PH, PBODY, F, COV, DX;
       var portrait = window.matchMedia('(orientation: portrait)');
       var px = function (v) { return (Math.round(v * 10) / 10) + 'px'; };
       var sub = $('.hero__sub', hero), lastGap = 0, lastShift = 0;
       function layout() {
         var W = hero.clientWidth, H = hero.clientHeight;
         if (!W || !H) return;
+        var set = mqCel.matches ? SETS.cel : mqTab.matches ? SETS.tab : SETS.desk;
+        IW = set.IW; IH = set.IH; PCX = set.PCX; PTOP = set.PTOP; PH = set.PH; PBODY = set.PBODY;
+        F = set.F; DX = set.DX;
         var stack = portrait.matches;
+        COV = stack ? set.COVP : set.COV;
         var hdr = headerEl ? headerEl.offsetHeight : 72;
         var tW = word.offsetWidth, tH = word.offsetHeight;
         var tCx = content.offsetLeft + word.offsetLeft + tW / 2;
-        var f = 0.17;                                  // o título cruza a cabeça da bomba (referência aprovada)
+        var f = F;                                     // o título cruza a cabeça da bomba (referência aprovada)
         var cover = Math.max(W / IW, H / IH) * 1.012;  // 0,6% de sobra em cada borda (movimento do mouse)
-        var cap = Math.min(1.2, tW * 1.6 / (LETTERS * PBODY));
+        var cap = Math.min(1.2, tW * COV / (LETTERS * PBODY));
         var s = Math.min(cover, cap), Y, gap = 0, fa = 0, fz = 0;
         if (stack) {
           // retrato: sobrinha → título (na cabeça da bomba) → corpo da bomba → subtítulo, texto e botões
@@ -511,7 +544,7 @@
           var subTop = free >= 0 ? Y + pumpDown - tuck : Math.max(Y + tH / 2 + baseGap, H - padB - belowSub);
           gap = Math.max(0, subTop - (Y + tH / 2) - baseGap);
           fa = Math.max(Y + tH / 2, subTop - 0.32 * PH * s);
-          fz = subTop + Math.max(24, 0.06 * PH * s);
+          fz = subTop + Math.max(24, (set.FLOOR || 0.06) * PH * s);
         } else {
           // paisagem: o texto fica onde o CSS põe; se a cena não cobre a altura (telas muito altas, onde
           // ela pararia de crescer para não ampliar a imagem), cena e texto descem juntos até o meio
@@ -524,11 +557,15 @@
           lastShift = shift;
         }
         var sw = IW * s, sh = IH * s, fl = 0, fr = 0, ft = 0, fb = 0;
-        var sx = tCx + 0.024 * tW - PCX * s;
+        var sx = tCx + DX * tW - PCX * s;
         if (sw >= W) sx = Math.min(0, Math.max(W - sw, sx));
         else { if (sx > 0) fl = 0.12 * sw; if (sx + sw < W) fr = 0.12 * sw; }
         var sy = Y - (PTOP + f * PH) * s;
-        if (sh >= H) sy = Math.min(0, Math.max(H - sh, sy));
+        // PC/Mac (e paisagem): a cena cobre a altura e só desliza dentro dela. Celular e tablet em pé: a bomba fica sempre sob o
+        // título (a imagem vertical do celular quase coincide com a altura da tela; prender travava a bomba
+        // longe do título nas telas baixas) e as bordas que sobram se dissolvem no fundo.
+        if (sh >= H && (set === SETS.desk || !stack)) sy = Math.min(0, Math.max(H - sh, sy));
+        else if (sh >= H) { if (sy > 0) ft = 0.1 * sh; if (sy + sh < H) fb = 0.12 * sh; }
         else {
           sy = Math.max(sy, hdr + 10 - PTOP * s); // a bomba nunca entra embaixo do menu
           if (sy > 0) ft = 0.1 * sh;
@@ -554,7 +591,7 @@
       layout();
       if (window.ResizeObserver) { var ro = new ResizeObserver(queue); ro.observe(hero); ro.observe(content); }
       else window.addEventListener('resize', queue);
-      if (portrait.addEventListener) portrait.addEventListener('change', queue);
+      if (portrait.addEventListener) { portrait.addEventListener('change', queue); mqCel.addEventListener('change', queue); mqTab.addEventListener('change', queue); }
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
       return layout;
     })();
